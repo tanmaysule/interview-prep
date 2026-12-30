@@ -41,6 +41,7 @@ content/site.json      the manifest (contract below)
 content/plan.json      phases, track hours, tasks, gates, first 90 days, habits, triggers
 content/companies.json comparable facts for the 13 companies (shape under "Add a company")
 content/_dev/sample.md dev-only page that exercises every convention (hidden unless ?dev=1)
+                       keep its "dev-sample" entry in site.json: the QA harness opens ?dev=1#/dev-sample
 content/interview/_template.md, content/companies/_template.md, content/job/_template.md
 ```
 

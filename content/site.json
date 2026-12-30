@@ -448,6 +448,16 @@
       "goal": "both",
       "file": "content/reference/experts.md",
       "checked": "2026-12-30"
+    },
+    {
+      "id": "dev-sample",
+      "title": "Dev sample: every convention",
+      "shelf": "interview",
+      "group": "Dev",
+      "goal": "both",
+      "file": "content/_dev/sample.md",
+      "checked": "2026-12-30",
+      "dev": true
     }
   ],
   "situations": [
