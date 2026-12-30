@@ -1,13 +1,14 @@
 {
-  "version": "2026-12-30.2",
+  "version": "2026-12-30.3",
   "repo": "tanmaysule/interview-prep",
   "branch": "main",
   "modules": [
-    "assets/plan.js"
+    "assets/plan.js",
+    "assets/companies.js"
   ],
   "data": {
     "plan": "content/plan.json",
-    "companies": null
+    "companies": "content/companies.json"
   },
   "pages": [
     {
@@ -91,6 +92,15 @@
       "group": "Getting hired",
       "goal": "interview",
       "file": "content/hiring/compensation.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "companies",
+      "title": "Overview and compare",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "file": "content/companies/overview.md",
       "checked": "2026-12-30"
     },
     {
@@ -483,6 +493,12 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-30",
+      "page": "companies",
+      "text": "New page: the 13 targets side by side, a Compare panel (shared prep, prep only for each, total hours, which process to start first) and cross-company patterns. Adds companies.json, which now drives each company page's header, loop strip, At a glance table and recruiter answers, and which tracks your plan switches on.",
+      "replaces": "nothing (gap: the Companies tab target was a placeholder; condensed from research/companies-a.md and companies-b.md cross-company sections)"
+    },
     {
       "date": "2026-12-30",
       "page": "study-plan",
