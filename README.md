@@ -32,6 +32,7 @@ sw.js                  service worker: network-first for this site, cache-first 
 assets/app.css         tokens (light-dark()), layout, components, print
 assets/app.js          router, site.json, sidebar, Home, page view, settings, storage, export/import, extension API
 assets/content.js      marked extensions for the conventions below + the DOM pass (strip, sections, tables, widgets)
+assets/plan.js         site.json module: Home states A/B/C, Study plan widgets, "From your plan", plan settings, banners, plan lint checks
 assets/search.js       lazy: MiniSearch 7.3.0 section index and the search dialog
 assets/lint.js         lazy: the curation check (#/lint)
 assets/icons/          icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
@@ -179,3 +180,22 @@ IP.on('store', (store) => {});   // also 'ready', 'route', 'page', 'home'
 | `IP.rerender()`, `IP.navigate(href)`, `IP.toast(msg)`, `IP.copyText(text)`, `IP.pill(goal)`, `IP.esc(s)` | UI helpers |
 
 Base styles for the components those features need are already in `app.css`: `.kpis`/`.kpi`, `.banner`, `.card`, `.task-row`, `.chip`, `details.carry`, `.status-on|off|dep`, `ol.loop` with `.chip-round`, `.meter` (`role="progressbar"`) and `.situations`.
+
+### The plan module (`assets/plan.js`)
+
+Listed in `site.json` `modules`. It reads `content/plan.json` through `data.plan`.
+
+- **Home:** state A (no plan start date) shows the setup card. State B (Preparing) shows KPIs, banners, This week with carry-over, Do the job well, gates, My loops and the bug list. State C (Status set to Hired) shows the first 90 days, habits, When it happens, Books and the archived offer track.
+- **Weeks:** week 0 (diagnosis) starts on `planStart`, and week n starts 7n days later. Day 1 is `jobStart`.
+- **Saved state:** done tasks and done first-90 steps go in `tasks` as `id: date`. Gates are `id: true`, habits are `id: last-done date`, and booked loops are `{company, stage, date, asked}`. An empty `loops` means all companies.
+- **Links:** a task links to `page/section`. If the page isn't in `site.json`, the row shows no link. If the section is missing, following the link opens the page instead. `#/lint` reports both.
+- **Company data:** until `data.companies` points at `companies.json`, the 13 built-in names are used. Coding, system design, behavioral and recruiters are On, and every other track is Depends.
+
+Hooks on `IP.plan`, for the company features:
+
+| Hook | Use |
+|---|---|
+| `IP.plan.hooks.companyTrack = (company, trackId) => ({ status: 'on'\|'dep'\|'off', known, why })` | Replace the track selection rule. The default reads `companies.json` `tracks`: `"lld"` is On, `"lld?"` is Depends, and `{ id, status, why }` is also accepted |
+| `IP.plan.registerSideCard({ id, order, render(snapshot, IP) })` | Add or replace a card in Home B's right column. Built in: `gates` (10), `loops` (20, booked loops), `bugs` (30) |
+| `IP.plan.companies()`, `myLoops()`, `trackStatuses()`, `nextLoop()`, `booked()`, `weekInfo()`, `dayInfo()`, `mode()` | Read the computed plan state |
+| `IP.plan.setCompaniesData(list)`, `IP.plan.refresh()` | Hand in company data loaded another way, or recount Home in place |
