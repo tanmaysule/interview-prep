@@ -19,6 +19,7 @@ export const WIDGET_INFO = {
   tracks: 'Tracks for your loops (On, Off or Depends, with reasons and hours), from companies.json and plan.json.',
   calendar: 'The 16-week calendar with the current phase highlighted, from plan.json.',
   gates: 'Readiness gates, sharing their state with Home, from plan.json.',
+  overview: 'The company table: senior level, signature round, DSA weight, AI, timeline, India and UK/EU for every target, from companies.json.',
   compare: 'Compare 2-4 companies: shared prep, prep only for each, total hours and which process to start first, from companies.json.',
   loop: 'The loop strip: rounds in order with their lengths, each linking to the section that teaches it, from companies.json.',
   glance: 'At a glance: level, AI policy, in person or virtual, timeline, India, UK/EU, from companies.json.',
@@ -342,8 +343,13 @@ export function markLoopRows(root, companies, loops) {
     [...(t.tBodies[0] ? t.tBodies[0].rows : [])].forEach((r) => {
       const cell = r.cells[0] && r.cells[0].textContent.trim();
       const co = cell && companies.find((c) => new RegExp('^' + escRe(c.name) + '\\b', 'i').test(cell));
-      r.classList.toggle('in-loop', !!(co && loops.includes(co.id)));
+      const mine = !!(co && loops.includes(co.id));
+      r.classList.toggle('in-loop', mine);
       if (co) r.dataset.company = co.id;
+      // Colour is never the only signal: the first cell also gets a left bar (CSS) and hidden text.
+      const sr = r.cells[0] && r.cells[0].querySelector(':scope > .loop-sr');
+      if (mine && !sr) r.cells[0].insertAdjacentHTML('beforeend', '<span class="sr loop-sr"> (in My loops)</span>');
+      else if (!mine && sr) sr.remove();
     });
   });
 }

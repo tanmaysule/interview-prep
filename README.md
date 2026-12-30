@@ -33,10 +33,13 @@ assets/app.css         tokens (light-dark()), layout, components, print
 assets/app.js          router, site.json, sidebar, Home, page view, settings, storage, export/import, extension API
 assets/content.js      marked extensions for the conventions below + the DOM pass (strip, sections, tables, widgets)
 assets/plan.js         site.json module: Home states A/B/C, Study plan widgets, "From your plan", plan settings, banners, plan lint checks
+assets/companies.js    site.json module: company page header, loop strip, At a glance, recruiter answers, overview table, Compare, company lint checks
 assets/search.js       lazy: MiniSearch 7.3.0 section index and the search dialog
 assets/lint.js         lazy: the curation check (#/lint)
 assets/icons/          icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
 content/site.json      the manifest (contract below)
+content/plan.json      phases, track hours, tasks, gates, first 90 days, habits, triggers
+content/companies.json comparable facts for the 13 companies (shape under "Add a company")
 content/_dev/sample.md dev-only page that exercises every convention (hidden unless ?dev=1)
 content/interview/_template.md, content/companies/_template.md, content/job/_template.md
 ```
@@ -63,7 +66,7 @@ If the CDN ever fails for good, copy the same two files into `assets/vendor/`, c
 | `> [!WARNING] Title`, `> [!NOTE]`, `> [!TIP]` (also `IMPORTANT`, `CAUTION`) | Callouts, in GitHub's alert syntax, so files preview well on GitHub |
 | `- [ ] Do the thing {id:stable-id}` | A saved checkbox, key `page-id:stable-id`. Without an id the key is a slug of the text, so add an id if the wording may change |
 | `<details class="more"><summary>Considered and left out (3)</summary>` + blank line + content + blank line + `</details>` | A collapsed block (the blank lines let Markdown render inside it) |
-| `<div data-widget="tracks"></div>` (also `calendar`, `gates`, `compare`, `loop`, `glance`, `recruiter`) | A live widget rendered from JSON. Until its module ships, a labelled placeholder shows |
+| `<div data-widget="tracks"></div>` (also `calendar`, `gates`, `overview`, `compare`, `loop`, `glance`, `recruiter`) | A live widget rendered from JSON. `loop`, `glance` and `recruiter` go on company pages (they read the page's `company`); `overview` and `compare` go on the Companies overview. Until its module ships, a labelled placeholder shows |
 | `Books B2` | Links to the Books page row automatically (`#/books/b2`). Until a `books` page exists it renders as plain bold text. Mention books by ID only |
 
 Also automatic: the page header (breadcrumb, H1 from site.json, Mark reviewed, goal pill, checked date, review stats, reading time), "On this page", the collected **Sources** list, external-link markers, the "Edit on GitHub" footer and previous/next links.
@@ -96,7 +99,7 @@ Writing rules that lint enforces: paragraphs of at most 3 sentences and 60 words
 | `version` | yes | Bump on any content release. Shown in Settings |
 | `repo`, `branch` | yes / no (`main`) | Used for the "Edit on GitHub" and source links |
 | `modules` | no | ES modules loaded after site.json and before the first render, e.g. `["assets/plan.js"]`. See Extension points |
-| `data.plan`, `data.companies` | no | Paths to `content/plan.json` and `content/companies.json` once they exist (`null` until then, so nothing 404s). Read with `IP.loadData('plan')`; lint parses them and reports errors with line numbers |
+| `data.plan`, `data.companies` | no | Paths to `content/plan.json` and `content/companies.json` (`null` turns one off, so nothing 404s). Read with `IP.loadData('plan')`; lint parses them and reports errors with line numbers |
 | `pages[]` | yes | Sidebar order is array order. Fields below |
 | `situations[]` | no | "Jump to a situation" on Home and in the empty search box (up to 8; aim for 4 interview + 4 job). `t`, `href` (`#/page/section`), `goal` |
 | `changes[]` | no | The "What changed" feed on Home (latest 5). `date`, `page`, `text`, and `replaces` (rule 9: lint fails without it) |
@@ -134,9 +137,28 @@ Special ids: a page with id `companies` is the Companies tab target (until it ex
 4. Open `#/lint`.
 
 **Add a company**
-1. Add an entry to `companies.json`, with every fact as `{t, s, c, d}`.
+1. Add an entry to `companies.json` (shape below), with every fact as `{t, s, c, d}`: text, source URL, confidence `H`/`M`/`L`, source date (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`).
 2. Copy `content/companies/_template.md`.
 3. Add one line to `site.json` with `"group": "Companies"` and `"company": "<id>"`.
+4. Open `#/lint`: it checks the entry is complete, its round `teach` links resolve, the page has the `loop`, `glance` and `recruiter` widgets and at most 5 tips, and that page links to old sources carry `{outdated}`.
+
+```json
+{ "id": "stripe", "name": "Stripe", "checked": "2026-12-30",
+  "level":     { "t": "L3", "note": "the title trap, one line", "s": "https://…", "c": "M", "d": "2026-12-30" },
+  "signature": { "t": "Bug Bash, Integration, AI-assisted programming", "s": "https://…", "c": "M", "d": "2026" },
+  "ai":        { … }, "inperson": { … }, "india": { … }, "ukeu": { … },
+  "timeline":  { "t": "~4 weeks", "slow": false, "s": "https://…", "c": "H", "d": "2025-06" },
+  "dsa": "medium",
+  "tracks": [ "dsa", "sd", "practical", "ai-coding", "behavioral", "negotiation", "lld?" ],
+  "rounds": [ { "name": "Bug Bash", "len": "45-60 min", "ai": false, "teach": "lld/practical-rounds" } ],
+  "ask": [ "Which rounds allow AI, and which tool?" ] }
+```
+
+- **`tracks` is the one home for track selection.** `"lld"` is On, `"lld?"` is Depends, a missing track is Off. Track ids are the keys of `plan.json` `trackInfo`. Home, the Study plan's tracks table and Compare all compute from it.
+- **`timeline.slow: true`** puts the company in Compare's "Start first" list.
+- **`rounds`** are in loop order; `teach` is the `page/section` that teaches the round (the loop strip links there). `ai: true` marks a round where AI is allowed or expected.
+- **`ask`** holds the questions only a recruiter can settle. Answers are saved per question text, so rewording a question moves its old answer under "Earlier answers".
+- **"May be outdated"** is added automatically to any fact dated more than 18 months before the entry's `checked`.
 
 **Add a plan task:** append it to `plan.json` with a new id. To retire one, set `"retired": true`; never delete or reuse an id.
 
@@ -189,13 +211,24 @@ Listed in `site.json` `modules`. It reads `content/plan.json` through `data.plan
 - **Weeks:** week 0 (diagnosis) starts on `planStart`, and week n starts 7n days later. Day 1 is `jobStart`.
 - **Saved state:** done tasks and done first-90 steps go in `tasks` as `id: date`. Gates are `id: true`, habits are `id: last-done date`, and booked loops are `{company, stage, date, asked}`. An empty `loops` means all companies.
 - **Links:** a task links to `page/section`. If the page isn't in `site.json`, the row shows no link. If the section is missing, following the link opens the page instead. `#/lint` reports both.
-- **Company data:** until `data.companies` points at `companies.json`, the 13 built-in names are used. Coding, system design, behavioral and recruiters are On, and every other track is Depends.
+- **Company data:** tracks come from `companies.json` (`data.companies`). Without it, the 13 built-in names are used: coding, system design, behavioral and recruiters are On, and every other track is Depends.
+- **Gates:** a gate shows when a loop in My loops tests its track. The AI gate needs a loop whose AI track is On; a Depends AI track keeps the AI tasks but hides the gate, with a note to ask the recruiter. The postpone banner counts the gates for the booked loop's company, and the compress banner names the tracks that company doesn't test.
 
 Hooks on `IP.plan`, for the company features:
 
 | Hook | Use |
 |---|---|
 | `IP.plan.hooks.companyTrack = (company, trackId) => ({ status: 'on'\|'dep'\|'off', known, why })` | Replace the track selection rule. The default reads `companies.json` `tracks`: `"lld"` is On, `"lld?"` is Depends, and `{ id, status, why }` is also accepted |
+| `IP.plan.hooks.bookedDetail = (booking, company) => html` | A line under each booked loop on Home. `companies.js` sets it: the round count and how many recruiter answers are saved |
 | `IP.plan.registerSideCard({ id, order, render(snapshot, IP) })` | Add or replace a card in Home B's right column. Built in: `gates` (10), `loops` (20, booked loops), `bugs` (30) |
 | `IP.plan.companies()`, `myLoops()`, `trackStatuses()`, `nextLoop()`, `booked()`, `weekInfo()`, `dayInfo()`, `mode()` | Read the computed plan state |
 | `IP.plan.setCompaniesData(list)`, `IP.plan.refresh()` | Hand in company data loaded another way, or recount Home in place |
+
+### The company module (`assets/companies.js`)
+
+Listed in `site.json` `modules` after `plan.js`. It reads `content/companies.json` through `data.companies`.
+
+- **Company pages:** chips under the meta line (senior level, AI round, timeline), an "In My loops" toggle next to Mark reviewed, and the `loop`, `glance` and `recruiter` widgets. Each round chip links to its `teach` section; recruiter answers are saved in `recruiter` (`{company: {question: answer}}`) and travel with Export.
+- **Overview (`content/companies/overview.md`, page id `companies`):** the `overview` table (My loops rows highlighted with a bar and a "My loop" tag, an "Only my loops" toggle, sticky first column) and `compare` (2-4 companies; My loops are ticked by default when they number 2-4). Compare shows shared prep, prep only for each company with its signature round, Depends tracks to ask about, the total hours from `plan.json` track hours, and Start first (slow processes, longest first).
+- **Everywhere:** the sidebar lists My loops companies first, and rows of Markdown tables whose first cell names a My loops company are highlighted.
+- **`IP.companyData`:** `entries`, `entry(id)`, `isOld(date, checked)`, `statusOf(entry, track)`, `chosenLoops()`, `compare(ids)`.

@@ -301,11 +301,14 @@ th, td { padding: 7px var(--s3); text-align: left; vertical-align: top; border-b
 thead th { background: var(--surface-2); font-weight: 600; color: var(--text); white-space: nowrap; }
 tbody tr:last-child > * { border-bottom: 0; }
 td { min-width: 7.5rem; }
+/* Cells with several links (stacked sources): a 24px+ line pitch keeps each link's 24px target spacing (WCAG 2.2 target size). */
+td:has(a ~ a) { line-height: 1.75; }
 td:first-child, th:first-child { position: sticky; left: 0; z-index: 1; }
 tbody td:first-child { background: var(--bg); font-weight: 600; min-width: 6.5rem; box-shadow: 1px 0 0 var(--border); }
 thead th:first-child { background: var(--surface-2); box-shadow: 1px 0 0 var(--border); }
 tbody tr:hover > td { background: var(--bg-soft); }
 tbody tr.in-loop > td { background: var(--int-tint); }
+tbody tr.in-loop > td:first-child { box-shadow: inset 3px 0 0 var(--int), 1px 0 0 var(--border); }
 tbody tr:target > td { background: var(--mark); color: var(--mark-ink); }
 @media (max-width: 699.98px) { td { min-width: 9rem; } }
 

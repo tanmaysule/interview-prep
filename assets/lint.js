@@ -39,16 +39,23 @@ function oldDate(t, checked) {
   return null;
 }
 
-/** Sibling badges after a link: returns { conf, doc, other } flags. */
+/** Sibling badges after a link: returns { conf, doc, outdated } flags. */
 function badgesAfter(a) {
-  const out = { conf: null, doc: false };
+  const out = { conf: null, doc: false, outdated: false };
   for (let n = a.nextSibling; n; n = n.nextSibling) {
     if (n.nodeType === 3) { if (!n.textContent.trim()) continue; break; }
     if (n.nodeType !== 1 || !n.matches('.conf,.lbl')) break;
     if (n.matches('.conf')) out.conf = n.dataset.badge;
     else if (n.dataset.badge === 'doc') out.doc = true;
+    else if (n.dataset.badge === 'outdated') out.outdated = true;
   }
   return out;
+}
+/** Inside a "Considered and left out" block: a record of what was dropped (rule 10), not a current claim. */
+function inLeftOut(node) {
+  const d = node.closest && node.closest('details');
+  const s = d && d.querySelector(':scope > summary');
+  return !!(s && /considered and left out/i.test(s.textContent));
 }
 
 function tablesWithHeader(el, re) {
@@ -296,15 +303,19 @@ export async function run(IP) {
     });
     return out;
   });
+  // A source's date is written in its link text ("[Source, Mon YYYY](url) {H}"), so each source link on a
+  // company page (or in a company row elsewhere) dated more than 18 months before the page's checked date
+  // needs {outdated} right after its badge. Years in prose ("replaced in 2024") are events, not sources, and
+  // "Considered and left out" records what was dropped. companies.json facts are flagged automatically.
   add(6, 'Company-process sources older than 18 months carry {outdated}', () => {
     const out = [];
-    each((p, el) => el.querySelectorAll('li, tr, p').forEach((node) => {
-      if (node.querySelector('li, tr, p')) return;
-      const isCompanyRow = node.tagName === 'TR' && companyRe && node.cells[0] && companyRe.test(node.cells[0].textContent);
+    each((p, el) => el.querySelectorAll('a.ext').forEach((a) => {
+      const row = a.closest('tr');
+      const isCompanyRow = !!(row && companyRe && row.cells[0] && companyRe.test(row.cells[0].textContent));
       if (!p.company && !isCompanyRow) return;
-      if (node.querySelector('[data-badge="outdated"]')) return;
-      const old = oldDate(textOf(node), p.checked);
-      if (old) out.push(at(p, node, clip(textOf(node)), 'dated ' + old));
+      if (inLeftOut(a) || badgesAfter(a).outdated) return;
+      const old = oldDate(textOf(a), p.checked);
+      if (old) out.push(at(p, a, 'Add {outdated} after "' + clip(textOf(a), 70) + '"', 'source dated ' + old));
     }));
     return out;
   });

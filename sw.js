@@ -5,7 +5,7 @@
    - One versioned cache. Activating a new version deletes every older interview-prep-* cache.
    Bump VERSION whenever this file or the precache list changes. */
 
-const VERSION = '2026-12-31.1';
+const VERSION = '2026-12-31.2';
 const CACHE = 'interview-prep-' + VERSION;
 const PRECACHE = [
   './',
@@ -15,6 +15,7 @@ const PRECACHE = [
   './assets/app.js',
   './assets/content.js',
   './assets/plan.js',
+  './assets/companies.js',
   './assets/search.js',
   './assets/lint.js',
   './assets/icons/icon.svg',
@@ -23,7 +24,8 @@ const PRECACHE = [
   './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon.png',
   './content/site.json',
-  './content/plan.json'
+  './content/plan.json',
+  './content/companies.json'
 ];
 const CDN_PRECACHE = ['https://cdn.jsdelivr.net/npm/marked@18.4.5/lib/marked.umd.js'];
 const CDN_HOST = 'cdn.jsdelivr.net';

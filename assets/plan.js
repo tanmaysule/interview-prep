@@ -134,7 +134,7 @@ function defaultCompanyTrack(company, trackId) {
   if (Array.isArray(c.depends) && c.depends.includes(trackId)) return { status: 'dep', known: true };
   return { status: 'off', known: true };
 }
-const hooks = { companyTrack: defaultCompanyTrack };
+const hooks = { companyTrack: defaultCompanyTrack, bookedDetail: null };
 
 function trackStatuses() {
   const all = companyList();
@@ -160,13 +160,38 @@ function trackStatuses() {
       why = 'None of your loops tests it';
     }
     const info = plan.trackInfo[tid] || {};
-    out.set(tid, { id: tid, status, why, name: info.name || tid, link: info.link || '', hours: Number(plan.trackHours[tid]) || sumH(plan.tasks.filter((t) => t.track === tid)) });
+    out.set(tid, { id: tid, status, why, known: unknown < loops.length, onAt: on, depAt: dep, name: info.name || tid, link: info.link || '', hours: Number(plan.trackHours[tid]) || sumH(plan.tasks.filter((t) => t.track === tid)) });
   });
   return out;
 }
 const isDone = (t) => !!IP.store.tasks[t.id];
 const isActive = (t, st) => t.goal === 'both' || (st.get(t.track) || {}).status !== 'off';
-const activeGates = (st) => plan.gates.filter((g) => (st.get(g.track) || {}).status !== 'off');
+// A gate applies when a loop tests its track. The AI gate needs a loop that is known to test AI
+// (status On in companies.json); "Depends" keeps the AI tasks but not the gate (FINAL-DESIGN 13, M3).
+// Without company data nothing is known, so every gate whose track might be tested shows.
+const CONFIRM_TRACKS = ['ai-coding', 'ai-design'];
+function gateApplies(g, st) {
+  const s = st.get(g.track) || {};
+  if (s.status === 'off') return false;
+  return !(CONFIRM_TRACKS.includes(g.track) && s.known && s.status !== 'on');
+}
+const activeGates = (st) => plan.gates.filter((g) => gateApplies(g, st));
+/** Gates for one booked loop: its company's tracks when companies.json knows it, else the gates for all loops. */
+function gatesFor(companyId, st) {
+  const c = companyList().find((x) => x.id === companyId);
+  if (!c || !c.data) return activeGates(st);
+  return plan.gates.filter((g) => {
+    const r = hooks.companyTrack(c, g.track) || {};
+    return r.status === 'on' || (r.status === 'dep' && !CONFIRM_TRACKS.includes(g.track));
+  });
+}
+/** Tracks still in the plan that one booked loop's company doesn't test (null when unknown). */
+function tracksToDrop(companyId, st) {
+  const c = companyList().find((x) => x.id === companyId);
+  if (!c || !c.data) return null;
+  return plan.trackOrder.filter((tid) => (st.get(tid) || {}).status !== 'off' && (hooks.companyTrack(c, tid) || {}).status === 'off')
+    .map((tid) => TRACK_SHORT[tid] || (plan.trackInfo[tid] || {}).name || tid);
+}
 const gateDone = (g) => IP.store.gates[g.id] === true;
 
 /* ================================================================ calendar maths */
@@ -322,12 +347,14 @@ function bannersHTML(S, m) {
   const nx = nextLoop();
   if (m === 'preparing' && nx && S.wk) {
     const days = daysBetween(today(), nx.date);
-    const gs = activeGates(S.st), open = gs.filter((g) => !gateDone(g)).length;
+    const gs = gatesFor(nx.company, S.st), open = gs.filter((g) => !gateDone(g)).length;
     if (days <= 14 && open) {
       out.push(banner('postpone', 'Postpone?', 'Your ' + loopLabel(nx) + ' is ' + relDays(nx.date) + ' and ' + open + ' of ' + gs.length + ' readiness gates are still open. Ask for at least double the time you think you need.', linkTo('study-plan/postpone', 'How to postpone')));
     }
     if (nx.date < S.wk.end) {
-      out.push(banner('compress', 'Compress the plan.', 'Your ' + loopLabel(nx) + ' (' + fmtDate(nx.date) + ') comes before the plan ends on ' + fmtDate(S.wk.end) + '. Drop the tracks it doesn\u2019t test and switch to the short plans.', linkTo('study-plan/compress', 'The 4 compress steps')));
+      const drop = tracksToDrop(nx.company, S.st);
+      const what = drop === null ? 'Drop the tracks it doesn\u2019t test' : drop.length ? 'Drop what ' + companyName(nx.company) + ' doesn\u2019t test (' + names(drop) + ')' : companyName(nx.company) + ' tests every track still in your plan, so cut depth, not tracks';
+      out.push(banner('compress', 'Compress the plan.', 'Your ' + loopLabel(nx) + ' (' + fmtDate(nx.date) + ') comes before the plan ends on ' + fmtDate(S.wk.end) + '. ' + what + ' and switch to the short plans.', linkTo('study-plan/compress', 'The 4 compress steps')));
     }
   }
   out.push(exportBanner());
@@ -382,7 +409,9 @@ function loopsCard() {
     const c = all.find((x) => x.id === b.company);
     const nm = c && c.page ? '<a href="#/' + esc(c.page) + '">' + esc(c.name) + '</a>' : esc(companyName(b.company));
     const what = esc(STAGE_NAME[b.stage] || b.stage || 'Loop');
-    return '<li class="' + (b.date < today() ? 'is-past' : '') + '"><span class="bk-main"><strong>' + nm + '</strong> ' + what + ' \u00b7 <time datetime="' + esc(b.date) + '">' + esc(fmtDate(b.date)) + '</time> <span class="muted">(' + esc(relDays(b.date)) + ')</span></span>' +
+    let detail = '';
+    if (typeof hooks.bookedDetail === 'function') { try { detail = hooks.bookedDetail(b, c) || ''; } catch (e) { console.error('bookedDetail hook failed', e); } }
+    return '<li class="' + (b.date < today() ? 'is-past' : '') + '"><span class="bk-main"><strong>' + nm + '</strong> ' + what + ' \u00b7 <time datetime="' + esc(b.date) + '">' + esc(fmtDate(b.date)) + '</time> <span class="muted">(' + esc(relDays(b.date)) + ')</span></span>' + detail +
       '<label class="check"><input type="checkbox" id="bk-asked-' + i + '" data-asked="' + i + '"' + (b.asked ? ' checked' : '') + '><span>Round list asked in writing</span></label>' +
       '<button class="link-btn" type="button" data-booked-del="' + i + '">Remove<span class="sr"> ' + esc(companyName(b.company) + ' ' + (STAGE_NAME[b.stage] || '') + ' ' + b.date) + '</span></button></li>';
   }).join('');
@@ -626,9 +655,12 @@ function calendarWidget() {
   return '<p class="widget-foot">' + esc(head) + ' Hours per week count only the tracks your loops test (track hours in each cell).</p><ol class="cal" aria-label="The ' + plan.weeks + '-week calendar">' + phases + '</ol>';
 }
 function gatesWidget() {
-  const st = trackStatuses(), hidden = plan.gates.filter((g) => (st.get(g.track) || {}).status === 'off');
+  const st = trackStatuses(), hidden = plan.gates.filter((g) => !gateApplies(g, st));
+  const off = hidden.filter((g) => (st.get(g.track) || {}).status === 'off'), dep = hidden.filter((g) => (st.get(g.track) || {}).status === 'dep');
+  const label = (g) => TRACK_SHORT[g.track] || g.track;
   return '<p class="widget-foot"><strong>Passed: <span data-bind="gates">' + esc(binds({ st, wk: null, dy: dayInfo() }).gates) + '</span></strong>. Ticks are shared with Home.</p>' + gatesList(st, 'gw-') +
-    (hidden.length ? '<p class="widget-foot muted">Hidden because none of your loops tests it: ' + esc(hidden.map((g) => TRACK_SHORT[g.track] || g.track).join(', ')) + '.</p>' : '');
+    (off.length ? '<p class="widget-foot muted">Hidden because none of your loops tests it: ' + esc(off.map(label).join(', ')) + '.</p>' : '') +
+    (dep.length ? '<p class="widget-foot muted">Hidden until a loop is confirmed to test it: ' + esc(dep.map((g) => label(g) + ' (Depends at ' + names((st.get(g.track) || {}).depAt || []) + ')').join(', ')) + '. Ask the recruiter.</p>' : '');
 }
 function widget(name, fn) {
   IP.registerWidget(name, (el) => {
@@ -988,10 +1020,13 @@ IP.plan = {
   companies: companyList,
   myLoops,
   trackStatuses: () => (plan ? trackStatuses() : new Map()),
-  /** hooks.companyTrack(company, trackId) -> { status: 'on'|'dep'|'off', known, why }. Replace to change track selection. */
+  /** hooks.companyTrack(company, trackId) -> { status: 'on'|'dep'|'off', known, why }. Replace to change track selection.
+      hooks.bookedDetail(booking, company) -> html shown under a booked loop on Home (set by companies.js). */
   hooks,
   /** Home B right column: { id, order, render(snapshot, IP) -> html }. Built in: gates (10), loops (20), bugs (30). */
   registerSideCard,
+  /** Does a readiness gate apply to My loops? (The AI gate needs a loop that is known to test AI.) */
+  gateApplies: (g) => (plan ? gateApplies(g, trackStatuses()) : true),
   mode, weekInfo: () => (plan ? weekInfo() : null), dayInfo, nextLoop, booked, target,
   refresh
 };
