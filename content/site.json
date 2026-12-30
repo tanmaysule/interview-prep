@@ -7,9 +7,43 @@
     "plan": null,
     "companies": null
   },
-  "pages": [],
-  "situations": [],
-  "changes": [],
+  "pages": [
+    {
+      "id": "system-design",
+      "title": "System design",
+      "shelf": "interview",
+      "group": "Rounds",
+      "goal": "both",
+      "file": "content/interview/system-design.md",
+      "checked": "2026-12-30",
+      "review": "~165 claims checked, 29 fixes"
+    }
+  ],
+  "situations": [
+    {
+      "t": "I have a system design round this week",
+      "href": "#/system-design/framework",
+      "goal": "interview"
+    },
+    {
+      "t": "They want me to walk through a system I built",
+      "href": "#/system-design/past-project",
+      "goal": "interview"
+    },
+    {
+      "t": "I need a quick capacity estimate for a design doc",
+      "href": "#/system-design/numbers",
+      "goal": "job"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-30",
+      "page": "system-design",
+      "text": "New page: the round at each target, senior bar, time-boxed framework, past-project deep dive, CS fundamentals, estimation numbers and a checklist.",
+      "replaces": "nothing (first version; condensed from research/system-design.md)"
+    }
+  ],
   "docLinks": [
     "https://roadmap.sh/system-design",
     "https://codingchallenges.fyi/",
