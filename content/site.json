@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30.3",
+  "version": "2026-12-30.4",
   "repo": "tanmaysule/interview-prep",
   "branch": "main",
   "modules": [
@@ -774,6 +774,12 @@
       "page": "lld",
       "text": "New page: machine coding, whiteboard OOD, practical rounds, scoring rubric, concurrency and thread-safety probes, and an 8-week practice order.",
       "replaces": "nothing (first version; condensed from research/lld-machine-coding.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "microsoft",
+      "text": "Top tip 5 now cites a source for each team running its own loop.",
+      "replaces": "the unsourced line \"Loops differ by team.\""
     }
   ],
   "docLinks": [
