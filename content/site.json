@@ -17,6 +17,16 @@
       "file": "content/interview/system-design.md",
       "checked": "2026-12-30",
       "review": "~165 claims checked, 29 fixes"
+    },
+    {
+      "id": "lld",
+      "title": "LLD, machine coding and concurrency",
+      "shelf": "interview",
+      "group": "Rounds",
+      "goal": "both",
+      "file": "content/interview/lld.md",
+      "checked": "2026-12-30",
+      "review": "~100 claims checked, 36 fixes"
     }
   ],
   "situations": [
@@ -31,8 +41,23 @@
       "goal": "interview"
     },
     {
+      "t": "My recruiter says the next round is machine coding",
+      "href": "#/lld/machine-coding",
+      "goal": "interview"
+    },
+    {
+      "t": "The interviewer says: now make it thread-safe",
+      "href": "#/lld/thread-safety",
+      "goal": "interview"
+    },
+    {
       "t": "I need a quick capacity estimate for a design doc",
       "href": "#/system-design/numbers",
+      "goal": "job"
+    },
+    {
+      "t": "I'm reviewing a teammate's class design",
+      "href": "#/lld/rubric",
       "goal": "job"
     }
   ],
@@ -42,6 +67,12 @@
       "page": "system-design",
       "text": "New page: the round at each target, senior bar, time-boxed framework, past-project deep dive, CS fundamentals, estimation numbers and a checklist.",
       "replaces": "nothing (first version; condensed from research/system-design.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "lld",
+      "text": "New page: machine coding, whiteboard OOD, practical rounds, scoring rubric, concurrency and thread-safety probes, and an 8-week practice order.",
+      "replaces": "nothing (first version; condensed from research/lld-machine-coding.md)"
     }
   ],
   "docLinks": [
