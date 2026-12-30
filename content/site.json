@@ -1,0 +1,40 @@
+{
+  "version": "2026-12-30.1",
+  "repo": "tanmaysule/interview-prep",
+  "branch": "main",
+  "modules": [],
+  "data": {
+    "plan": null,
+    "companies": null
+  },
+  "pages": [],
+  "situations": [],
+  "changes": [],
+  "docLinks": [
+    "https://roadmap.sh/system-design",
+    "https://codingchallenges.fyi/",
+    "https://github.com/ashishps1/awesome-system-design-resources?tab=readme-ov-file",
+    "https://www.youtube.com/@codeKarle/videos",
+    "https://github.com/ByteByteGoHq/system-design-101?tab=readme-ov-file#communication-protocols",
+    "https://github.com/donnemartin/system-design-primer",
+    "https://www.youtube.com/watch?v=ctDvzgZj6vw",
+    "https://www.youtube.com/@hello_interview/videos",
+    "https://www.youtube.com/@jordanhasnolife5163/playlists",
+    "https://github.com/Jeevan-kumar-Raj/Grokking-System-Design/tree/master",
+    "https://workat.tech/machine-coding/article/how-to-practice-for-machine-coding-kp0oj3sw2jca",
+    "https://github.com/workattech/flipkart-machine-coding-round",
+    "https://roadmap.sh/backend",
+    "https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems",
+    "https://atcoder.jp/contests/dp/tasks",
+    "https://github.com/liquidslr/leetcode-company-wise-problems",
+    "https://github.com/krishnadey30/LeetCode-Questions-CompanyWise",
+    "https://github.com/hxu296/leetcode-company-wise-problems-2022",
+    "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/solutions/75928/share-my-dp-solution-by-state-machine-thinking",
+    "https://leetcode.com/problems/painting-the-walls/description/",
+    "https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/description/",
+    "https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/description/",
+    "https://interviewing.io/blog/negotiate-salary-recruiter",
+    "https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/",
+    "https://huyenchip.com/ml-interviews-book/contents/chapter-3.-after-an-offer.html"
+  ]
+}

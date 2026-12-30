@@ -1,7 +1,181 @@
 # Interview Prep
 
-A preparation hub for software engineering interviews, covering DSA, System Design, LLD & Machine Coding, AI Aptitude, Behavioral, and Company Guides.
+A personal engineering handbook with two equal goals: pass senior loops at the target companies, and do the job very well once hired.
 
-**Live site:** https://tanmaysule.github.io/interview-prep/
+**Live site:** https://tanmaysule.github.io/interview-prep/ (installable as an app on desktop and phone)
 
-This is a plain static site with no build step. GitHub Pages serves it directly from the root of the `main` branch.
+It is plain Markdown plus JSON, rendered in the browser by a small app. There is no build step, no `package.json` and no `node_modules`. GitHub Pages serves the root of `main`. The authoritative design is `FINAL-DESIGN.md` in the workspace (not in this repo).
+
+## Preview locally
+
+```sh
+cd interview-prep
+python3 -m http.server 8000
+# open http://localhost:8000/        (add ?dev=1 to list dev-only pages, e.g. the sample)
+```
+
+`fetch()` does not work on `file://`, so always use a local server. Open `http://localhost:8000/?dev=1#/dev-sample` to see every convention rendered, and `#/lint` for the curation check.
+
+## Run the curation check before every commit that touches `content/`
+
+Open `#/lint` (or Settings, then Curation check). Every row should say **Pass** (or **n/a** where its data does not exist yet). It checks curation rules 1, 3, 4, 5, 6, 7, 8, 9 and 11, plus data integrity: JSON parse errors with line numbers, missing files, duplicate ids, H2s without a `{#id}`, the two-goal strip coming first, Markdown H1s and stray HTML-looking text. Add `?dev=1` to include dev pages.
+
+For headless runs the results are also on `window.__lint` (JSON), and `<html data-lint="pass|fail">` is set when the run finishes. The Playwright harness lives outside this repo, in the workspace `qa/` folder.
+
+## Files
+
+```
+index.html             shell: top bar, sidebar, main, rail, phone tab bar, dialogs; pinned marked tag with SRI
+manifest.webmanifest   PWA manifest (name, icons, standalone display)
+sw.js                  service worker: network-first for this site, cache-first for pinned CDN files
+.nojekyll              keep: GitHub Pages must serve raw .md files and the _dev folder
+assets/app.css         tokens (light-dark()), layout, components, print
+assets/app.js          router, site.json, sidebar, Home, page view, settings, storage, export/import, extension API
+assets/content.js      marked extensions for the conventions below + the DOM pass (strip, sections, tables, widgets)
+assets/search.js       lazy: MiniSearch 7.3.0 section index and the search dialog
+assets/lint.js         lazy: the curation check (#/lint)
+assets/icons/          icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+content/site.json      the manifest (contract below)
+content/_dev/sample.md dev-only page that exercises every convention (hidden unless ?dev=1)
+content/interview/_template.md, content/companies/_template.md, content/job/_template.md
+```
+
+Pinned libraries (hashes re-verified 2026-12-30 with `curl` and `openssl dgst -sha384 -binary | openssl base64 -A`):
+
+| Library | URL | SRI |
+|---|---|---|
+| marked 18.4.5 | `https://cdn.jsdelivr.net/npm/marked@18.4.5/lib/marked.umd.js` | `sha384-tVaVilzWswaJjthsz/Ae2W18+a01p/VwON5ZPyNwRltEpUKnzvti2sIN0wzU49S/` |
+| MiniSearch 7.3.0 (loaded on first search) | `https://cdn.jsdelivr.net/npm/minisearch@7.3.0/dist/umd/index.js` | `sha384-uMzRu8yp+SmVVA08PHq3hURD4jIhQc1QQFICQjvRRyC30+oBdJKZYTQlLGIKCB9u` |
+
+If the CDN ever fails for good, copy the same two files into `assets/vendor/`, check the hashes match, and point the `src` in `index.html` (marked) and `MS_URL` in `assets/search.js` at them.
+
+## Markdown conventions (the whole authoring vocabulary)
+
+| Write | Renders as |
+|---|---|
+| `## Heading {#stable-id}` | An H2 with a stable anchor. Put a `{#id}` on every H2 (lint checks it). H3s may have one too |
+| `[Source, Mon YYYY](url) {H}` / `{M}` / `{L}` | A link plus a confidence badge: H filled (primary or official), M tinted (trusted secondary or vendor), L dashed (single report) |
+| `{ours}` `{vendor}` `{doc}` `{outdated}` | Labels: "our synthesis", "vendor data", "from your doc", "may be outdated". A `{doc}` link counts as badged |
+| `> [!INTERVIEW]` then `> [!JOB]` | The two-goal strip. It must be the first block on every page, in that order |
+| `> [!TLDR]` | The TL;DR box (at most 6 bullets) |
+| `> [!SCRIPT] {ours}` | A script or template with a Copy button. One per situation |
+| `> [!WARNING] Title`, `> [!NOTE]`, `> [!TIP]` (also `IMPORTANT`, `CAUTION`) | Callouts, in GitHub's alert syntax, so files preview well on GitHub |
+| `- [ ] Do the thing {id:stable-id}` | A saved checkbox, key `page-id:stable-id`. Without an id the key is a slug of the text, so add an id if the wording may change |
+| `<details class="more"><summary>Considered and left out (3)</summary>` + blank line + content + blank line + `</details>` | A collapsed block (the blank lines let Markdown render inside it) |
+| `<div data-widget="tracks"></div>` (also `calendar`, `gates`, `compare`, `loop`, `glance`, `recruiter`) | A live widget rendered from JSON. Until its module ships, a labelled placeholder shows |
+| `Books B2` | Links to the Books page row automatically (`#/books/b2`). Until a `books` page exists it renders as plain bold text. Mention books by ID only |
+
+Also automatic: the page header (breadcrumb, H1 from site.json, Mark reviewed, goal pill, checked date, review stats, reading time), "On this page", the collected **Sources** list, external-link markers, the "Edit on GitHub" footer and previous/next links.
+
+Writing rules that lint enforces: paragraphs of at most 3 sentences and 60 words; quotes under 15 words; absolute dates (never "recently", "this year", "nowadays"); no filler phrases; no "SDE" or level in a page title. Write `&lt;` for a literal `<` (text like `<reason>` would be read as an HTML tag).
+
+## site.json contract
+
+`content/site.json` is the only manifest: GitHub Pages cannot list a folder, so every page is registered here. It is fetched with `cache: 'no-cache'`; each page is fetched with `?v=<checked>`, so bumping `checked` busts GitHub Pages' ~10-minute cache.
+
+```json
+{
+  "version": "2026-12-30.1",
+  "repo": "tanmaysule/interview-prep",
+  "branch": "main",
+  "modules": [],
+  "data": { "plan": null, "companies": null },
+  "pages": [
+    { "id": "system-design", "title": "System design", "shelf": "interview", "group": "Rounds", "goal": "both",
+      "file": "content/interview/system-design.md", "checked": "2026-12-30", "review": "~165 claims checked, 29 fixes" }
+  ],
+  "situations": [ { "t": "I just got my first mentee", "href": "#/mentoring/modes", "goal": "job" } ],
+  "changes": [ { "date": "2026-12-30", "page": "study-plan", "text": "New page: hours, calendar, gates, mock plan.", "replaces": "nothing (gap in INDEX 4.1)" } ],
+  "docLinks": [ "https://roadmap.sh/system-design" ]
+}
+```
+
+| Key | Required | Meaning |
+|---|---|---|
+| `version` | yes | Bump on any content release. Shown in Settings |
+| `repo`, `branch` | yes / no (`main`) | Used for the "Edit on GitHub" and source links |
+| `modules` | no | ES modules loaded after site.json and before the first render, e.g. `["assets/plan.js"]`. See Extension points |
+| `data.plan`, `data.companies` | no | Paths to `content/plan.json` and `content/companies.json` once they exist (`null` until then, so nothing 404s). Read with `IP.loadData('plan')`; lint parses them and reports errors with line numbers |
+| `pages[]` | yes | Sidebar order is array order. Fields below |
+| `situations[]` | no | "Jump to a situation" on Home and in the empty search box (up to 8; aim for 4 interview + 4 job). `t`, `href` (`#/page/section`), `goal` |
+| `changes[]` | no | The "What changed" feed on Home (latest 5). `date`, `page`, `text`, and `replaces` (rule 9: lint fails without it) |
+| `docLinks[]` | no | Every link from your original doc. Lint checks each appears somewhere on the site, and each `{doc}` URL lives on one page only |
+
+Page fields:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Lowercase, digits and hyphens; unique; also the route (`#/id`). `search` and `lint` are reserved |
+| `title` | yes | The H1 and tab title. No "SDE" and no level (rule 11) |
+| `shelf` | yes | `interview`, `job` or `reference` |
+| `group` | no | Collapsible sidebar group within the shelf (e.g. `Rounds`, `Companies`, `Technical craft`). Omit for a top-level page |
+| `goal` | yes | `interview`, `job` or `both` (goal pill, search filter) |
+| `file` | yes | Path to the `.md` file, relative to the site root |
+| `checked` | yes | `YYYY-MM-DD`. Drives "Checked", the cache-busting `?v=`, and the ● "updated since you reviewed it" marker |
+| `review` | no | Review stats for the meta line, e.g. `~165 claims checked, 29 fixes` |
+| `company` | no | Company id (matches `companies.json`). Marks a company page: "My loops" ordering, tab-bar highlighting, company lint checks |
+| `dev` | no | `true` hides the page from the sidebar, prev/next, search, Home and lint unless the URL has `?dev=1` |
+
+Special ids: a page with id `companies` is the Companies tab target (until it exists, the tab shows a placeholder); a page with id `books` turns every `Books Bn` into a link to its table rows (a table whose first column is `ID` with values `B1`…`B10` gets row anchors `b1`…`b10`).
+
+## Recipes
+
+**Update a fact**
+1. Edit the line with the page footer's "Edit on GitHub" link. Keep its link, badge and date.
+2. Bump `checked` for that page in `site.json`.
+3. If the change replaces text, add a `changes` entry saying what it replaces (rule 9).
+4. Open `#/lint`.
+
+**Add a page**
+1. Copy the right `_template.md` (`content/interview/`, `content/job/` or `content/companies/`).
+2. Add one line to `site.json` `pages`.
+3. Link to it from its parent page in one line.
+4. Open `#/lint`.
+
+**Add a company**
+1. Add an entry to `companies.json`, with every fact as `{t, s, c, d}`.
+2. Copy `content/companies/_template.md`.
+3. Add one line to `site.json` with `"group": "Companies"` and `"company": "<id>"`.
+
+**Add a plan task:** append it to `plan.json` with a new id. To retire one, set `"retired": true`; never delete or reuse an id.
+
+**Add a book:** edit `books.md` only. The cap is 10, so name the book it replaces.
+
+**Drop content:** move it to the page's "Considered and left out" block with a one-line reason (rule 10).
+
+## Progress, export and the app
+
+- All progress (checklists, reviewed pages, loops, plan dates, bug list, recruiter answers) lives in one localStorage key, `interview-prep:v1`. If storage is blocked it is kept in memory for the session.
+- **Export after big sessions.** Safari can delete site data after 7 days without a visit. Settings has Export, Import (checks the version and merges) and Reset.
+- Mark reviewed stores today's date; the sidebar shows ✓ for reviewed pages and ● when a page's `checked` date moves past your review.
+- **Install:** desktop Chrome/Edge: the install icon in the address bar. iPhone Safari: Share, then Add to Home Screen. Android Chrome: menu, then Install app.
+- **Service worker (`sw.js`):** network-first for every file of this site, so online you always get the latest version and the cached copy is used only offline. Pinned CDN files are cache-first (their URLs never change). Bump `VERSION` in `sw.js` when you change the precache list; old caches are deleted on activation. Add `?sw=0` to a URL once to unregister it and clear its caches.
+
+## Extension points (for `plan.js` and the company features)
+
+`assets/app.js` exports `IP` (also `window.IP`). Add a module to `site.json` `modules`, then register hooks at its top level:
+
+```js
+// assets/plan.js
+import { IP } from './app.js';
+
+IP.registerHomeSection({ id: 'dashboard', order: 10, render: (ctx) => '<h2 class="sec">This week</h2>…' });
+IP.registerWidget('gates', (el, { store, loadData }) => { /* fill el */ });
+IP.registerPageEnhancer(({ page, slots }) => { slots.afterStrip.innerHTML = '…From your plan…'; });
+IP.registerSettingsSection({ id: 'loops', order: 20, render: () => '<fieldset class="set-sec">…</fieldset>' });
+IP.registerLintCheck({ rule: 3, name: 'Plan gates link to a page', run: ({ data, siteIssue }) => [] });
+IP.on('store', (store) => {});   // also 'ready', 'route', 'page', 'home'
+```
+
+| Hook | What it gives you |
+|---|---|
+| `registerHomeSection({ id, order, render(ctx) })` | A Home block. Core blocks: `situations` (order 50) and `changes` (90); registering the same id replaces one. `ctx.eyebrow` is the empty eyebrow line above the H1 (e.g. "Preparing · Week 3 of 16") |
+| `registerWidget(name, fn(el, ctx))` | Renders `<div data-widget="name">`. `ctx` has `IP`, `page`, `store`, `site`, `loadData` |
+| `registerPageEnhancer(fn(ctx))` | Runs after each content page renders. `ctx.slots.afterStrip` (under the two-goal strip: "From your plan", loop strip), `ctx.slots.headerChips` (under the meta line: company chips), `ctx.slots.headerActions` (next to Mark reviewed: "In My loops") |
+| `registerSettingsSection({ id, order, render })` | A block in Settings. Core: `theme` (10), `progress` (80), `tools` (90) |
+| `registerLintCheck({ rule, name, run(ctx) })` | Return issues (`ctx.at(page, node, text)` or `ctx.siteIssue(text)`), or `null` for "n/a" |
+| `IP.store`, `IP.save()`, `IP.update(fn)` | The `interview-prep:v1` object (shape in FINAL-DESIGN section 8). Keys `loops`, `planStart`, `status`, `jobStart`, `tasks`, `gates`, `booked`, `bugs`, `habits`, `recruiter` are reserved for plan and company features |
+| `IP.loadData(name)`, `IP.getRendered(page)`, `IP.pages`, `IP.page(id)`, `IP.companies()` | Data access: JSON from `site.data`, a rendered page (sections, checklists, headings), visible pages, company pages |
+| `IP.rerender()`, `IP.navigate(href)`, `IP.toast(msg)`, `IP.copyText(text)`, `IP.pill(goal)`, `IP.esc(s)` | UI helpers |
+
+Base styles for the components those features need are already in `app.css`: `.kpis`/`.kpi`, `.banner`, `.card`, `.task-row`, `.chip`, `details.carry`, `.status-on|off|dep`, `ol.loop` with `.chip-round`, `.meter` (`role="progressbar"`) and `.situations`.
