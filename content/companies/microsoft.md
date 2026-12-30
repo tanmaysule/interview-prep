@@ -21,7 +21,7 @@
 2. **Go deep on design.** "Not deep enough" is the most common senior rejection reason candidates give ([Educative, Dec 2026](https://www.educative.io/interview/companies/microsoft) {M}). Cover the official list: CAP, partitioning, replication, auto-scaling, high availability ([60-minute framework](#/system-design/framework-60)).
 3. **For India loops, be ready for LLD** (often reported, not guaranteed): SOLID, patterns, worker pools, thread-safe structures ([Whiteboard OOD](#/lld/whiteboard-ood)). For team roles such as Azure Storage, revise that domain's internals ([CS fundamentals](#/system-design/cs-fundamentals)).
 4. **Treat the AA as a real interview, even if it's billed as informal.** Prepare a 10-minute deep dive on your strongest project and two growth-mindset stories (a failure and what you learned) ([Past-project deep dive](#/system-design/past-project)) {ours}.
-5. **Ask about the team's loop:** which rounds, OA or phone screen, whether any round allows AI, and 63 or 64. Loops differ by team.
+5. **Ask about the team's loop:** which rounds, OA or phone screen, whether any round allows AI, and 63 or 64. Each team runs its own loop ([Educative, Dec 2026](https://www.educative.io/interview/companies/microsoft) {M}).
 
 ## The Microsoft loop {#loop}
 
