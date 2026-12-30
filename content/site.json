@@ -1,13 +1,33 @@
 {
-  "version": "2026-12-30.1",
+  "version": "2026-12-30.2",
   "repo": "tanmaysule/interview-prep",
   "branch": "main",
-  "modules": [],
+  "modules": [
+    "assets/plan.js"
+  ],
   "data": {
-    "plan": null,
+    "plan": "content/plan.json",
     "companies": null
   },
   "pages": [
+    {
+      "id": "study-plan",
+      "title": "Study plan and how to practise",
+      "shelf": "interview",
+      "group": "Start",
+      "goal": "interview",
+      "file": "content/interview/study-plan.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "coding",
+      "title": "Coding (DSA)",
+      "shelf": "interview",
+      "group": "Rounds",
+      "goal": "interview",
+      "file": "content/interview/coding.md",
+      "checked": "2026-12-30"
+    },
     {
       "id": "system-design",
       "title": "System design",
@@ -27,6 +47,397 @@
       "file": "content/interview/lld.md",
       "checked": "2026-12-30",
       "review": "~100 claims checked, 36 fixes"
+    },
+    {
+      "id": "ai",
+      "title": "AI aptitude and AI-assisted rounds",
+      "shelf": "interview",
+      "group": "Rounds",
+      "goal": "both",
+      "file": "content/interview/ai.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "behavioral",
+      "title": "Behavioral and senior signals",
+      "shelf": "interview",
+      "group": "Rounds",
+      "goal": "interview",
+      "file": "content/interview/behavioral.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "hiring",
+      "title": "Hiring process and team matching",
+      "shelf": "interview",
+      "group": "Getting hired",
+      "goal": "interview",
+      "file": "content/hiring/process.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "resume",
+      "title": "Referrals and resume",
+      "shelf": "interview",
+      "group": "Getting hired",
+      "goal": "interview",
+      "file": "content/hiring/resume.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "compensation",
+      "title": "Compensation and negotiation",
+      "shelf": "interview",
+      "group": "Getting hired",
+      "goal": "interview",
+      "file": "content/hiring/compensation.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "google",
+      "title": "Google",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "google",
+      "file": "content/companies/google.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "meta",
+      "title": "Meta",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "meta",
+      "file": "content/companies/meta.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "microsoft",
+      "title": "Microsoft",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "microsoft",
+      "file": "content/companies/microsoft.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "apple",
+      "title": "Apple",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "apple",
+      "file": "content/companies/apple.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "uber",
+      "title": "Uber",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "uber",
+      "file": "content/companies/uber.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "airbnb",
+      "title": "Airbnb",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "airbnb",
+      "file": "content/companies/airbnb.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "stripe",
+      "title": "Stripe",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "stripe",
+      "file": "content/companies/stripe.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "databricks",
+      "title": "Databricks",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "databricks",
+      "file": "content/companies/databricks.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "rippling",
+      "title": "Rippling",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "rippling",
+      "file": "content/companies/rippling.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "cloudflare",
+      "title": "Cloudflare",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "cloudflare",
+      "file": "content/companies/cloudflare.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "rubrik",
+      "title": "Rubrik",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "rubrik",
+      "file": "content/companies/rubrik.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "nutanix",
+      "title": "Nutanix",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "nutanix",
+      "file": "content/companies/nutanix.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "harness",
+      "title": "Harness",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "harness",
+      "file": "content/companies/harness.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "design-docs",
+      "title": "Design docs and ADRs",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/design-docs.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "code-review",
+      "title": "Code review",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/code-review.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "slos",
+      "title": "SLOs and alerting",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/slos.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "on-call",
+      "title": "On-call and incidents",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/on-call.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "postmortems",
+      "title": "Blameless postmortems",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/postmortems.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "reliability",
+      "title": "Reliability patterns",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/reliability.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "rollouts",
+      "title": "Safe rollouts",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/rollouts.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "migrations",
+      "title": "Schema and data migrations",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/migrations.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "testing",
+      "title": "Testing strategy",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/testing.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "tech-debt",
+      "title": "Tech debt",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/tech-debt.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "performance",
+      "title": "Performance debugging",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/performance.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "security",
+      "title": "Security and privacy",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/security.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "cost",
+      "title": "Cost awareness",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/cost.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "llm-production",
+      "title": "LLM features in production",
+      "shelf": "job",
+      "group": "Technical craft",
+      "goal": "job",
+      "file": "content/job/llm-production.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "alignment",
+      "title": "Creating alignment",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/alignment.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "product-sense",
+      "title": "Product sense",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/product-sense.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "stakeholders",
+      "title": "Stakeholders and communication",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/stakeholders.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "mentoring",
+      "title": "Mentoring juniors",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/mentoring.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "project-leadership",
+      "title": "Project leadership",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/project-leadership.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "influence",
+      "title": "Influence without authority",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/influence.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "reviews-promo",
+      "title": "Reviews, promotion and your brag doc",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/reviews-promo.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "first-90-days",
+      "title": "First 90 days",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/first-90-days.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "books",
+      "title": "Books",
+      "shelf": "reference",
+      "group": "",
+      "goal": "both",
+      "file": "content/reference/books.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "experts",
+      "title": "Experts and what we left out",
+      "shelf": "reference",
+      "group": "",
+      "goal": "both",
+      "file": "content/reference/experts.md",
+      "checked": "2026-12-30"
     }
   ],
   "situations": [
@@ -36,18 +447,18 @@
       "goal": "interview"
     },
     {
-      "t": "They want me to walk through a system I built",
-      "href": "#/system-design/past-project",
-      "goal": "interview"
-    },
-    {
       "t": "My recruiter says the next round is machine coding",
       "href": "#/lld/machine-coding",
       "goal": "interview"
     },
     {
-      "t": "The interviewer says: now make it thread-safe",
-      "href": "#/lld/thread-safety",
+      "t": "My loop has an AI-assisted coding round",
+      "href": "#/ai/ai-coding",
+      "goal": "interview"
+    },
+    {
+      "t": "A recruiter asks for my expected salary",
+      "href": "#/compensation/no-number",
       "goal": "interview"
     },
     {
@@ -59,9 +470,283 @@
       "t": "I'm reviewing a teammate's class design",
       "href": "#/lld/rubric",
       "goal": "job"
+    },
+    {
+      "t": "I'm shipping my first LLM feature at work",
+      "href": "#/ai/working-with-ai",
+      "goal": "job"
+    },
+    {
+      "t": "I just got my first mentee",
+      "href": "#/mentoring/modes",
+      "goal": "job"
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-30",
+      "page": "study-plan",
+      "text": "New page: tracks for your loops, the 16-week calendar, readiness gates, compress and postpone rules, the mock plan and practice loops. Adds the plan dashboard data (plan.json).",
+      "replaces": "nothing (gap in INDEX 4.1; condensed from research/study-plan.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "coding",
+      "text": "New page: the coding round at your targets, the 45-minute plan, MIKE when stuck, Google-style follow-ups, AtCoder DP, a ten-week plan and patterns.",
+      "replaces": "nothing (first version; condensed from research/dsa.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "ai",
+      "text": "New page: how AI aptitude is tested, AI policy at your targets, the AI-assisted coding and AI system design rounds, your 13 points and a six-week plan.",
+      "replaces": "nothing (first version; condensed from research/ai-aptitude.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "behavioral",
+      "text": "New page: the level check, CARL stories, the story bank and 12 slots, a mapping matrix, 30 drill questions and red flags.",
+      "replaces": "nothing (first version; condensed from research/behavioral-leadership.md sections 1-7)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "hiring",
+      "text": "New page: the stages, recruiter screen, hiring committees and debriefs, team matching, and India and UK notes.",
+      "replaces": "nothing (first version; condensed from research/behavioral-leadership.md section 8)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "resume",
+      "text": "New page: referrals, a resume checklist and a bullet template.",
+      "replaces": "nothing (first version; condensed from research/behavioral-leadership.md sections 9-10)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "compensation",
+      "text": "New page: your doc's rules, level mapping across targets, senior pay in India, London and the US, timing, down-levels, the offer call and comparing offers.",
+      "replaces": "nothing (first version; condensed from research/comp-negotiation.md; the one home for level mapping)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "google",
+      "text": "New page: Google at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-a.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "meta",
+      "text": "New page: Meta at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-a.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "microsoft",
+      "text": "New page: Microsoft at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-a.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "apple",
+      "text": "New page: Apple at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-a.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "uber",
+      "text": "New page: Uber at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-a.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "airbnb",
+      "text": "New page: Airbnb at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-a.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "stripe",
+      "text": "New page: Stripe at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-b.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "databricks",
+      "text": "New page: Databricks at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-b.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "rippling",
+      "text": "New page: Rippling at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-b.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "cloudflare",
+      "text": "New page: Cloudflare at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-b.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "rubrik",
+      "text": "New page: Rubrik at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-b.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "nutanix",
+      "text": "New page: Nutanix at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-b.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "harness",
+      "text": "New page: Harness at a glance, top 5 tips, the loop and how each round is scored, reported themes, AI-tool policy, India and London, timeline and recruiter answers.",
+      "replaces": "nothing (first version; condensed from research/companies-b.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "design-docs",
+      "text": "New page: which document to write, practices, design doc and ADR templates, and failure modes.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 1)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "code-review",
+      "text": "New page: what to check in order, practices, reviewing AI-written code and a PR description template.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 2)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "slos",
+      "text": "New page: SLOs in six steps, error budgets, burn-rate paging, the observability SLOs need and an error-budget policy.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 3)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "on-call",
+      "text": "New page: when to declare an incident, incident roles, healthy on-call load and a status update script.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 4)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "postmortems",
+      "text": "New page: when to write a postmortem, a template, blameless review questions and a checklist.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 5)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "reliability",
+      "text": "New page: rules of thumb for remote calls, a new-dependency script and where experts disagree.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 6)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "rollouts",
+      "text": "New page: the staged pipeline, feature flags by type, lessons from the 2025 outages and rollback readiness.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 7)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "migrations",
+      "text": "New page: expand, migrate, contract; practices and a migration plan script.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 8)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "testing",
+      "text": "New page: practices, a per-PR test check, failure modes and where testing experts disagree.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 9)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "tech-debt",
+      "text": "New page: Google's 10 categories of tech debt, a debt register and asking for debt time.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 10)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "performance",
+      "text": "New page: practices, the usual backend suspects, a slow-service note and a checklist.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 11)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "security",
+      "text": "New page: a four-question threat model, OWASP Top 10:2025 as checks and a privacy review script.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 12)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "cost",
+      "text": "New page: practices, usual cost surprises, cutting cost to a target and a cost section for design docs.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 13)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "llm-production",
+      "text": "New page: practices for LLM features in production and an LLM launch review script.",
+      "replaces": "nothing (first version; split from research/onjob-technical.md section 14)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "alignment",
+      "text": "New page: practices, a disagree-and-commit script, the top of a decision doc and failure modes.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 1)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "product-sense",
+      "text": "New page: which risk is yours, practices and a script for saying no well.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 2)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "stakeholders",
+      "text": "New page: practices, a weekly status update, escalating well and a joint decision brief.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 3)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "mentoring",
+      "text": "New page: three mentoring modes, practices, the tech lead role without managing and feedback to a mentee.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 4)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "project-leadership",
+      "text": "New page: scope and kickoff, estimates in ranges, the premortem, execution rhythm, landing cross-team work and a one-page brief.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 5)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "influence",
+      "text": "New page: practices, your negotiation rules applied at work and sharing a practice without lobbying.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 6)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "reviews-promo",
+      "text": "New page: how reviews and calibration work, a cycle checklist, the brag doc, glue work and the senior-to-staff path.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 7)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "first-90-days",
+      "text": "New page: before day 1, a week-by-week plan and the first 1:1 with your manager.",
+      "replaces": "nothing (first version; split from research/onjob-leadership.md section 8)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "books",
+      "text": "New page: the book list, what to read at each stage and how a book gets in. The only page that recommends books.",
+      "replaces": "nothing (first version; condensed from research/books.md)"
+    },
+    {
+      "date": "2026-12-30",
+      "page": "experts",
+      "text": "New page: who we trust and why, where experts disagree, and what we left out.",
+      "replaces": "nothing (first version; condensed from research/expert-plans.md)"
+    },
     {
       "date": "2026-12-30",
       "page": "system-design",
