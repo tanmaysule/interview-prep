@@ -50,7 +50,7 @@ LLD-type rounds only; full loops, timelines and question themes are on each comp
 | [Nutanix](#/nutanix) | LLD plus OS, multithreading and LRU-variant questions. Senior 2025-2026 data is thin: prepare OS + concurrency + LLD | High | [LeetCode, Nov 2024](https://leetcode.com/discuss/post/6144324/) {L} {outdated} |
 | [Harness](#/harness) | A Jan 2026 India senior loop had its own LLD round (Glassdoor). The official guide names Design and an AI round on an existing codebase, not LLD | Low-medium | [Harness India candidate guide](https://www.harness.io/company/careers/india/engineering-candidate-guide) {H}; [Glassdoor, Jan 2026](https://www.glassdoor.com/Interview/Harness-Interview-E1828521-RVW103198971.htm) {L} |
 
-**India vs US and London.** India loops expect runnable code and a demo in machine coding ([workat.tech, what is machine coding, undated](https://workat.tech/machine-coding/article/what-is-a-machine-coding-round-omfn1w54ojlg) {M}). Pattern names: see [our call](#/lld/disagree). No London-specific LLD differences were found.
+**India vs US and London.** India loops expect runnable code and a demo in machine coding ([workat.tech, what is machine coding, undated](https://workat.tech/machine-coding/article/what-is-a-machine-coding-round-omfn1w54ojlg) {M}); no London-specific LLD differences were found. Pattern names: see [our call](#/lld/disagree).
 
 ## Senior signals in LLD rounds {#senior}
 

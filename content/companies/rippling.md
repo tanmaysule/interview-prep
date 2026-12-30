@@ -3,7 +3,7 @@
 > - **Level trap:** the numbers run higher than Google's. One Blind reply maps L6/L7/L8 to Meta E4/E5/E6 ([Blind, Nov 2022](https://www.teamblind.com/post/rippling-levels-nn7acco3) {L} {outdated}), so an L6 offer is a mid-level offer.
 
 > [!JOB]
-> - **After you join: equity is private.** Last priced round: $16.8B (May 2025), with a $200M tender for current and former employees; the CEO said an IPO was not imminent ([TechCrunch, May 2025](https://techcrunch.com/2025/05/09/rippling-raises-450m-at-a-16-8b-valuation-reveals-yc-is-a-customer) {M}, [CNBC via NBC Washington, May 2025](https://www.nbcwashington.com/news/business/money-report/rippling-valued-at-16-8-billion-as-hr-software-startup-raises-450-million-says-ipo-not-imminent/3910452/) {M} {outdated}). How to value it: [Private stock](#/compensation/private).
+> - **After you join: equity is private.** Last priced round: $16.8B (May 2025), with a $200M tender for current and former employees; the CEO said an IPO was not imminent ([TechCrunch, May 2025](https://techcrunch.com/2025/05/09/rippling-raises-450m-at-a-16-8b-valuation-reveals-yc-is-a-customer) {M} {outdated}, [CNBC via NBC Washington, May 2025](https://www.nbcwashington.com/news/business/money-report/rippling-valued-at-16-8-billion-as-hr-software-startup-raises-450-million-says-ipo-not-imminent/3910452/) {M} {outdated}). How to value it: [Private stock](#/compensation/private).
 > - **Tip 3's HR and payroll basics are the daily work,** not only interview follow-ups, so that prep doubles as onboarding {ours}.
 
 <div data-widget="loop"></div>
