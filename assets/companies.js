@@ -20,7 +20,7 @@ import { IP } from './app.js';
 /* ================================================================ constants */
 const FACTS = ['level', 'signature', 'ai', 'timeline', 'inperson', 'india', 'ukeu'];
 const FACT_NAME = { level: 'Senior level', signature: 'Signature round', ai: 'AI policy', timeline: 'Timeline', inperson: 'In person or virtual', india: 'India', ukeu: 'UK and Europe' };
-const KNOWN_KEYS = new Set(['id', 'name', 'checked', 'note', ...FACTS, 'dsa', 'tracks', 'rounds', 'ask']);
+const KNOWN_KEYS = new Set(['id', 'name', 'checked', 'note', ...FACTS, 'dsa', 'tracks', 'rounds', 'ask', 'salaryAnchor', 'salaryEu']);
 const FALLBACK_TRACKS = {
   dsa: 'Coding (DSA)', sd: 'System design', lld: 'LLD and machine coding', concurrency: 'Concurrency',
   practical: 'Practical rounds', 'ai-coding': 'AI-assisted coding', 'ai-design': 'AI system design',

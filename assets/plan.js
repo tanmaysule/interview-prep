@@ -19,9 +19,9 @@ import { IP } from './app.js';
 
 /* ================================================================ constants */
 const FALLBACK_COMPANIES = [
-  ['google', 'Google'], ['meta', 'Meta'], ['microsoft', 'Microsoft'], ['apple', 'Apple'], ['uber', 'Uber'],
-  ['airbnb', 'Airbnb'], ['stripe', 'Stripe'], ['databricks', 'Databricks'], ['rippling', 'Rippling'],
-  ['cloudflare', 'Cloudflare'], ['rubrik', 'Rubrik'], ['nutanix', 'Nutanix'], ['harness', 'Harness']
+  ['airbnb', 'Airbnb'], ['apple', 'Apple'], ['cloudflare', 'Cloudflare'], ['databricks', 'Databricks'],
+  ['google', 'Google'], ['harness', 'Harness'], ['meta', 'Meta'], ['microsoft', 'Microsoft'], ['nutanix', 'Nutanix'],
+  ['rippling', 'Rippling'], ['rubrik', 'Rubrik'], ['stripe', 'Stripe'], ['uber', 'Uber']
 ];
 // "DSA, system design and behavioral apply everywhere" (study-plan TL;DR); recruiters and negotiation too.
 const CORE_TRACKS = ['dsa', 'sd', 'behavioral', 'negotiation'];

@@ -106,7 +106,8 @@ Writing rules that lint enforces: paragraphs of at most 3 sentences and 60 words
 | `repo`, `branch` | yes / no (`main`) | Used for the "Edit on GitHub", source and "Report a mistake" links |
 | `modules` | no | ES modules loaded after site.json and before the first render, e.g. `["assets/plan.js"]`. See Extension points |
 | `data.plan`, `data.companies` | no | Paths to `content/plan.json` and `content/companies.json` (`null` turns one off, so nothing 404s). Read with `IP.loadData('plan')`; lint parses them and reports errors with line numbers |
-| `pages[]` | yes | Sidebar order is array order. Fields below |
+| `groups` | no | Per sidebar group: `{ "<group>": { "blurb": "one line", "strip": [{ "t", "href" }] } }`. `blurb` describes the group; `strip` adds extra links to the group's sibling strip |
+| `pages[]` | yes | Sidebar order is array order (it also sets previous/next and the search "Pages" order). Fields below |
 | `situations[]` | no | "Jump to a situation" on Home and in the empty search box (up to 8; aim for 4 interview + 4 job). `t`, `href` (`#/page/section`), `goal` |
 | `changes[]` | no | The "What changed" feed on Home (latest 5). `date`, `text`, `page` (omit it for a site-wide entry) and `replaces` (rule 9: lint fails without it; it is a note for editors and is not shown on Home) |
 
@@ -117,7 +118,8 @@ Page fields:
 | `id` | yes | Lowercase, digits and hyphens; unique; also the route (`#/id`). `search` and `lint` are reserved |
 | `title` | yes | The H1 and tab title. No "SDE" and no level (rule 11) |
 | `shelf` | yes | `interview`, `job` or `reference` |
-| `group` | no | Collapsible sidebar group within the shelf (e.g. `Rounds`, `Companies`, `Technical craft`). Omit for a top-level page |
+| `group` | no | Collapsible sidebar group within the shelf (e.g. `Rounds`, `Companies`, `Design and ship`). Empty or omitted for a top-level page |
+| `start`, `blurb` | no | A start label (e.g. `Start here`) and a one-line description for the page's start row on Home |
 | `goal` | yes | `interview`, `job` or `both` (goal pill, search filter) |
 | `file` | yes | Path to the `.md` file, relative to the site root |
 | `checked` | yes | `YYYY-MM-DD`. Drives "Checked", the cache-busting `?v=`, and the ● "updated since you reviewed it" marker |
@@ -143,7 +145,7 @@ Special ids: a page with id `companies` is the Companies tab target (until it ex
 **Add a company**
 1. Add an entry to `companies.json` (shape below), with every fact as `{t, s, c, d}`: text, source URL, confidence `H`/`M`/`L`, source date (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`).
 2. Copy `content/companies/_template.md`.
-3. Add one line to `site.json` with `"group": "Companies"` and `"company": "<id>"`.
+3. Add one line to `site.json` with `"group": "Companies"` and `"company": "<id>"`. Company pages and `companies.json` entries are both kept A to Z by name, after the overview.
 4. Open `#/lint`: it checks the entry is complete, its round `teach` links resolve, the page has the `loop`, `glance` and `recruiter` widgets and at most 5 tips, and that page links to old sources carry `{outdated}`.
 
 ```json
@@ -159,6 +161,7 @@ Special ids: a page with id `companies` is the Companies tab target (until it ex
 ```
 
 - **`tracks` is the one home for track selection.** `"lld"` is On, `"lld?"` is Depends, a missing track is Off. Track ids are the keys of `plan.json` `trackInfo`. Home, the Study plan's tracks table and Compare all compute from it.
+- **`salaryAnchor`** (required) is the id of the company's Bengaluru table in Expected salaries (`blr-bigtech`, `blr-product` and so on); **`salaryEu: true`** marks a company that also has European rows.
 - **`timeline.slow: true`** puts the company in Compare's "Start first" list.
 - **`rounds`** are in loop order; `teach` is the `page/section` that teaches the round (the loop strip links there). `ai: true` marks a round where AI is allowed or expected.
 - **`ask`** holds the questions only a recruiter can settle. Answers are saved per question text, so rewording a question moves its old answer under "Earlier answers".

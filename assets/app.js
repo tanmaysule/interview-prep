@@ -5,7 +5,7 @@
 
 import * as C from './content.js';
 
-const APP_VERSION = '2026-12-30.1';
+const APP_VERSION = '2026-12-31.5';
 const STORE_KEY = 'interview-prep:v1';
 const STORE_V = 1;
 const SITE_URL = 'content/site.json';
@@ -232,9 +232,12 @@ function shelfItems(shelf) {
   });
   return items;
 }
-function groupHTML(g) {
+/** Closed by default, except each shelf's first group and, once My loops is set, the group with company pages. */
+function defaultOpen(g, first) { return !!first || (store.loops.length > 0 && g.pages.some((p) => p.company)); }
+function groupHTML(g, first) {
   const hasCurrent = g.pages.some((p) => p.id === current.page);
-  const open = hasCurrent || openGroups[g.group] === true;
+  const open = hasCurrent || (openGroups[g.group] ?? defaultOpen(g, first));
+  const upd = g.pages.some(isUpdated) ? '<span class="st upd" title="Has updated pages"><span aria-hidden="true">\u25cf</span><span class="sr"> (has updated pages)</span></span>' : '';
   let list;
   const cos = g.pages.filter((p) => p.company);
   if (cos.length && store.loops.length) {
@@ -242,7 +245,7 @@ function groupHTML(g) {
     const mine = cos.filter((p) => store.loops.includes(p.company)), other = cos.filter((p) => !store.loops.includes(p.company));
     list = rest.map(navLink).join('') + (mine.length ? '<li class="sub-label">My loops</li>' + mine.map(navLink).join('') + (other.length ? '<li class="sub-label">Other companies</li>' : '') : '') + other.map(navLink).join('');
   } else list = g.pages.map(navLink).join('');
-  return '<li><details data-group="' + esc(g.group) + '"' + (open ? ' open' : '') + '><summary>' + esc(g.group) + '<span class="count" aria-label="' + g.pages.length + ' pages">' + g.pages.length + '</span></summary><ul>' + list + '</ul></details></li>';
+  return '<li><details data-group="' + esc(g.group) + '"' + (open ? ' open' : '') + '><summary>' + esc(g.group) + upd + '<span class="count" aria-label="' + g.pages.length + ' pages">' + g.pages.length + '</span></summary><ul>' + list + '</ul></details></li>';
 }
 function renderSidebar() {
   const y = sidebar.scrollTop;
@@ -250,8 +253,11 @@ function renderSidebar() {
   SHELVES.forEach((s) => {
     const items = shelfItems(s.id);
     if (s.id === 'reference' && !items.length) return;
+    const firstGroup = items.find((it) => !it.page);
+    // Reference opens with the About section as its own row (a link into Experts, never the current page).
+    const about = s.id === 'reference' ? '<li><a href="' + ABOUT_HREF + '">How this site is curated</a></li>' : '';
     h += '<div class="shelf shelf-' + s.id + '"><h2 class="shelf-title">' + esc(s.title) + '</h2>';
-    h += items.length ? '<ul class="nav">' + items.map((it) => (it.page ? navLink(it.page) : groupHTML(it))).join('') + '</ul>' : '<p class="shelf-empty">No pages yet.</p>';
+    h += items.length ? '<ul class="nav">' + about + items.map((it) => (it.page ? navLink(it.page) : groupHTML(it, it === firstGroup))).join('') + '</ul>' : '<p class="shelf-empty">No pages yet.</p>';
     h += '</div>';
   });
   h += '<p class="side-foot">' + (IS_DEV ? '<strong>Dev mode:</strong> dev pages are listed. ' : '') + 'Progress is saved in this browser only. Export it from Settings.</p>';
@@ -260,7 +266,9 @@ function renderSidebar() {
   const a = sidebar.querySelector('a[aria-current="page"]');
   if (a && (a.offsetTop < sidebar.scrollTop + 40 || a.offsetTop > sidebar.scrollTop + sidebar.clientHeight - 60)) sidebar.scrollTop = Math.max(0, a.offsetTop - sidebar.clientHeight / 3);
 }
-sidebar.addEventListener('toggle', (e) => { const d = e.target; if (d.matches && d.matches('details[data-group]')) openGroups[d.dataset.group] = d.open; }, true);
+// Remember only what the reader chose: a click (or Enter/Space) on a group's summary, which fires before the toggle.
+// Opens done by code (the current page's group, print, defaults) are never stored.
+sidebar.addEventListener('click', (e) => { const s = e.target.closest('details[data-group] > summary'); if (s && sidebar.contains(s)) openGroups[s.parentElement.dataset.group] = !s.parentElement.open; });
 
 /* ================================================================ drawer and tab bar */
 function setBehindDrawerInert(on) { main.inert = on; rail.inert = on; }
@@ -293,14 +301,17 @@ function updateTabbar() {
 
 /* ================================================================ shared fragments */
 function setTitle(t) { document.title = (t ? t + ' \u00b7 ' : '') + 'Interview Prep'; }
+const CRUMB_SEP = ' <span class="crumb-sep" aria-hidden="true">\u203a</span> ';
+function crumbCurrent(title) { return '<span aria-current="page" title="' + esc(title) + '">' + esc(title) + '</span>'; }
 function crumbsHTML(p) {
-  const parts = ['<a href="#/">Home</a>'];
-  if (p.shelf && SHELF_NAME[p.shelf]) parts.push(esc(SHELF_NAME[p.shelf]));
-  if (p.group) parts.push(esc(p.group));
-  parts.push('<span aria-current="page">' + esc(p.title) + '</span>');
-  return '<nav class="crumbs" aria-label="Breadcrumb">' + parts.join(' <span aria-hidden="true">\u203a</span> ') + '</nav>';
+  let h = '<a href="#/">Home</a>';
+  // The shelf crumb and its separator hide below 700px, so the line stays short enough not to wrap.
+  if (p.shelf && SHELF_NAME[p.shelf]) h += '<span class="crumb-shelf">' + CRUMB_SEP + esc(SHELF_NAME[p.shelf]) + '</span>';
+  // Company pages: the group crumb opens the overview; other group crumbs are plain text.
+  if (p.group) h += CRUMB_SEP + (p.company && companiesPage() ? '<a href="' + pageHref('companies') + '">' + esc(p.group) + '</a>' : '<span>' + esc(p.group) + '</span>');
+  return '<nav class="crumbs" aria-label="Breadcrumb">' + h + CRUMB_SEP + crumbCurrent(p.title) + '</nav>';
 }
-function simpleCrumbs(title) { return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">' + esc(title) + '</span></nav>'; }
+function simpleCrumbs(title) { return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a>' + CRUMB_SEP + crumbCurrent(title) + '</nav>'; }
 function reviewBtnHTML(p) {
   const r = store.reviewed[p.id];
   return '<button class="btn" type="button" data-review aria-pressed="' + (r ? 'true' : 'false') + '">' + (r ? '\u2713 Reviewed ' + esc(r) : 'Mark reviewed') + '</button>';
@@ -427,16 +438,26 @@ function sourcesHTML(body) {
   });
   return items.length ? '<details class="more sources-block"><summary>Sources (' + items.length + ')</summary><ol class="sources">' + items.join('') + '</ol></details>' : '';
 }
+/** "Next", or "Next: <shelf>" / "Next: <group>" when the neighbour sits on another shelf or in another group. */
+function neighbourLabel(word, p, q) {
+  if (q.shelf !== p.shelf) return word + ': ' + (SHELF_NAME[q.shelf] || q.shelf);
+  if (q.group && q.group !== p.group) return word + ': ' + q.group;
+  return word;
+}
+function prevNextHTML(p) {
+  if (p.dev) return '';
+  const order = pages.filter((q) => !q.dev), i = order.indexOf(p), prev = i > 0 ? order[i - 1] : null, next = i >= 0 ? order[i + 1] : null;
+  if (!prev && !next) return '';
+  return '<nav class="prevnext" aria-label="Previous and next page">' +
+    (prev ? '<a class="prev" href="' + pageHref(prev.id) + '"><small>' + esc(neighbourLabel('Previous', p, prev)) + '</small>' + esc(prev.title) + '</a>' : '<span></span>') +
+    (next ? '<a class="next" href="' + pageHref(next.id) + '"><small>' + esc(neighbourLabel('Next', p, next)) + '</small>' + esc(next.title) + '</a>' : '') + '</nav>';
+}
 function footHTML(p) {
-  const order = pages, i = order.indexOf(p), prev = order[i - 1], next = order[i + 1];
   const ext = (href, html, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '" target="_blank" rel="noopener">' + html + '<span class="sr"> (opens in a new tab)</span></a>';
   const issue = repoUrl() + '/issues/new?template=correction.yml&title=' + encodeURIComponent('Correction: ' + p.title) + '&page=' + encodeURIComponent(location.origin + location.pathname + pageHref(p.id));
   return '<footer class="page-foot"><a href="' + ABOUT_HREF + '">About</a>' + ext(issue, 'Report a mistake') + ext(githubUrl('edit', p.file), 'Edit on GitHub') +
     ext(githubUrl('blob', p.file), 'Source: <code>' + esc(p.file) + '</code>', 'foot-src') +
-    '<p class="foot-note">Independent guide, not affiliated with or endorsed by any company named.</p></footer>' +
-    '<nav class="prevnext" aria-label="Previous and next page">' +
-    (prev ? '<a class="prev" href="' + pageHref(prev.id) + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') +
-    (next ? '<a class="next" href="' + pageHref(next.id) + '"><small>Next</small>' + esc(next.title) + '</a>' : '') + '</nav>';
+    '<p class="foot-note">Independent guide, not affiliated with or endorsed by any company named.</p></footer>';
 }
 function tocHTML(art, pageId) {
   return $$('section[data-sec] > h2, section[data-sec] > h3', art).map((h) =>
@@ -445,6 +466,35 @@ function tocHTML(art, pageId) {
 function railProgress(p, meta) {
   const done = meta.checks.filter((c) => store.checks[c.key]).length, total = meta.checks.length;
   return '<div class="rail-card" id="rail-progress-card"><p class="rail-title">This page</p><p id="rail-progress">' + done + ' of ' + total + ' checklist items done</p>' + meterHTML(done, total, 'Checklist progress on this page') + '</div>';
+}
+
+/* On the page's own copy (lint and search read the cached render, where the strip comes first):
+   the TL;DR moves above the two-goal strip, and each strip column becomes a <details> with a count,
+   open from 700px up at render time and closed on phones. */
+const WIDE_STRIP = window.matchMedia('(min-width: 700px)');
+function arrangeLead(body) {
+  const lead = body.querySelector(':scope > section.lead');
+  const strip = lead && lead.querySelector(':scope > .goals');
+  if (!strip) return;
+  const tldr = lead.querySelector(':scope > .tldr');
+  if (tldr) strip.before(tldr);
+  const open = WIDE_STRIP.matches;
+  [...strip.querySelectorAll(':scope > .goal-col')].forEach((col) => {
+    const det = document.createElement('details');
+    [...col.attributes].forEach((a) => det.setAttribute(a.name, a.value));
+    const sum = document.createElement('summary');
+    const head = document.createElement('span');
+    head.className = 'goal-head';
+    const oldHead = col.querySelector(':scope > .goal-head');
+    if (oldHead) { head.append(...oldHead.childNodes); oldHead.remove(); }
+    sum.appendChild(head);
+    const n = col.querySelectorAll(':scope > ul > li, :scope > ol > li').length;
+    if (n) sum.insertAdjacentHTML('beforeend', '<span class="goal-count">' + n + (n === 1 ? ' point' : ' points') + '</span>');
+    sum.insertAdjacentHTML('beforeend', '<span class="goal-chev" aria-hidden="true"></span>');
+    det.append(sum, ...col.childNodes);
+    det.open = open;
+    col.replaceWith(det);
+  });
 }
 
 async function viewPage(p, token) {
@@ -462,6 +512,7 @@ async function viewPage(p, token) {
   art.className = 'article page-' + (p.goal || 'both');
   art.innerHTML = headerHTML(p, meta);
   const body = meta.el.cloneNode(true);
+  arrangeLead(body);
   art.appendChild(body);
   // Slot right after the two-goal strip (or at the top of the body): "From your plan", loop strip, etc.
   const strip = body.querySelector('.goals');
@@ -469,7 +520,7 @@ async function viewPage(p, token) {
   after.className = 'slot';
   after.dataset.slot = 'after-strip';
   if (strip) strip.after(after); else body.prepend(after);
-  art.insertAdjacentHTML('beforeend', sourcesHTML(body) + footHTML(p));
+  art.insertAdjacentHTML('beforeend', sourcesHTML(body) + prevNextHTML(p) + footHTML(p));
   main.replaceChildren(art);
   C.enhance(art, { page: p, store, widgets, companies: companies(), loops: store.loops, widgetCtx: { IP, page: p, store, site, loadData } });
   const toc = tocHTML(art, p.id);
@@ -560,8 +611,8 @@ function parseHash() {
 function scrollToAnchor(id) {
   const el = document.getElementById(id);
   if (!el || !main.contains(el)) return false;
-  const det = el.closest('details');
-  if (det) det.open = true;
+  // Open every details around the target (a strip column, a "more" block, Sources), innermost first.
+  for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
   el.scrollIntoView({ behavior: REDUCED.matches ? 'auto' : 'smooth', block: 'start' });
   if (!el.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY)$/.test(el.tagName)) el.tabIndex = -1;
   try { el.focus({ preventScroll: true }); } catch (e) { /* ignore */ }

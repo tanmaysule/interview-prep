@@ -10,15 +10,46 @@
     "plan": "content/plan.json",
     "companies": "content/companies.json"
   },
+  "groups": {
+    "Rounds": {
+      "blurb": "What each round tests and how to practise for it."
+    },
+    "Getting hired": {
+      "blurb": "Referrals, your resume, the recruiter process and team matching."
+    },
+    "Pay and locations": {
+      "blurb": "What each level pays, how to negotiate, and hiring in Bengaluru and Europe.",
+      "strip": [
+        {
+          "t": "Compare companies",
+          "href": "#/companies/compare"
+        }
+      ]
+    },
+    "Companies": {
+      "blurb": "One guide per company: the loop, tips and pay."
+    },
+    "Design and ship": {
+      "blurb": "Building features: design docs, failure handling, security, cost, review, tests, migrations, rollouts and LLM features."
+    },
+    "Run and improve": {
+      "blurb": "Running production: SLOs, on-call, postmortems, performance and tech debt."
+    },
+    "Leading without managing": {
+      "blurb": "Influence, alignment, projects, mentoring, and reviews and promotion."
+    }
+  },
   "pages": [
     {
       "id": "study-plan",
       "title": "Study plan and how to practise",
       "shelf": "interview",
-      "group": "Start",
+      "group": "",
       "goal": "interview",
       "file": "content/interview/study-plan.md",
-      "checked": "2026-12-31"
+      "checked": "2026-12-31",
+      "start": "Start here",
+      "blurb": "16-week calendar, readiness gates, and what to do once a loop is booked."
     },
     {
       "id": "coding",
@@ -66,15 +97,6 @@
       "checked": "2026-12-31"
     },
     {
-      "id": "hiring",
-      "title": "Hiring process and team matching",
-      "shelf": "interview",
-      "group": "Getting hired",
-      "goal": "interview",
-      "file": "content/hiring/process.md",
-      "checked": "2026-12-31"
-    },
-    {
       "id": "resume",
       "title": "Referrals and resume",
       "shelf": "interview",
@@ -84,28 +106,46 @@
       "checked": "2026-12-31"
     },
     {
-      "id": "compensation",
-      "title": "Compensation and negotiation",
+      "id": "hiring",
+      "title": "Hiring process and team matching",
       "shelf": "interview",
       "group": "Getting hired",
       "goal": "interview",
-      "file": "content/hiring/compensation.md",
+      "file": "content/hiring/process.md",
       "checked": "2026-12-31"
     },
     {
       "id": "salaries",
       "title": "Expected salaries",
       "shelf": "interview",
-      "group": "Getting hired",
+      "group": "Pay and locations",
       "goal": "interview",
       "file": "content/hiring/salaries.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "compensation",
+      "title": "Compensation and negotiation",
+      "shelf": "interview",
+      "group": "Pay and locations",
+      "goal": "interview",
+      "file": "content/hiring/compensation.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "bengaluru",
+      "title": "Hiring in Bengaluru",
+      "shelf": "interview",
+      "group": "Pay and locations",
+      "goal": "interview",
+      "file": "content/companies/bengaluru.md",
       "checked": "2026-12-31"
     },
     {
       "id": "europe-relocation",
       "title": "Relocating to Europe",
       "shelf": "interview",
-      "group": "Getting hired",
+      "group": "Pay and locations",
       "goal": "interview",
       "file": "content/hiring/europe.md",
       "checked": "2026-12-31"
@@ -120,12 +160,83 @@
       "checked": "2026-12-31"
     },
     {
-      "id": "bengaluru",
-      "title": "Hiring in Bengaluru",
+      "id": "adobe",
+      "title": "Adobe",
       "shelf": "interview",
       "group": "Companies",
       "goal": "interview",
-      "file": "content/companies/bengaluru.md",
+      "company": "adobe",
+      "file": "content/companies/adobe.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "airbnb",
+      "title": "Airbnb",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "airbnb",
+      "file": "content/companies/airbnb.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "amazon",
+      "title": "Amazon",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "amazon",
+      "file": "content/companies/amazon.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "apple",
+      "title": "Apple",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "apple",
+      "file": "content/companies/apple.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "atlassian",
+      "title": "Atlassian",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "atlassian",
+      "file": "content/companies/atlassian.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "cloudflare",
+      "title": "Cloudflare",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "cloudflare",
+      "file": "content/companies/cloudflare.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "databricks",
+      "title": "Databricks",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "databricks",
+      "file": "content/companies/databricks.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "flipkart",
+      "title": "Flipkart",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "flipkart",
+      "file": "content/companies/flipkart.md",
       "checked": "2026-12-31"
     },
     {
@@ -136,6 +247,36 @@
       "goal": "interview",
       "company": "google",
       "file": "content/companies/google.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "harness",
+      "title": "Harness",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "harness",
+      "file": "content/companies/harness.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "intuit",
+      "title": "Intuit",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "intuit",
+      "file": "content/companies/intuit.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "linkedin",
+      "file": "content/companies/linkedin.md",
       "checked": "2026-12-31"
     },
     {
@@ -159,86 +300,6 @@
       "checked": "2026-12-31"
     },
     {
-      "id": "apple",
-      "title": "Apple",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "apple",
-      "file": "content/companies/apple.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "uber",
-      "title": "Uber",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "uber",
-      "file": "content/companies/uber.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "airbnb",
-      "title": "Airbnb",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "airbnb",
-      "file": "content/companies/airbnb.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "stripe",
-      "title": "Stripe",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "stripe",
-      "file": "content/companies/stripe.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "databricks",
-      "title": "Databricks",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "databricks",
-      "file": "content/companies/databricks.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "rippling",
-      "title": "Rippling",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "rippling",
-      "file": "content/companies/rippling.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "cloudflare",
-      "title": "Cloudflare",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "cloudflare",
-      "file": "content/companies/cloudflare.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "rubrik",
-      "title": "Rubrik",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "rubrik",
-      "file": "content/companies/rubrik.md",
-      "checked": "2026-12-31"
-    },
-    {
       "id": "nutanix",
       "title": "Nutanix",
       "shelf": "interview",
@@ -246,86 +307,6 @@
       "goal": "interview",
       "company": "nutanix",
       "file": "content/companies/nutanix.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "harness",
-      "title": "Harness",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "harness",
-      "file": "content/companies/harness.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "amazon",
-      "title": "Amazon",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "amazon",
-      "file": "content/companies/amazon.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "atlassian",
-      "title": "Atlassian",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "atlassian",
-      "file": "content/companies/atlassian.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "linkedin",
-      "title": "LinkedIn",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "linkedin",
-      "file": "content/companies/linkedin.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "salesforce",
-      "title": "Salesforce",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "salesforce",
-      "file": "content/companies/salesforce.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "flipkart",
-      "title": "Flipkart",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "flipkart",
-      "file": "content/companies/flipkart.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "adobe",
-      "title": "Adobe",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "adobe",
-      "file": "content/companies/adobe.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "phonepe",
-      "title": "PhonePe",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "phonepe",
-      "file": "content/companies/phonepe.md",
       "checked": "2026-12-31"
     },
     {
@@ -339,16 +320,6 @@
       "checked": "2026-12-31"
     },
     {
-      "id": "intuit",
-      "title": "Intuit",
-      "shelf": "interview",
-      "group": "Companies",
-      "goal": "interview",
-      "company": "intuit",
-      "file": "content/companies/intuit.md",
-      "checked": "2026-12-31"
-    },
-    {
       "id": "oracle",
       "title": "Oracle (OCI)",
       "shelf": "interview",
@@ -359,109 +330,98 @@
       "checked": "2026-12-31"
     },
     {
-      "id": "design-docs",
-      "title": "Design docs and ADRs",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/design-docs.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "code-review",
-      "title": "Code review",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/code-review.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "slos",
-      "title": "SLOs and alerting",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/slos.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "on-call",
-      "title": "On-call and incidents",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/on-call.md",
+      "id": "phonepe",
+      "title": "PhonePe",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "phonepe",
+      "file": "content/companies/phonepe.md",
       "checked": "2026-12-31"
     },
     {
-      "id": "postmortems",
-      "title": "Blameless postmortems",
+      "id": "rippling",
+      "title": "Rippling",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "rippling",
+      "file": "content/companies/rippling.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "rubrik",
+      "title": "Rubrik",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "rubrik",
+      "file": "content/companies/rubrik.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "salesforce",
+      "title": "Salesforce",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "salesforce",
+      "file": "content/companies/salesforce.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "stripe",
+      "title": "Stripe",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "stripe",
+      "file": "content/companies/stripe.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "uber",
+      "title": "Uber",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "uber",
+      "file": "content/companies/uber.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "first-90-days",
+      "title": "First 90 days",
       "shelf": "job",
-      "group": "Technical craft",
+      "group": "",
       "goal": "job",
-      "file": "content/job/postmortems.md",
+      "file": "content/job/first-90-days.md",
+      "checked": "2026-12-30",
+      "start": "New job"
+    },
+    {
+      "id": "design-docs",
+      "title": "Design docs and ADRs",
+      "shelf": "job",
+      "group": "Design and ship",
+      "goal": "job",
+      "file": "content/job/design-docs.md",
       "checked": "2026-12-30"
     },
     {
       "id": "reliability",
       "title": "Reliability patterns",
       "shelf": "job",
-      "group": "Technical craft",
+      "group": "Design and ship",
       "goal": "job",
       "file": "content/job/reliability.md",
       "checked": "2026-12-30"
     },
     {
-      "id": "rollouts",
-      "title": "Safe rollouts",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/rollouts.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "migrations",
-      "title": "Schema and data migrations",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/migrations.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "testing",
-      "title": "Testing strategy",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/testing.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "tech-debt",
-      "title": "Tech debt",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/tech-debt.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "performance",
-      "title": "Performance debugging",
-      "shelf": "job",
-      "group": "Technical craft",
-      "goal": "job",
-      "file": "content/job/performance.md",
-      "checked": "2026-12-31"
-    },
-    {
       "id": "security",
       "title": "Security and privacy",
       "shelf": "job",
-      "group": "Technical craft",
+      "group": "Design and ship",
       "goal": "job",
       "file": "content/job/security.md",
       "checked": "2026-12-30"
@@ -470,63 +430,99 @@
       "id": "cost",
       "title": "Cost awareness",
       "shelf": "job",
-      "group": "Technical craft",
+      "group": "Design and ship",
       "goal": "job",
       "file": "content/job/cost.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "code-review",
+      "title": "Code review",
+      "shelf": "job",
+      "group": "Design and ship",
+      "goal": "job",
+      "file": "content/job/code-review.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "testing",
+      "title": "Testing strategy",
+      "shelf": "job",
+      "group": "Design and ship",
+      "goal": "job",
+      "file": "content/job/testing.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "migrations",
+      "title": "Schema and data migrations",
+      "shelf": "job",
+      "group": "Design and ship",
+      "goal": "job",
+      "file": "content/job/migrations.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "rollouts",
+      "title": "Safe rollouts",
+      "shelf": "job",
+      "group": "Design and ship",
+      "goal": "job",
+      "file": "content/job/rollouts.md",
       "checked": "2026-12-30"
     },
     {
       "id": "llm-production",
       "title": "LLM features in production",
       "shelf": "job",
-      "group": "Technical craft",
+      "group": "Design and ship",
       "goal": "job",
       "file": "content/job/llm-production.md",
       "checked": "2026-12-31"
     },
     {
-      "id": "alignment",
-      "title": "Creating alignment",
+      "id": "slos",
+      "title": "SLOs and alerting",
       "shelf": "job",
-      "group": "Leading without managing",
+      "group": "Run and improve",
       "goal": "job",
-      "file": "content/job/alignment.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "product-sense",
-      "title": "Product sense",
-      "shelf": "job",
-      "group": "Leading without managing",
-      "goal": "job",
-      "file": "content/job/product-sense.md",
-      "checked": "2026-12-31"
-    },
-    {
-      "id": "stakeholders",
-      "title": "Stakeholders and communication",
-      "shelf": "job",
-      "group": "Leading without managing",
-      "goal": "job",
-      "file": "content/job/stakeholders.md",
+      "file": "content/job/slos.md",
       "checked": "2026-12-30"
     },
     {
-      "id": "mentoring",
-      "title": "Mentoring juniors",
+      "id": "on-call",
+      "title": "On-call and incidents",
       "shelf": "job",
-      "group": "Leading without managing",
+      "group": "Run and improve",
       "goal": "job",
-      "file": "content/job/mentoring.md",
+      "file": "content/job/on-call.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "postmortems",
+      "title": "Blameless postmortems",
+      "shelf": "job",
+      "group": "Run and improve",
+      "goal": "job",
+      "file": "content/job/postmortems.md",
       "checked": "2026-12-30"
     },
     {
-      "id": "project-leadership",
-      "title": "Project leadership",
+      "id": "performance",
+      "title": "Performance debugging",
       "shelf": "job",
-      "group": "Leading without managing",
+      "group": "Run and improve",
       "goal": "job",
-      "file": "content/job/project-leadership.md",
+      "file": "content/job/performance.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "tech-debt",
+      "title": "Tech debt",
+      "shelf": "job",
+      "group": "Run and improve",
+      "goal": "job",
+      "file": "content/job/tech-debt.md",
       "checked": "2026-12-30"
     },
     {
@@ -539,22 +535,59 @@
       "checked": "2026-12-31"
     },
     {
+      "id": "alignment",
+      "title": "Creating alignment",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/alignment.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "stakeholders",
+      "title": "Stakeholders and communication",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/stakeholders.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "product-sense",
+      "title": "Product sense",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/product-sense.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "project-leadership",
+      "title": "Project leadership",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/project-leadership.md",
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "mentoring",
+      "title": "Mentoring juniors",
+      "shelf": "job",
+      "group": "Leading without managing",
+      "goal": "job",
+      "file": "content/job/mentoring.md",
+      "checked": "2026-12-30"
+    },
+    {
       "id": "reviews-promo",
       "title": "Reviews, promotion and your brag doc",
       "shelf": "job",
       "group": "Leading without managing",
       "goal": "job",
       "file": "content/job/reviews-promo.md",
-      "checked": "2026-12-30"
-    },
-    {
-      "id": "first-90-days",
-      "title": "First 90 days",
-      "shelf": "job",
-      "group": "Leading without managing",
-      "goal": "job",
-      "file": "content/job/first-90-days.md",
-      "checked": "2026-12-30"
+      "checked": "2026-12-30",
+      "start": "Moving up"
     },
     {
       "id": "books",
@@ -587,21 +620,6 @@
   ],
   "situations": [
     {
-      "t": "Which companies pay well and are hiring in Bengaluru?",
-      "href": "#/bengaluru",
-      "goal": "interview"
-    },
-    {
-      "t": "What does each level pay at a company?",
-      "href": "#/salaries",
-      "goal": "interview"
-    },
-    {
-      "t": "I want a European employer to relocate me",
-      "href": "#/europe-relocation",
-      "goal": "interview"
-    },
-    {
       "t": "I have a system design round this week",
       "href": "#/system-design/framework",
       "goal": "interview"
@@ -619,6 +637,21 @@
     {
       "t": "A recruiter asks for my expected salary",
       "href": "#/compensation/no-number",
+      "goal": "interview"
+    },
+    {
+      "t": "What does each level pay at a company?",
+      "href": "#/salaries",
+      "goal": "interview"
+    },
+    {
+      "t": "Which companies pay well and are hiring in Bengaluru?",
+      "href": "#/bengaluru",
+      "goal": "interview"
+    },
+    {
+      "t": "I want a European employer to relocate me",
+      "href": "#/europe-relocation",
       "goal": "interview"
     },
     {
@@ -657,6 +690,11 @@
       "date": "2026-12-31",
       "text": "Bengaluru and salaries: 10 new company guides (Amazon, Atlassian, LinkedIn, Salesforce, Flipkart, Adobe, PhonePe, NVIDIA, Intuit, Oracle), Hiring in Bengaluru (every company that pays well and is hiring there), Expected salaries by level, and Relocating to Europe.",
       "replaces": "the 13-company scope of the first edition"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Easier to find your way: the sidebar is regrouped (Pay and locations, Design and ship, Run and improve), companies are listed A to Z, Home opens with a map of the site, and long pages keep an On this page bar on phones.",
+      "replaces": "the previous sidebar grouping and Home layout"
     }
   ]
 }
