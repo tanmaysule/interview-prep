@@ -73,7 +73,7 @@ If the CDN ever fails for good, copy the same two files into `assets/vendor/`, c
 | `<div data-widget="tracks"></div>` (also `calendar`, `gates`, `overview`, `compare`, `loop`, `glance`, `recruiter`) | A live widget rendered from JSON. `loop`, `glance` and `recruiter` go on company pages (they read the page's `company`); `overview` and `compare` go on the Companies overview. Until its module ships, a labelled placeholder shows |
 | `Books B2` | Links to the Books page row automatically (`#/books/b2`). Until a `books` page exists it renders as plain bold text. Mention books by ID only |
 
-Also automatic: the page header (breadcrumb, H1 from site.json, Mark reviewed, goal pill, checked date, reading time), "On this page", the collected **Sources** list, external-link markers, the footer (About, Report a mistake, Edit on GitHub, source file and the not-affiliated note) and previous/next links.
+Also automatic: the page header (breadcrumb, H1 from site.json, Mark reviewed, goal pill, reading time, checklist progress linking to the checklist, checked date; the sibling strip on groups with a `strip`), "On this page" (in the rail from 1240px; below that a bar under the header with a Top button, sticky on pages with 6 or more H2/H3 sections), the collected **Sources** list, external-link markers, the footer (About, Report a mistake, Edit on GitHub, source file and the not-affiliated note) and previous/next links.
 
 Writing rules that lint enforces: paragraphs of at most 3 sentences and 60 words; quotes under 15 words; absolute dates (never "recently", "this year", "nowadays"); no filler phrases; no "SDE" or level in a page title. Write `&lt;` for a literal `<` (text like `<reason>` would be read as an HTML tag).
 

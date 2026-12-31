@@ -5,7 +5,7 @@
 
 import * as C from './content.js';
 
-const APP_VERSION = '2026-12-31.5';
+const APP_VERSION = '2026-12-31.6';
 const STORE_KEY = 'interview-prep:v1';
 const STORE_V = 1;
 const SITE_URL = 'content/site.json';
@@ -408,15 +408,39 @@ function viewHome() {
   emit('home', { article: art, ctx });
 }
 
-function headerHTML(p, meta) {
+/** The section a "Go to checklist" link targets: the one around the first checkbox; if that sits in the lead,
+    the first section holding a checkbox; '' when no section holds one. */
+function checkSec(root) {
+  const first = root.querySelector('input[data-check]');
+  if (!first) return '';
+  const sec = first.closest('section[data-sec]') || $$('section[data-sec]', root).find((s) => s.querySelector('input[data-check]'));
+  return sec ? sec.dataset.sec : '';
+}
+function checkText(meta) { return meta.checks.filter((c) => store.checks[c.key]).length + ' of ' + meta.checks.length + ' checked'; }
+const checkLabel = (text) => 'Checklist: ' + text + ', go to checklist';
+function metaProgressHTML(p, meta, sec) {
+  const text = checkText(meta);
+  return sec ? '<a class="meta-progress" href="' + pageHref(p.id, sec) + '" aria-label="' + esc(checkLabel(text)) + '">' + text + '</a>' : '<span class="meta-progress">' + text + '</span>';
+}
+/** Pages of the same group, then the group's extra links, when site.json gives the group a "strip". */
+function sibsHTML(p) {
+  const g = p.group && site.groups && site.groups[p.group];
+  if (!g || !Array.isArray(g.strip)) return '';
+  const items = pages.filter((q) => q.group === p.group).map((q) => '<li><a href="' + pageHref(q.id) + '"' + (q === p ? ' aria-current="page"' : '') + '>' + esc(q.title) + '</a></li>');
+  g.strip.forEach((s) => { if (s && s.t && s.href) items.push('<li><a href="' + esc(s.href) + '">' + esc(s.t) + '</a></li>'); });
+  return '<nav class="sibs" aria-label="' + esc(p.group + ' pages') + '"><ul>' + items.join('') + '</ul></nav>';
+}
+function headerHTML(p, meta, sec) {
   const mins = meta ? Math.max(1, Math.round(meta.words / 230)) : null;
   return crumbsHTML(p) +
     '<div class="title-row"><h1 tabindex="-1">' + esc(p.title) + '</h1><div class="page-actions">' + reviewBtnHTML(p) + '<span class="slot" data-slot="header-actions"></span></div></div>' +
     '<div class="page-meta">' + C.pillHTML(p.goal || 'both') +
-    (p.checked ? '<span>Checked ' + esc(p.checked) + '</span>' : '<span>Not checked yet</span>') +
-    (mins ? '<span>' + mins + ' min read</span>' : '') +
     (isUpdated(p) ? '<span class="new">Updated since you reviewed it</span>' : '') +
+    (mins ? '<span>' + mins + ' min read</span>' : '') +
+    (meta && meta.checks.length ? metaProgressHTML(p, meta, sec) : '') +
+    (p.checked ? '<span class="muted">Checked ' + esc(p.checked) + '</span>' : '<span class="muted">Not checked yet</span>') +
     (p.dev ? '<span class="new">Dev page</span>' : '') + '</div>' +
+    sibsHTML(p) +
     '<div class="slot" data-slot="header-chips"></div>';
 }
 function sourcesHTML(body) {
@@ -463,9 +487,17 @@ function tocHTML(art, pageId) {
   return $$('section[data-sec] > h2, section[data-sec] > h3', art).map((h) =>
     '<li class="toc-' + h.tagName.toLowerCase() + '"><a href="' + pageHref(pageId, h.id) + '" data-toc="' + esc(h.id) + '">' + esc(h.dataset.label) + '</a></li>').join('');
 }
-function railProgress(p, meta) {
+function railProgress(p, meta, sec) {
   const done = meta.checks.filter((c) => store.checks[c.key]).length, total = meta.checks.length;
-  return '<div class="rail-card" id="rail-progress-card"><p class="rail-title">This page</p><p id="rail-progress">' + done + ' of ' + total + ' checklist items done</p>' + meterHTML(done, total, 'Checklist progress on this page') + '</div>';
+  return '<div class="rail-card" id="rail-progress-card"><p class="rail-title">This page</p><p id="rail-progress">' + done + ' of ' + total + ' checklist items done</p>' + meterHTML(done, total, 'Checklist progress on this page') +
+    (sec ? '<p class="rail-go"><a href="' + pageHref(p.id, sec) + '">Go to checklist</a></p>' : '') + '</div>';
+}
+/* Below 1240px "On this page" sits in a bar under the header, with a Top button. The bar is sticky on pages with
+   6 or more entries (H2s and H3s), so Expected salaries (4 H2s, 11 H3s) gets one and an 800-word page with 4 does not. */
+const STICKY_TOC_ENTRIES = 6;
+function tocBarHTML(toc, sticky) {
+  return '<div class="toc-bar' + (sticky ? ' is-sticky' : '') + '"><details class="more toc-inline"><summary>On this page<span class="toc-cur" aria-hidden="true"></span></summary><ul class="toc">' + toc + '</ul></details>' +
+    '<button class="toc-top" type="button" aria-label="Back to top of page">Top</button></div>';
 }
 
 /* On the page's own copy (lint and search read the cached render, where the strip comes first):
@@ -510,9 +542,10 @@ async function viewPage(p, token) {
   if (token !== routeToken) return false;
   const art = document.createElement('article');
   art.className = 'article page-' + (p.goal || 'both');
-  art.innerHTML = headerHTML(p, meta);
   const body = meta.el.cloneNode(true);
   arrangeLead(body);
+  const sec = checkSec(body);
+  art.innerHTML = headerHTML(p, meta, sec);
   art.appendChild(body);
   // Slot right after the two-goal strip (or at the top of the body): "From your plan", loop strip, etc.
   const strip = body.querySelector('.goals');
@@ -524,10 +557,12 @@ async function viewPage(p, token) {
   main.replaceChildren(art);
   C.enhance(art, { page: p, store, widgets, companies: companies(), loops: store.loops, widgetCtx: { IP, page: p, store, site, loadData } });
   const toc = tocHTML(art, p.id);
-  if (toc) art.querySelector('.page-meta').insertAdjacentHTML('afterend', '<details class="more toc-inline"><summary>On this page</summary><ul class="toc">' + toc + '</ul></details>');
+  const sticky = !!toc && $$('section[data-sec] > h2, section[data-sec] > h3', art).length >= STICKY_TOC_ENTRIES;
+  if (toc) art.querySelector('[data-slot="header-chips"]').insertAdjacentHTML('afterend', tocBarHTML(toc, sticky));
+  document.documentElement.classList.toggle('has-tocbar', sticky);
   rail.hidden = false;
-  rail.innerHTML = (toc ? '<p class="rail-title">On this page</p><ul class="toc">' + toc + '</ul>' : '') +
-    (meta.checks.length ? railProgress(p, meta) : '') +
+  rail.innerHTML = (meta.checks.length ? railProgress(p, meta, sec) : '') +
+    (toc ? '<p class="rail-title">On this page</p><ul class="toc">' + toc + '</ul>' : '') +
     '<div class="rail-card"><p class="rail-title">Labels</p><ul class="labels-key">' +
     '<li>' + C.badgeHTML('H') + ' ' + C.badgeHTML('M') + ' ' + C.badgeHTML('L') + ' Source confidence: high, medium or low</li>' +
     '<li>' + C.badgeHTML('ours') + ' Our own view, not a source\u2019s</li>' +
@@ -584,18 +619,35 @@ async function viewLint(token) {
   return true;
 }
 
-/* ---------- TOC scrollspy */
-let spy = null;
+/* ---------- TOC scrollspy: marks the section being read in the rail and the "On this page" bar. */
+let spy = null, spySync = null;
 function startSpy(art) {
   if (spy) spy.disconnect();
+  if (spySync) window.removeEventListener('scrollend', spySync);
+  spy = spySync = null;
   if (!('IntersectionObserver' in window)) return;
+  const heads = $$('section[data-sec] > h2, section[data-sec] > h3', art);
+  const setActive = (id) => {
+    $$('[data-toc]').forEach((a) => { if (a.dataset.toc === id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    const cur = art.querySelector('.toc-cur'), link = id && art.querySelector('.toc-bar [data-toc="' + CSS.escape(id) + '"]');
+    if (cur) cur.textContent = link ? ' \u00b7 ' + link.textContent : '';
+  };
+  // The band starts below the top bar and the sticky "On this page" bar: the same offset anchors scroll to.
+  const top = Math.round(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) || 72;
   spy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      $$('[data-toc]').forEach((a) => { if (a.dataset.toc === e.target.id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-    });
-  }, { rootMargin: '-64px 0px -70% 0px' });
-  $$('section[data-sec] > h2, section[data-sec] > h3', art).forEach((h) => spy.observe(h));
+    entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-' + top + 'px 0px -70% 0px' });
+  heads.forEach((h) => spy.observe(h));
+  // A jump (scrollbar drag, Home/End, a fling) can carry every heading past the band between two frames:
+  // when scrolling stops, mark the last heading above the band's lower edge.
+  spySync = () => {
+    if (!art.isConnected) return;
+    const limit = window.innerHeight * 0.3;
+    let act = null;
+    for (const h of heads) { if (h.getBoundingClientRect().top <= limit) act = h; else break; }
+    setActive(act ? act.id : '');
+  };
+  window.addEventListener('scrollend', spySync, { passive: true });
 }
 
 /* ================================================================ router */
@@ -635,6 +687,7 @@ async function route(opts = {}) {
   if (!opts.force && key === current.key && site) { if (r.anchor) scrollToAnchor(r.anchor); else if (!opts.keepScroll) focusH1(); return; }
   const token = ++routeToken;
   current = Object.assign({ key }, r);
+  document.documentElement.classList.remove('has-tocbar'); // viewPage sets it again for a page with a sticky bar
   closeDrawer(false);
   if (dialogs.search.open && !opts.keepDialog) dialogs.search.close();
   let shown = true;
@@ -826,6 +879,14 @@ document.addEventListener('click', (e) => {
     return;
   }
   if ((b = t.closest('a.anchor'))) { copyText(location.href.split('#')[0] + b.getAttribute('href')); return; }
+  if ((b = t.closest('.toc-top'))) {
+    focusH1();
+    // Pressed while a smooth scroll to a section is still running, Chromium applies one more animation frame after the jump.
+    const settle = (n) => requestAnimationFrame(() => { if (window.scrollY) window.scrollTo(0, 0); if (n) settle(n - 1); });
+    settle(1);
+    return;
+  }
+  if ((b = t.closest('.toc-bar .toc a'))) { const d = b.closest('details'); if (d) d.open = false; } // then follow the link as usual
   if ((b = t.closest('a[href^="#/"]')) && b.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
 });
 function renderSettingsIfOpen() { if (dialogs.settings.open) renderSettings(); }
@@ -835,7 +896,12 @@ document.addEventListener('change', (e) => {
     if (t.checked) store.checks[t.dataset.check] = true; else delete store.checks[t.dataset.check];
     save();
     const p = byId.get(current.page);
-    if (p) getRendered(p).then((meta) => { const card = $('#rail-progress-card'); if (card) card.outerHTML = railProgress(p, meta); });
+    if (p) getRendered(p).then((meta) => {
+      const art = main.querySelector('.article'), sec = art ? checkSec(art) : '';
+      const card = $('#rail-progress-card'); if (card) card.outerHTML = railProgress(p, meta, sec);
+      const mp = main.querySelector('.meta-progress');
+      if (mp) { mp.textContent = checkText(meta); if (mp.hasAttribute('aria-label')) mp.setAttribute('aria-label', checkLabel(mp.textContent)); }
+    });
     return;
   }
   if (t.name === 'set-theme') { setTheme(t.value); return; }

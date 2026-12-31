@@ -189,6 +189,15 @@ function tracksLine(c) {
   return '<span class="fact-t"><strong>On:</strong> ' + esc(on.join(', ') || 'none') + '</span>' + (dep.length ? '<span class="fact-t"><strong>Depends:</strong> ' + esc(dep.join(', ')) + '</span>' : '') +
     '<span class="fact-src">From the site\u2019s company data; these tracks drive your plan ' + badge('ours') + '</span>';
 }
+/* Last glance row, right above the page's "Pay:" line: the company's Bengaluru level table and, for companies
+   with London, Ireland/Netherlands or DACH rows, the Europe tables on Expected salaries. */
+function payRow(c, row) {
+  const salaries = IP.page('salaries');
+  if (!visible(salaries) || typeof c.salaryAnchor !== 'string' || !c.salaryAnchor) return '';
+  const links = ['<a href="#/salaries/' + esc(c.salaryAnchor) + '">Bengaluru level table</a>'];
+  if (c.salaryEu === true) links.push('<a href="#/salaries/europe">Europe level tables</a>');
+  return row('Pay by level', '<span class="fact-t">' + links.join(' \u00b7 ') + '</span>');
+}
 function glanceWidget(el, ctx) {
   const id = ctx.page && ctx.page.company, c = entry(id);
   if (!c) { el.innerHTML = entries ? '<p class="widget-ph" role="note">The site\u2019s company data has no entry for "' + esc(id || ctx.page.id) + '" yet.</p>' : missing('At a glance'); return; }
@@ -196,7 +205,7 @@ function glanceWidget(el, ctx) {
   const row = (k, html) => '<tr><th scope="row">' + esc(k) + '</th><td>' + html + '</td></tr>';
   const rows = FACTS.map((k) => row(FACT_NAME[k], factHTML(c[k], ref, { note: k === 'level', slow: k === 'timeline', label: c.name + ': ' + FACT_NAME[k].toLowerCase() }))).join('') +
     (c.dsa ? row('DSA weight', '<span class="fact-t">' + esc(c.dsa) + ' ' + badge('ours') + '</span>') : '') +
-    row('Tracks it tests', tracksLine(c));
+    row('Tracks it tests', tracksLine(c)) + payRow(c, row);
   el.classList.add('co-widget');
   el.innerHTML = '<div class="table-wrap" role="region" aria-label="Table: ' + esc(c.name) + ' at a glance" tabindex="0"><table class="co-glance"><thead><tr><th scope="col">Fact</th><th scope="col">What we know</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<p class="widget-foot">From the site\u2019s company data, checked ' + esc(ref) + '. Facts dated more than 18 months earlier are marked \u201cmay be outdated\u201d automatically. Every company side by side: <a href="#/companies">Overview and compare</a>.</p>';
@@ -402,10 +411,12 @@ const allCompanies = (data) => listFrom(data.companies);
 const isURL = (s) => typeof s === 'string' && /^https?:\/\/\S+$/.test(s);
 IP.registerLintCheck({
   rule: 'data', name: 'companies.json entries are complete (facts, tracks, rounds with teach links, ask)',
-  run: ({ data, siteIssue }) => {
+  run: ({ data, rendered, siteIssue }) => {
     const list = allCompanies(data);
     if (!list) return null;
     const out = [], bad = (c, t) => out.push(siteIssue('companies.json ' + ((c && c.id) || '?') + ': ' + t));
+    // "Pay by level" links: salaryAnchor (and "europe" with salaryEu) must be sections of Expected salaries, when it rendered.
+    const sal = rendered && rendered.get('salaries'), salHas = (id) => !sal || !!sal.el.querySelector('#' + CSS.escape(String(id)));
     const tracks = data.plan && data.plan.trackInfo ? Object.keys(data.plan.trackInfo) : Object.keys(FALLBACK_TRACKS);
     list.forEach((c) => {
       if (!/^[a-z0-9][a-z0-9-]*$/.test(c.id)) bad(c, 'id must be lowercase letters, digits and hyphens');
@@ -444,6 +455,10 @@ IP.registerLintCheck({
         if (typeof r.ai !== 'boolean') miss.push('ai (true or false)');
         if (miss.length) bad(c, w + ': missing ' + miss.join(', '));
       });
+      if (typeof c.salaryAnchor !== 'string' || !c.salaryAnchor) bad(c, '"salaryAnchor" must name the company\u2019s Bengaluru table on Expected salaries (a blr-* section id)');
+      else if (!salHas(c.salaryAnchor)) bad(c, 'salaryAnchor "' + c.salaryAnchor + '" is not a section of Expected salaries');
+      if ('salaryEu' in c && c.salaryEu !== true) bad(c, '"salaryEu" must be true or left out');
+      else if (c.salaryEu === true && !salHas('europe')) bad(c, 'salaryEu needs a "europe" section on Expected salaries');
       if (!Array.isArray(c.ask) || !c.ask.length) bad(c, '"ask" must list the questions only a recruiter can settle');
       else {
         if (c.ask.some((q) => typeof q !== 'string' || !q.trim())) bad(c, '"ask" has an empty question');
