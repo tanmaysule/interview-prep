@@ -106,7 +106,7 @@ function companyList() {
   }
   const list = FALLBACK_COMPANIES.map(([id, name]) => ({ id, name: (pages.get(id) || {}).name || name, page: (pages.get(id) || {}).page || null, data: null }));
   pages.forEach((c) => { if (!list.some((x) => x.id === c.id)) list.push({ id: c.id, name: c.name, page: c.page, data: null }); });
-  return list;
+  return list.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })); // A to Z, like companies.json
 }
 function companyName(id) { const c = companyList().find((x) => x.id === id); return c ? c.name : id; }
 /** My loops; an empty store list means "not chosen yet", which counts as all companies. */
@@ -278,31 +278,33 @@ function taskRow(t, ctx, opts = {}) {
     '<span>' + esc(t.title) + (t.milestone ? '<span class="ms">Milestone: ' + esc(t.milestone) + '</span>' : '') + '</span></label>' +
     '<div class="chips">' + chips.join('') + '</div></div>';
 }
-function situationsHTML(hid, tag) {
-  const pageOf = (href) => { const m = /^#\/([^/?#]+)/.exec(href || ''); return m ? IP.page(decodeURIComponent(m[1])) : null; };
-  const all = (IP.site.situations || []).filter((s) => { const p = pageOf(s.href); return !p || visible(p); });
-  let list = all.slice(0, 8);
-  if (tag === 'h3') { // the lane shows up to 4 interview and 4 job entries
-    const intv = all.filter((s) => s.goal === 'interview').slice(0, 4), job = all.filter((s) => s.goal !== 'interview').slice(0, 4);
-    list = all.filter((s) => intv.includes(s) || job.includes(s));
-  }
-  const head = '<' + tag + ' class="' + (tag === 'h2' ? 'sec' : 'sub') + '" id="' + hid + '">Jump to a situation</' + tag + '>';
-  if (!list.length) return head + '<p class="empty-note">Situations appear here as pages are published.</p>';
-  return head + '<ul class="situations" aria-labelledby="' + hid + '">' + list.map((x) => '<li><a href="' + esc(x.href) + '"><span>' + esc(x.t) + '</span>' + IP.pill(x.goal || 'both') + '</a></li>').join('') + '</ul>';
-}
+// "Jump to a situation" comes from app.js (IP.situationsHTML), shared with the setup block: all of them, in two groups.
+const situationsHTML = (hid, tag) => IP.situationsHTML(hid, tag);
 
 /* ================================================================ Home state A: setup card */
 function setupCard() {
-  const loops = IP.store.loops.length ? myLoops() : companyList().map((c) => c.id);
-  const chips = companyList().map((c) => '<label class="chip-check"><input type="checkbox" data-setup-loop value="' + esc(c.id) + '"' + (loops.includes(c.id) ? ' checked' : '') + '>' + esc(c.name) + '</label>').join('');
-  return '<div class="plan plan-setup" data-plan-root><section class="card setup-card" aria-labelledby="h-setup">' +
-    '<h2 class="sec" id="h-setup">Set up your plan</h2>' +
+  const all = companyList(), loops = IP.store.loops.length ? myLoops() : all.map((c) => c.id);
+  const chips = all.map((c) => '<label class="chip-check"><input type="checkbox" data-setup-loop value="' + esc(c.id) + '"' + (loops.includes(c.id) ? ' checked' : '') + '>' + esc(c.name) + '</label>').join('');
+  const n = all.filter((c) => loops.includes(c.id)).length;
+  // Closed by default (D18); data-keep and openState keep it open across re-renders, in memory only.
+  return '<div class="plan plan-setup" data-plan-root><details class="card setup-card" id="setup-card" data-keep' + openAttr('setup-card') + '>' +
+    '<summary id="h-setup">Set up your plan</summary>' +
     '<form id="setup-form" class="setup-form" novalidate>' +
-    '<fieldset class="pf-fs"><legend>My loops <span class="muted">(untick any company you are not interviewing at)</span></legend><div class="chip-checks">' + chips + '</div></fieldset>' +
+    '<fieldset class="pf-fs"><legend>My loops <span class="muted">(untick any company you are not interviewing at)</span></legend>' +
+    '<div class="setup-tools"><button type="button" class="btn btn-sm" data-setup-all aria-label="Select all companies">Select all</button>' +
+    '<button type="button" class="btn btn-sm" data-setup-none aria-label="Clear company selection">Clear</button>' +
+    '<span id="setup-count" class="muted" aria-live="polite">' + setupCountText(n, all.length) + '</span></div>' +
+    '<div class="chip-checks">' + chips + '</div></fieldset>' +
     '<div class="plan-field"><label for="setup-start">Plan start date</label><input class="pf-input" type="date" id="setup-start" value="' + esc(today()) + '" required></div>' +
     '<p class="card-sub">Week 0 diagnoses; weeks 1-16 follow at ' + esc(plan.budget[0]) + '-' + esc(plan.budget[1]) + ' h a week. You can change both later in Settings.</p>' +
     '<button class="btn btn-primary" type="submit" id="setup-go">Start</button>' +
-    '</form></section></div>';
+    '</form></details></div>';
+}
+const setupCountText = (n, total) => n + ' of ' + total + ' selected';
+/** Recount "N of M selected" after a chip, Select all or Clear changes the setup form. */
+function updateSetupCount(form) {
+  const boxes = [...form.querySelectorAll('input[data-setup-loop]')], out = form.querySelector('#setup-count');
+  if (out) out.textContent = setupCountText(boxes.filter((x) => x.checked).length, boxes.length);
 }
 
 /* ================================================================ Home state B: Preparing */
@@ -616,10 +618,12 @@ IP.registerHomeSection({
     if (m === 'hired') return hiredView(ctx);
     if (m === 'preparing') return preparingView(ctx);
     if (ctx.eyebrow) ctx.eyebrow.textContent = '';
-    return setupCard();
+    return null; // setup mode: the map (20) comes first, then the closed setup card (25)
   }
 });
-// State A shows the 8 situations as their own block; B shows them in the "Do the job well" lane; C has "When it happens".
+// State A: the setup card, closed, right under the site map.
+IP.registerHomeSection({ id: 'setup', order: 25, render: () => (plan && mode() === 'setup' ? setupCard() : null) });
+// State A shows all situations as their own block; B shows them in the "Do the job well" lane; C has "When it happens".
 IP.registerHomeSection({ id: 'situations', order: 50, render: () => (!plan || mode() === 'setup' ? situationsHTML('h-sit', 'h2') : null) });
 
 /* ================================================================ Study plan widgets */
@@ -747,6 +751,7 @@ document.addEventListener('change', (e) => {
     if (b) { b.asked = t.checked; IP.save(); }
     return;
   }
+  if (t.matches('[data-setup-loop]')) { if (t.form) updateSetupCount(t.form); return; }
   if (t.matches('[data-set-loop]')) {
     const ids = [...document.querySelectorAll('input[data-set-loop]')].filter((x) => x.checked).map((x) => x.dataset.setLoop);
     if (!ids.length) { t.checked = true; IP.toast('Keep at least one company in My loops'); return; }
@@ -778,6 +783,11 @@ document.addEventListener('click', (e) => {
   if (!(t instanceof Element)) return;
   let b;
   if ((b = t.closest('[data-plan-settings]'))) { IP.openSettings(); return; }
+  if ((b = t.closest('button[data-setup-all], button[data-setup-none]'))) {
+    const f = b.closest('form'), on = b.hasAttribute('data-setup-all');
+    if (f) { f.querySelectorAll('input[data-setup-loop]').forEach((x) => { x.checked = on; }); updateSetupCount(f); }
+    return;
+  }
   if ((b = t.closest('button[data-habit]'))) { toggleHabit(b); return; }
   if ((b = t.closest('button[data-booked-del]'))) {
     const i = Number(b.dataset.bookedDel);
@@ -979,6 +989,18 @@ select.pf-input{padding-right:6px}
 .btn-primary{background:var(--link);border-color:var(--link);color:var(--bg)}
 .btn-primary:hover{background:var(--link);filter:brightness(1.1)}
 .setup-card .btn-primary{min-height:44px;padding:0 var(--s5)}
+details.setup-card{padding:0 var(--s4)}
+details.setup-card[open]{padding-bottom:var(--s4)}
+details.setup-card>summary{display:flex;align-items:center;gap:var(--s2);min-height:44px;margin:0 calc(-1 * var(--s4));padding:var(--s2) var(--s4);cursor:pointer;list-style:none;font-size:var(--fs-h3);font-weight:700;color:var(--text);border-radius:var(--r-lg)}
+details.setup-card>summary::-webkit-details-marker{display:none}
+details.setup-card>summary::after{content:"";flex:none;width:7px;height:7px;margin:0 3px 0 auto;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;color:var(--text-2);transform:rotate(-45deg)}
+details.setup-card[open]>summary::after{transform:rotate(45deg)}
+details.setup-card[open]>summary{margin-bottom:var(--s2)}
+.setup-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);margin:var(--s2) 0 0}
+.setup-tools #setup-count{font-size:var(--fs-sm)}
+@media (max-width:699.98px){.setup-tools .btn{min-height:44px;padding:0 var(--s4)}}
+@container (min-width:560px){.job-lane .sit-groups .situations{grid-template-columns:1fr 1fr}}
+.job-lane .sit-h{font-size:var(--fs-xs)}
 .habit .habit-main{flex:1 1 14rem;min-width:0;display:flex;flex-direction:column}
 .habit-meta{font-size:var(--fs-xs);color:var(--text-3)}
 .chip-due,.chip-now{color:var(--warn-ink);background:var(--warn-tint);border-color:var(--warn-line)}

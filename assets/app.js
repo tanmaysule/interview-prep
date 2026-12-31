@@ -5,7 +5,7 @@
 
 import * as C from './content.js';
 
-const APP_VERSION = '2026-12-31.6';
+const APP_VERSION = '2026-12-31.7';
 const STORE_KEY = 'interview-prep:v1';
 const STORE_V = 1;
 const SITE_URL = 'content/site.json';
@@ -337,17 +337,33 @@ function viewBootError(err) {
 
 function homeCtx() { return { IP, store, site, pages, today: TODAY, prevVisit: PREV_VISIT, esc, pill: C.pillHTML }; }
 
-function situationsSection() {
-  const list = site.situations.filter((s) => { const p = hrefPage(s.href); return !p || visible(p); }).slice(0, 8);
-  if (!list.length) return '<h2 class="sec" id="h-sit">Jump to a situation</h2><p class="empty-note">Situations appear here as pages are published.</p>';
-  return '<h2 class="sec" id="h-sit">Jump to a situation</h2><ul class="situations" aria-labelledby="h-sit">' +
-    list.map((x) => '<li><a href="' + esc(x.href) + '"><span>' + esc(x.t) + '</span>' + C.pillHTML(x.goal || 'both') + '</a></li>').join('') + '</ul>';
+/** "Jump to a situation" (D17), shared by the setup block and plan.js's Preparing lane: every visible situation,
+    no cap, under two sub-headings one level below `tag`: interview situations, then the rest (on the job). */
+function situationsHTML(hid, tag) {
+  const lvl = Math.min(Math.max(Number(String(tag).slice(1)) || 2, 2), 5), sub = 'h' + (lvl + 1);
+  const head = '<h' + lvl + ' class="' + (lvl === 2 ? 'sec' : 'sub') + '" id="' + esc(hid) + '">Jump to a situation</h' + lvl + '>';
+  const list = site.situations.filter((s) => { const p = hrefPage(s.href); return !p || visible(p); });
+  if (!list.length) return head + '<p class="empty-note">Situations appear here as pages are published.</p>';
+  const group = (key, title, items) => {
+    if (!items.length) return '';
+    const id = esc(hid + '-' + key);
+    return '<div class="sit-group"><' + sub + ' class="sit-h" id="' + id + '">' + title + '</' + sub + '><ul class="situations" aria-labelledby="' + id + '">' +
+      items.map((x) => '<li><a href="' + esc(x.href) + '"><span>' + esc(x.t) + '</span></a></li>').join('') + '</ul></div>';
+  };
+  return head + '<div class="sit-groups">' + group('int', 'Interview situations', list.filter((s) => s.goal === 'interview')) +
+    group('job', 'On-the-job situations', list.filter((s) => s.goal !== 'interview')) + '</div>';
 }
-function changesSection() {
-  const list = site.changes.filter((c) => { const p = byId.get(c.page); return !p || visible(p); })
+function situationsSection() { return situationsHTML('h-sit', 'h2'); }
+/** The latest 5 changes whose page is visible, newest first (What changed and the hero's "(N new)" count). */
+function changesList() {
+  return site.changes.filter((c) => { const p = byId.get(c.page); return !p || visible(p); })
     .map((c, i) => ({ c, i })).sort((a, b) => (b.c.date || '').localeCompare(a.c.date || '') || a.i - b.i).map((x) => x.c).slice(0, 5);
-  const isNew = (c) => !!(PREV_VISIT && c.date > PREV_VISIT);
-  const n = list.filter(isNew).length;
+}
+const isNewChange = (c) => !!(PREV_VISIT && c.date > PREV_VISIT);
+function newChangeCount() { return changesList().filter(isNewChange).length; }
+function changesSection() {
+  const list = changesList(), isNew = isNewChange;
+  const n = list.filter(isNew).length; // the same count as newChangeCount() in the hero
   let h = '<h2 class="sec" id="h-new">What changed' + (n ? ' <span class="new">' + n + ' new since your last visit</span>' : '') + '</h2>';
   if (!list.length) return h + '<p class="empty-note">Nothing yet.</p>';
   // A change names its page, or none for a site-wide entry. "replaces" (rule 9) is for editors and is not shown.
@@ -362,29 +378,70 @@ function changesSection() {
 
 const GH_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 const repoUrl = () => 'https://github.com/' + (site.repo || 'tanmaysule/interview-prep');
-// Home intro: the repo and issue links always come first; the explanation collapses once a plan
-// is set up or the reader hides it (store.intro: null = auto, 'open', 'closed').
+// Home hero (D15), the same in every mode: the goal line and four links always show; "How this site works"
+// opens only when the reader chose it (store.intro === 'open'; null and 'closed' are closed). The choice is
+// saved from summary clicks in the global click handler, never from code-driven opens such as print.
 function introHTML() {
   const ext = (href, html, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '" target="_blank" rel="noopener">' + html + '<span class="sr"> (opens in a new tab)</span></a>';
-  const closed = store.intro === 'closed' || (store.intro == null && !!store.planStart);
-  const links = '<p class="intro-links">' + ext(repoUrl(), GH_SVG + 'GitHub repo', 'intro-repo') +
+  const n = newChangeCount();
+  return '<div class="intro"><p class="goal-line">' + esc(GOAL_LINE) + '</p>' +
+    '<p class="intro-links">' + ext(repoUrl(), GH_SVG + 'GitHub repo', 'intro-repo') +
     ext(repoUrl() + '/issues/new/choose', 'Suggest an update or report a mistake') +
-    '<button type="button" class="linkish" data-intro aria-expanded="' + (closed ? 'false' : 'true') + '" aria-controls="intro-more">' + (closed ? 'About this site' : 'Hide intro') + '</button></p>';
-  if (closed) return '<div class="intro" data-intro-box>' + links + '</div>';
-  return '<div class="intro" data-intro-box>' + links + '<div id="intro-more"><p class="goal-line">' + esc(GOAL_LINE) + '</p>' +
+    '<a href="' + ABOUT_HREF + '">How this site is curated</a>' +
+    '<button type="button" class="linkish" data-jump="h-new">What changed' + (n ? ' (' + n + ' new)' : '') + '</button></p>' +
+    '<details class="intro-more" id="intro-more"' + (store.intro === 'open' ? ' open' : '') + '><summary>How this site works</summary>' +
     '<ul class="intro-list">' +
     '<li><strong>Where it comes from:</strong> curated from public expert guides, company sources and pay data. Every claim links its source, a confidence rating and the date it was checked (<a href="' + ABOUT_HREF + '">how it\'s curated</a>).</li>' +
     '<li><strong>How to use it:</strong> set your companies and a start date below for a week-by-week plan, or press <kbd>/</kbd> to search any topic. Your progress stays in this browser.</li>' +
     '<li><strong>Want something updated or added?</strong> It\'s open source: open an issue on GitHub.</li>' +
-    '</ul></div></div>';
+    '</ul></details></div>';
+}
+
+/** No plan yet: same rule as plan.js mode() === 'setup' (not hired, no ISO plan start date). */
+function setupMode() { return store.status !== 'hired' && !(typeof store.planStart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(store.planStart)); }
+/** Home map (D16): one card per shelf from site.json (start rows, then every group with its blurb and page titles),
+    then the Reference line. Dev pages never show here. `setup` adds the "Set up your plan" jump to the Study plan row. */
+function mapHTML(opts = {}) {
+  const link = (p) => '<a href="' + pageHref(p.id) + '">' + esc(p.title) + '</a>';
+  const links = (list) => '<ul class="map-links">' + list.map((p) => '<li>' + link(p) + '</li>').join('') + '</ul>';
+  const blurbs = site.groups && typeof site.groups === 'object' ? site.groups : {};
+  const live = (shelf) => pages.filter((p) => p.shelf === shelf && !p.dev);
+  const cards = SHELVES.filter((s) => s.id !== 'reference').map((s) => {
+    const shelfPages = live(s.id);
+    if (!shelfPages.length) return '';
+    // Start rows: pages with a "start" label, in site.json order (a top-level page without one still gets a row).
+    const starts = shelfPages.filter((p) => p.start || !p.group).map((p) => {
+      const btn = opts.setup && p.id === 'study-plan' && IP.plan && IP.plan.data
+        ? '<button type="button" class="btn map-setup" data-jump="setup-card" data-focus="input[data-setup-loop]">Set up your plan</button>' : '';
+      return '<li>' + (p.start ? '<span class="map-start">' + esc(p.start) + ':</span> ' : '') + link(p) +
+        (p.blurb ? '<span class="map-blurb">' + esc(p.blurb) + '</span>' : '') + btn + '</li>';
+    });
+    const groups = shelfItems(s.id).filter((it) => !it.page).map((g) => ({ group: g.group, pages: g.pages.filter((p) => !p.dev) })).filter((g) => g.pages.length);
+    const groupsHTML = groups.map((g) => {
+      const b = blurbs[g.group] && typeof blurbs[g.group].blurb === 'string' ? '<p class="map-blurb">' + esc(blurbs[g.group].blurb) + '</p>' : '';
+      // A group over 10 pages (Companies) shows its first page and a computed count of the rest.
+      const body = g.pages.length > 10
+        ? '<ul class="map-links"><li>' + link(g.pages[0]) + ' <span class="muted">and ' + (g.pages.length - 1) + ' company guides, A to Z</span></li></ul>'
+        : links(g.pages);
+      return '<div class="map-group"><h4>' + esc(g.group) + '</h4>' + b + body + '</div>';
+    }).join('');
+    return '<div class="door door-' + s.id + '"><h3>' + esc(s.title) + '</h3>' + (starts.length ? '<ul class="map-starts">' + starts.join('') + '</ul>' : '') + groupsHTML + '</div>';
+  }).join('');
+  const ref = SHELVES.find((s) => s.id === 'reference'), refPages = live('reference');
+  const refHTML = refPages.length ? '<div class="map-ref"><span class="map-ref-h">' + esc(ref.title) + ':</span>' + links(refPages) + '</div>' : '';
+  return '<h2 class="sr" id="h-map">What this site covers</h2><div class="doors">' + cards + '</div>' + refHTML;
 }
 
 function viewHome() {
   const art = document.createElement('article');
   art.className = 'article home';
   art.innerHTML = '<header class="hero"><p class="eyebrow slot" data-slot="home-eyebrow"></p><h1 tabindex="-1">Interview Prep</h1>' + introHTML() + '</header>';
+  // Setup mode: map (20), then plan.js's setup card (25) and situations (50). Plan modes: plan.js's dashboard (10),
+  // then the same map closed under "Browse the site" (80). What changed (90) always closes the page.
   const core = [
+    { id: 'start', order: 20, render: () => (setupMode() ? mapHTML({ setup: true }) : null) },
     { id: 'situations', order: 50, render: situationsSection },
+    { id: 'browse', order: 80, render: () => (setupMode() ? null : '<details class="browse"><summary>Browse the site</summary>' + mapHTML() + '</details>') },
     { id: 'changes', order: 90, render: changesSection }
   ];
   const ctx = homeCtx();
@@ -847,11 +904,17 @@ $('#search-dialog [data-close-search]').addEventListener('click', () => dialogs.
 document.addEventListener('click', (e) => {
   const t = e.target;
   let b;
-  if ((b = t.closest('[data-intro]'))) {
-    const wasOpen = b.getAttribute('aria-expanded') === 'true';
-    store.intro = wasOpen ? 'closed' : 'open'; save();
-    const box = b.closest('[data-intro-box]');
-    if (box) { box.outerHTML = introHTML(); const nb = $('[data-intro]'); if (nb) nb.focus(); }
+  // "How this site works": the click (or Enter/Space) comes before the toggle, so the new state is the opposite of
+  // the current one. Nothing listens to toggle, so print and code-driven opens never write store.intro.
+  if ((b = t.closest('.intro-more > summary'))) { store.intro = b.parentElement.open ? 'closed' : 'open'; save(); return; }
+  // Jump buttons (hero "What changed", map "Set up your plan"): open and scroll to the target, focus it, then
+  // focus a control inside it when data-focus names one.
+  if ((b = t.closest('[data-jump]'))) {
+    const id = b.dataset.jump;
+    if (scrollToAnchor(id) && b.dataset.focus) {
+      const f = document.getElementById(id).querySelector(b.dataset.focus);
+      if (f) { try { f.focus({ preventScroll: true }); } catch (err) { /* ignore */ } }
+    }
     return;
   }
   if ((b = t.closest('[data-export]'))) { exportProgress(); renderSettingsIfOpen(); return; }
@@ -970,7 +1033,10 @@ export const IP = {
   esc,
   /** <div data-widget="name"> renderer: fn(el, { IP, page, store, site, loadData }). */
   registerWidget(name, fn) { widgets.set(name, fn); },
-  /** Home block: { id, order, render(ctx) -> string | Node | null }. Core ids: situations (50), changes (90). Same id replaces a core block. */
+  /** "Jump to a situation" HTML: situationsHTML(headingId, 'h2' | 'h3'); groups use the next heading level down. */
+  situationsHTML,
+  /** Home block: { id, order, render(ctx) -> string | Node | null }. Core ids: start (20, setup mode: the site map),
+      situations (50), browse (80, plan modes: the map under "Browse the site"), changes (90). Same id replaces a core block. */
   registerHomeSection(def) { const i = homeSections.findIndex((s) => s.id === def.id); if (i >= 0) homeSections.splice(i, 1); homeSections.push(def); },
   /** Runs after a content page renders: fn({ page, article, body, meta, slots: { headerActions, headerChips, afterStrip } }). */
   registerPageEnhancer(fn) { pageEnhancers.push(fn); },

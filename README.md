@@ -108,7 +108,7 @@ Writing rules that lint enforces: paragraphs of at most 3 sentences and 60 words
 | `data.plan`, `data.companies` | no | Paths to `content/plan.json` and `content/companies.json` (`null` turns one off, so nothing 404s). Read with `IP.loadData('plan')`; lint parses them and reports errors with line numbers |
 | `groups` | no | Per sidebar group: `{ "<group>": { "blurb": "one line", "strip": [{ "t", "href" }] } }`. `blurb` describes the group; `strip` adds extra links to the group's sibling strip |
 | `pages[]` | yes | Sidebar order is array order (it also sets previous/next and the search "Pages" order). Fields below |
-| `situations[]` | no | "Jump to a situation" on Home and in the empty search box (up to 8; aim for 4 interview + 4 job). `t`, `href` (`#/page/section`), `goal` |
+| `situations[]` | no | "Jump to a situation" on Home (all of them, in two groups: `goal` `interview`, then the rest) and in the empty search box (the first 8). `t`, `href` (`#/page/section`), `goal` |
 | `changes[]` | no | The "What changed" feed on Home (latest 5). `date`, `text`, `page` (omit it for a site-wide entry) and `replaces` (rule 9: lint fails without it; it is a note for editors and is not shown on Home) |
 
 Page fields:
@@ -199,7 +199,7 @@ IP.on('store', (store) => {});   // also 'ready', 'route', 'page', 'home'
 
 | Hook | What it gives you |
 |---|---|
-| `registerHomeSection({ id, order, render(ctx) })` | A Home block. Core blocks: `situations` (order 50) and `changes` (90); registering the same id replaces one. `ctx.eyebrow` is the empty eyebrow line above the H1 (e.g. "Preparing · Week 3 of 16") |
+| `registerHomeSection({ id, order, render(ctx) })` | A Home block. Core blocks: `start` (order 20, the site map, setup mode only), `situations` (50), `browse` (80, the same map under "Browse the site", plan modes only) and `changes` (90); registering the same id replaces one. `ctx.eyebrow` is the empty eyebrow line above the H1 (e.g. "Preparing · Week 3 of 16"). `IP.situationsHTML(id, 'h2' \| 'h3')` renders the situations list |
 | `registerWidget(name, fn(el, ctx))` | Renders `<div data-widget="name">`. `ctx` has `IP`, `page`, `store`, `site`, `loadData` |
 | `registerPageEnhancer(fn(ctx))` | Runs after each content page renders. `ctx.slots.afterStrip` (under the two-goal strip: "From your plan", loop strip), `ctx.slots.headerChips` (under the meta line: company chips), `ctx.slots.headerActions` (next to Mark reviewed: "In My loops") |
 | `registerSettingsSection({ id, order, render })` | A block in Settings. Core: `theme` (10), `progress` (80), `tools` (90) |
@@ -214,7 +214,7 @@ Base styles for the components those features need are already in `app.css`: `.k
 
 Listed in `site.json` `modules`. It reads `content/plan.json` through `data.plan`.
 
-- **Home:** state A (no plan start date) shows the setup card. State B (Preparing) shows KPIs, banners, This week with carry-over, Do the job well, gates, My loops and the bug list. State C (Status set to Hired) shows the first 90 days, habits, When it happens, Books and the archived offer track.
+- **Home:** state A (no plan start date) shows the setup card, closed, under the site map (`setup`, order 25), and the situations. State B (Preparing) shows KPIs, banners, This week with carry-over, Do the job well, gates, My loops and the bug list. State C (Status set to Hired) shows the first 90 days, habits, When it happens, Books and the archived offer track.
 - **Weeks:** week 0 (diagnosis) starts on `planStart`, and week n starts 7n days later. Day 1 is `jobStart`.
 - **Saved state:** done tasks and done first-90 steps go in `tasks` as `id: date`. Gates are `id: true`, habits are `id: last-done date`, and booked loops are `{company, stage, date, asked}`. An empty `loops` means all companies.
 - **Links:** a task links to `page/section`. If the page isn't in `site.json`, the row shows no link. If the section is missing, following the link opens the page instead. `#/lint` reports both.

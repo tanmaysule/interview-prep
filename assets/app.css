@@ -433,12 +433,49 @@ details.more ol.sources li { margin: 4px 0; }
 .intro-list { margin: 0 0 var(--s5); padding-left: 1.2em; color: var(--text-2); max-width: 66ch; font-size: .9375rem; }
 .intro-list li { margin: 4px 0; }
 .hero p.goal-line { color: var(--text-2); font-size: 1.0625rem; margin: var(--s2) 0 var(--s5); max-width: 62ch; }
+/* D15: "How this site works" around the three bullets; closed unless the reader opened it. */
+.intro-more { margin: 0; }
+.intro-more > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
+.intro-more > summary::-webkit-details-marker { display: none; }
+.intro-more > summary::before, details.browse > summary::before { content: "\25B8" / ""; display: inline-block; transition: transform .15s; }
+.intro-more[open] > summary::before, details.browse[open] > summary::before { transform: rotate(90deg); }
+.intro-more > .intro-list { margin: 0 0 var(--s3); }
 .home-sec { margin: var(--s6) 0 0; }
 .home h2.sec { font-size: var(--fs-h3); margin: 0 0 var(--s3); padding: 0; border: 0; }
+/* D16: the site map, one card ("door") per shelf; side by side from 900px. */
+.doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.door { border: 1px solid var(--border); border-top: 3px solid var(--int); border-radius: var(--r-lg); padding: var(--s3) var(--s4) var(--s4); background: var(--bg); min-width: 0; }
+.door-job { border-top-color: var(--job); }
+.home .door h3 { font-size: var(--fs-h3); margin: 0 0 var(--s2); }
+.map-starts { list-style: none; padding: 0 !important; margin: 0 0 var(--s2) !important; }
+.map-starts > li { margin: 0 0 var(--s2) !important; }
+.map-start { font-weight: 700; }
+.map-starts a { padding: 3px 0; font-weight: 600; }
+.map-blurb { display: block; margin: 0 !important; font-size: var(--fs-sm); color: var(--text-2); }
+.map-setup { margin-top: var(--s2); }
+.map-group { border-top: 1px solid var(--border); padding-top: var(--s2); margin-top: var(--s2); }
+.home .map-group h4 { font-size: var(--fs-base); margin: 0; }
+.map-links { list-style: none; padding: 0 !important; margin: 0 !important; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-sm); line-height: 1.45; }
+.map-links li { margin: 0 !important; }
+.map-links a { display: inline-block; padding: 6px 0; }
+.map-ref { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin: var(--s3) 0 0; font-size: var(--fs-sm); }
+.map-ref-h { font-weight: 700; }
+@media (min-width: 900px) { .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* "Browse the site" in plan modes: the same map, closed. */
+details.browse > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font-size: var(--fs-h3); font-weight: 700; }
+details.browse > summary::-webkit-details-marker { display: none; }
+details.browse[open] > summary { margin-bottom: var(--s3); }
+/* D17: situations in two groups (interview, on the job); side by side from 900px in the setup block. */
+.sit-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3) var(--s4); }
+.home .sit-h { font-size: var(--fs-sm); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: 0 0 var(--s2); }
 .situations { list-style: none; padding: 0 !important; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.sit-groups .situations { grid-template-columns: minmax(0, 1fr); }
 .situations li { margin: 0 !important; }
 .situations a { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 48px; padding: 10px var(--s3); border: 1px solid var(--border); border-radius: var(--r); text-decoration: none; color: var(--text); font-size: var(--fs-sm); font-weight: 500; height: 100%; }
 .situations a:hover { border-color: var(--border-strong); background: var(--bg-soft); }
+@media (min-width: 700px) and (max-width: 899.98px) { [data-home="situations"] .sit-groups .situations { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { [data-home="situations"] .sit-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .intro-more > summary::before, details.browse > summary::before { transition: none; } }
 .changes { list-style: none; padding: 0 !important; margin: 0; border: 1px solid var(--border); border-radius: var(--r); }
 .changes li { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s3); padding: 10px var(--s3); border-bottom: 1px solid var(--border); margin: 0 !important; font-size: var(--fs-sm); }
 .changes li:last-child { border-bottom: 0; }
