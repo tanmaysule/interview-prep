@@ -1,6 +1,6 @@
 > [!INTERVIEW]
 > - **Target L5 (internal grade G7, Senior Software Engineer).** It's the best-supported reading, but sources disagree: Lodely lists L5 as "SWE III" ([Lodely, Dec 2026](https://www.lodely.com/companies/rubrik/interview-questions) {L}), and a 2021 Blind thread puts G7 at senior and G8 at staff ([Blind, Mar 2021](https://www.teamblind.com/post/levels-at-rubrik-yi7mrwxj) {L} {outdated}). Cross-company mapping: [Level mapping](#/compensation/levels).
-> - **Level trap:** Indian posts use G grades, and the same thread puts L3 at G5, so a "G5 interview" is two levels below your target. Confirm both level and grade with the recruiter.
+> - **Level trap:** Indian posts use G grades, and the same thread puts L3 at G5, so a "G5 interview" is two levels below L5. Confirm both level and grade with the recruiter.
 
 > [!JOB]
 > - **After you join: equity is liquid.** Rubrik listed on the NYSE in April 2024, so RSUs can be sold ([Investment Monitor, Jan 2025](https://www.investmentmonitor.ai/news/cybersecurity-firm-rubrik-to-open-a-new-office-in-india/) {M} {outdated}). Vesting and valuation: [Comparing offers](#/compensation/compare).
@@ -20,7 +20,7 @@
 2. **Always go single-threaded first, then thread-safe.** Write the plain version, add tests, then add locking and say where contention would hurt {ours}. Probes to expect: [Thread-safety probes](#/lld/thread-safety).
 3. **Know your language's concurrency library cold** (per-language list on [Concurrency](#/lld/concurrency)) and expect "why this primitive?": a G5 candidate was asked to choose between CyclicBarrier and Semaphore ([lets-code.co.in, read Dec 2026](https://lets-code.co.in/previousyearcodingquestion/rubrik-previous-year-coding-questions) {L}).
 4. **Prepare storage-flavoured design:** backup and restore, deduplication, incremental snapshots, rsync-style file sync, metadata stores, failure recovery {ours}. Problem list: [Problems to practise](#/system-design/problems).
-5. **Use company-tagged lists for patterns, not memorisation.** Rubrik's DSA questions are reportedly custom, and its tag list is full of assessment-style math ([Coding at your targets](#/coding/at-your-targets)).
+5. **Use company-tagged lists for patterns, not memorisation.** Rubrik's DSA questions are reportedly custom, and its tag list is full of assessment-style math ([Coding round by company](#/coding/at-your-targets)).
 
 ## The Rubrik loop {#loop}
 
@@ -67,9 +67,9 @@ Sources: [Lodely](https://www.lodely.com/companies/rubrik/interview-questions) {
 ## Rubrik AI-tool policy {#ai}
 
 - **Not published, and no AI-allowed senior rounds reported** in 2025-2026 (rechecked Dec 2026). One third-party guide says AI is strictly banned in system coding ([TechPrep, read Dec 2026](https://www.techprep.app/blog/rubrik-interview-process) {L}).
-- **Assume no AI and practise concurrency code by hand;** confirm with the recruiter {ours}. Every target side by side: [AI policy at your targets](#/ai/policy).
+- **Assume no AI and practise concurrency code by hand;** confirm with the recruiter {ours}. Every company side by side: [AI policy](#/ai/policy).
 
-## Rubrik in India and London {#location}
+## Rubrik location notes {#location}
 
 - **India is one of Rubrik's biggest sites:** over 1,000 of about 3,000 employees in Jan 2025, a new Bengaluru office replacing two older ones (opening date unconfirmed), and a planned R&D unit in Pune ([Investment Monitor, Jan 2025](https://www.investmentmonitor.ai/news/cybersecurity-firm-rubrik-to-open-a-new-office-in-india/) {M} {outdated}).
 - **Pune** hosts at least the "CPD" engineering org ([Built In, Rubrik SWE - CPD, read Dec 2026](https://builtin.com/job/software-engineer-cpd/6935822) {M}).
@@ -90,14 +90,14 @@ Sources: [Lodely](https://www.lodely.com/companies/rubrik/interview-questions) {
 
 <div data-widget="recruiter"></div>
 
-## Rubrik notes from your doc {#from-doc}
+## Rubrik practice links {#from-doc}
 
-Rubrik is on your target list {doc}. Your doc's company-wise lists and the two-deque sliding-window note live on [Coding](#/coding/resources), the design repos on [System design](#/system-design/resources), and your negotiation rules on [Compensation](#/compensation/rules).
+Company tag lists and the two-deque sliding-window note live on [Coding](#/coding/resources), the design repos on [System design](#/system-design/resources), and negotiation rules on [Compensation](#/compensation/rules).
 
 <details class="more"><summary>Considered and left out (5)</summary>
 
 - **India pay figures (Levels.fyi).** One home: [Compensation](#/compensation/pay).
-- **A senior leader or VP round.** In the original draft, but not found in any cited source.
+- **A senior leader or VP round.** Sometimes claimed, but not found in any cited source.
 - **"Degrees of separation" design prompt (L4, 2025).** Mid-level loop; the storage prompts matter more at senior.
 - **Sliding-window minimum difference.** A single Lodely mention; the window pattern is on Coding.
 - **A US intern "AI Practical Coding" round.** Intern loop, not senior.

@@ -38,7 +38,7 @@ const STATUS_LABEL = { on: 'On', off: 'Off', dep: 'Depends' };
 const STAGES = [['recruiter', 'Recruiter screen'], ['phone', 'Phone screen'], ['onsite', 'Onsite'], ['team-match', 'Team match'], ['other', 'Other round']];
 const STAGE_NAME = Object.fromEntries(STAGES);
 const GOALS = ['interview', 'job', 'both'];
-const BADGE_KEYS = ['H', 'M', 'L', 'ours', 'vendor', 'doc', 'outdated'];
+const BADGE_KEYS = ['H', 'M', 'L', 'ours', 'vendor', 'outdated'];
 
 /* ================================================================ helpers */
 const esc = IP.esc;
@@ -900,6 +900,7 @@ IP.registerLintCheck({
       if (!g.text) bad(w + ' has no text');
       if (!/^https?:\/\//.test(g.src || '')) bad(w + ': src must be a source URL');
       if (!/^[HML]$/.test(g.c || '')) bad(w + ': c must be H, M or L');
+      if (g.label && !['ours', 'vendor', 'outdated'].includes(g.label)) bad(w + ': label must be ours, vendor or outdated');
     });
     live('first90').forEach((s) => { if (!s.title || !s.when || !Number.isInteger(s.from) || !Number.isInteger(s.to) || s.from > s.to) bad('first90 "' + (s.id || '?') + '" needs title, when and whole-day from <= to'); });
     live('habits').forEach((h) => { if (!h.title || !(Number(h.every) > 0)) bad('habit "' + (h.id || '?') + '" needs title and every > 0 days'); });

@@ -63,9 +63,9 @@ Sources: [Rippling interview kit](https://www.rippling.com/en-GB/careers/eng-int
 - **No official statement.** The interview kit doesn't mention AI ([Rippling interview kit](https://www.rippling.com/en-GB/careers/eng-interview-kit.md) {H}).
 - **In practice AI is often allowed or required** in at least one coding round: 22 of 42 engineering reports (16 phone screens, 7 onsites) ([PracHub, Nov 2026](https://prachub.com/resources/rippling-ai-coding-interview-how-the-round-works-and-how-to-prepare) {L} {vendor}).
 - **Setups vary:** your own IDE with any tool (one interviewer allowed Cursor), HackerRank's built-in assistant (required for one candidate), ChatGPT, and at least one CodePair round with no AI. Four reports mention screen sharing (same source). A Mar 2026 San Francisco offer report had AI in both the screen and onsite coding ([LeetCode Discuss, Mar 2026](https://leetcode.com/discuss/post/7649290/rippling-offer-received-ai-coding-experi-ixr6/) {L}).
-- **Ask** which rounds use AI, which tool, and whether you can bring your own IDE. Every target side by side: [AI policy at your targets](#/ai/policy).
+- **Ask** which rounds use AI, which tool, and whether you can bring your own IDE. Every company side by side: [AI policy](#/ai/policy).
 
-## Rippling in India and London {#location}
+## Rippling location notes {#location}
 
 - **Bengaluru is the largest office outside San Francisco:** over 1,000 people in May 2025, a second office of 100,000+ sq ft, and a goal of 2,000 within three years. Teams cover HR, fintech, new products, platform and infra ([Rippling blog, May 2025](https://www.rippling.com/blog/rippling-expands-india-office) {H} {outdated}).
 - **India leadership and AI Lab:** an SVP of Engineering and India site lead was named in Apr 2026 ([TechR Series, Apr 2026](https://techrseries.com/news/rippling-appoints-sonia-parandekar-as-svp-of-engineering-and-india-site-lead-to-accelerate-global-product-expansion/) {M}). A Bengaluru AI Lab opened on 22 Sep 2026, hiring backend, platform, applied AI and ML from senior engineer up ([UNI / Business Wire India, Sep 2026](https://www.uniindia.com/business-wire-india/rippling-opens-ai-lab-in-bengaluru-to-accelerate-the-future-of-ai-powered-business-software-101825/188026) {M}).
@@ -85,9 +85,9 @@ Sources: [Rippling interview kit](https://www.rippling.com/en-GB/careers/eng-int
 
 <div data-widget="recruiter"></div>
 
-## Rippling notes from your doc {#from-doc}
+## Rippling practice links {#from-doc}
 
-Rippling is on your target list {doc}. Your doc's machine-coding links (workat.tech, the Flipkart repo) live on [LLD](#/lld/resources), the design channels on [System design](#/system-design/resources), and your negotiation rules on [Compensation](#/compensation/rules).
+Machine-coding links (workat.tech, the Flipkart repo) live on [LLD](#/lld/resources), the design channels on [System design](#/system-design/resources), and negotiation rules on [Compensation](#/compensation/rules).
 
 <details class="more"><summary>Considered and left out (4)</summary>
 

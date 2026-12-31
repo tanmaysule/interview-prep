@@ -3,8 +3,8 @@
 > - **Level trap:** Senior SE I is one step below the target, with a clear pay gap in the same Levels.fyi data ([Senior pay](#/compensation/pay)). Settle Senior I vs Senior II before discussing money.
 
 > [!JOB]
-> - **After you join: smaller and riskier than your other targets.** Harness is private: after merging with Traceable, it raised at a $5.5B valuation in Dec 2025, including a $40M employee tender ([TechCrunch, Dec 2025](https://techcrunch.com/2025/12/11/harness-hits-5-5b-valuation-with-240m-to-automate-ais-after-code-gap) {M}). Equity: [Private stock](#/compensation/private).
-> - **1,200+ employees in 14 offices** ([Harness India candidate guide, read Dec 2026](https://www.harness.io/company/careers/india/engineering-candidate-guide) {H}). You prefer established MNCs, so weigh this.
+> - **After you join: smaller and riskier than the other companies covered.** Harness is private: after merging with Traceable, it raised at a $5.5B valuation in Dec 2025, including a $40M employee tender ([TechCrunch, Dec 2025](https://techcrunch.com/2025/12/11/harness-hits-5-5b-valuation-with-240m-to-automate-ais-after-code-gap) {M}). Equity: [Private stock](#/compensation/private).
+> - **1,200+ employees in 14 offices** ([Harness India candidate guide, read Dec 2026](https://www.harness.io/company/careers/india/engineering-candidate-guide) {H}).
 > - **India teams** work on Software Delivery (CI/CD), Security Testing, Runtime Protection and Cost Management ([Harness India candidate guide](https://www.harness.io/company/careers/india/engineering-candidate-guide) {H}). Tip 2's CI/CD domain doubles as onboarding: [Rollouts](#/rollouts).
 
 <div data-widget="loop"></div>
@@ -65,9 +65,9 @@ Sources: [GitRanks](https://gitranks.com/interviews/harness/software-engineer-in
 ## Harness AI-tool policy {#ai}
 
 - **The official guide has an AI-based assessment** but doesn't say which tools you may use, and it stresses judgement over tool use ([Harness India candidate guide](https://www.harness.io/company/careers/india/engineering-candidate-guide) {H}).
-- **For DSA, LLD and HLD there is no published rule.** Assume no AI unless told, and ask which tool the AI round uses {ours}. Every target side by side: [AI policy at your targets](#/ai/policy).
+- **For DSA, LLD and HLD there is no published rule.** Assume no AI unless told, and ask which tool the AI round uses {ours}. Every company side by side: [AI policy](#/ai/policy).
 
-## Harness in India and London {#location}
+## Harness location notes {#location}
 
 - **Bengaluru is the main engineering hub outside the US;** most open engineering roles are posted there. In Dec 2025 Harness said it would hire "hundreds of engineers" in Bengaluru ([TechCrunch, Dec 2025](https://techcrunch.com/2025/12/11/harness-hits-5-5b-valuation-with-240m-to-automate-ais-after-code-gap) {M}).
 - **UK:** London and Belfast offices are listed. In Dec 2026 all three open London roles were sales or services; Belfast may be the UK engineering option, so check postings ([Built In London, read Dec 2026](https://builtinlondon.uk/company/harness) {L}).
@@ -86,9 +86,9 @@ Sources: [GitRanks](https://gitranks.com/interviews/harness/software-engineer-in
 
 <div data-widget="recruiter"></div>
 
-## Harness notes from your doc {#from-doc}
+## Harness practice links {#from-doc}
 
-Your target list spells it "Harnass" {doc}: it is Harness (harness.io), the AI software-delivery platform (CI/CD, feature flags, cloud cost, security testing). Your doc's machine-coding links live on [LLD](#/lld/resources), the DSA sheets on [Coding](#/coding/resources), and your negotiation rules on [Compensation](#/compensation/rules).
+Harness (harness.io) is the AI software-delivery platform (CI/CD, feature flags, cloud cost, security testing). Machine-coding links live on [LLD](#/lld/resources), the DSA sheets on [Coding](#/coding/resources), and negotiation rules on [Compensation](#/compensation/rules).
 
 <details class="more"><summary>Considered and left out (4)</summary>
 

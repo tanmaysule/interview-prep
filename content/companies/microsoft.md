@@ -61,7 +61,7 @@ Themes only. Practise the pattern, not the exact problem.
 - **Reported:** some CoreAI, GitHub, Copilot and Windows loops include an AI-assisted round where recruiters allowed Copilot, Claude, Claude Code or ChatGPT. No format or rubric is published ([Educative, Dec 2026](https://www.educative.io/interview/companies/microsoft) {M}). Permission may cover only part of a round, such as the coding but not the follow-ups ([PracHub, Aug 2026](https://prachub.com/resources/microsoft-ai-assisted-coding-interview-guide-2026-tools-rules-and-scoring) {L}).
 - **For you:** get it in writing which rounds allow AI and which tool. If one does, set up your IDE, Copilot and Git beforehand ([AI-assisted coding](#/ai/ai-coding)) {ours}.
 
-## Microsoft in India and London {#location}
+## Microsoft location notes {#location}
 
 - **India Development Center:** Hyderabad (the original site, since 1998), Bengaluru and Noida. A 15-acre Noida campus for AI, cloud and security work broke ground in March 2025 ([Microsoft Source Asia, Mar 2025](https://news.microsoft.com/source/asia/2025/03/08/groundbreaking-ceremony-for-india-development-centre-idc-campus-in-noida/) {H} {outdated}).
 - **India loops vary.** One September 2025 Bengaluru senior loop had 2 DSA, 1 design, a managerial and an HR round; an October 2025 one had 3 DSA rounds ([Jointaro, Sep 2025](https://www.jointaro.com/interviews/companies/microsoft/experiences/senior-software-developer-bengaluru-september-4-2025-no-offer-positive-21b8fe40) {L}; [Jointaro, Oct 2025](https://www.jointaro.com/interviews/companies/microsoft/experiences/senior-software-engineer-bengaluru-karnataka-october-11-2025-accepted-offer-neutral-e185a2d8) {L}).
@@ -81,9 +81,9 @@ Themes only. Practise the pattern, not the exact problem.
 
 <div data-widget="recruiter"></div>
 
-## Microsoft notes from your doc {#from-doc}
+## Microsoft practice links {#from-doc}
 
-Microsoft is on your target list {doc}. Your LLD and machine-coding links (workat.tech, the Flipkart repo) live on [LLD resources](#/lld/resources); company tag lists on [Coding resources](#/coding/resources).
+LLD and machine-coding links (workat.tech, the Flipkart repo) live on [LLD resources](#/lld/resources); company tag lists on [Coding resources](#/coding/resources).
 
 <details class="more"><summary>Considered and left out (4)</summary>
 

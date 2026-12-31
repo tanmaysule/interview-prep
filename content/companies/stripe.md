@@ -71,13 +71,13 @@ Themes only, all anecdotal. Don't memorise: follow-ups change.
 - **Default: no AI.** No AI assistants or copilots "unless otherwise agreed in writing"; using them may disqualify you ([Stripe candidate resource, Jun 2025](https://docs.google.com/document/d/1zvJkO2c7GzukHG-_oqc5wbOLajpuh5FjbmZPcZPU1o0/export?format=pdf) {H} {outdated}).
 - **The exception is the AI-assisted round:** HackerRank's assistant, with internet access, and the chat is visible to the interviewer ([PracHub, Nov 2026](https://prachub.com/resources/stripe-ai-coding-interview-how-the-round-works-and-how-to-prepare) {L}).
 - **Per round:** library and syntax lookups are allowed in Integration; AI is not allowed in Bug Bash, and whether web search is allowed there is unclear ([Aced, 2026](https://www.aced.io/guides/stripe-software-engineer-interview) {M}, [Educative, read Dec 2026](https://www.educative.io/interview/companies/stripe/debugging-interview) {M}). So practise Bug Bash and Integration without AI.
-- Every target side by side: [AI policy at your targets](#/ai/policy).
+- Every company side by side: [AI policy](#/ai/policy).
 
-## Stripe in India and London {#location}
+## Stripe location notes {#location}
 
 - **Bengaluru** hires backend and infra engineers. An open Dec 2026 posting (Financial Business Insights, Infrastructure & Corporate Tech) asks for 8+ years designing and running large-scale APIs, a marker of the senior India bar ([Stripe Bengaluru posting](https://stripe.com/careers/listing/software-engineer-financial-business-insights/7543868) {H}).
 - **Some Bengaluru loops look shorter:** online assessment, coding, AI-assisted coding plus a bug fix, then a manager chat ([Glassdoor, Bengaluru entry, read Dec 2026](https://www.glassdoor.com/Interview/Stripe-Software-Engineer-Interview-Questions-EI_IE671932.0,6_KO7,24.htm) {L}).
-- **Dublin, not London, is the UK-side move.** The Dublin HQ, one of Stripe's two global headquarters, opened in Oct 2025 to house expanding engineering teams ([RTÉ, Oct 2025](https://www.rte.ie/news/business/2025/1009/1537731-stripe-opens-its-new-dublin-headquarters) {M}). No London engineering loop reports were found.
+- **Dublin, not London, is Stripe's European engineering hub.** The Dublin HQ, one of Stripe's two global headquarters, opened in Oct 2025 to house expanding engineering teams ([RTÉ, Oct 2025](https://www.rte.ie/news/business/2025/1009/1537731-stripe-opens-its-new-dublin-headquarters) {M}). No London engineering loop reports were found.
 - **AMER/EMEA hires** are hybrid if they live within 35 miles (56 km) of an office, otherwise remote. Interviews are language-agnostic; the backend is mostly Ruby, Python and Java ([Stripe candidate resource, Jun 2025](https://docs.google.com/document/d/1zvJkO2c7GzukHG-_oqc5wbOLajpuh5FjbmZPcZPU1o0/export?format=pdf) {H} {outdated}).
 
 ## Stripe timeline {#timeline}
@@ -95,9 +95,9 @@ Themes only, all anecdotal. Don't memorise: follow-ups change.
 
 <div data-widget="recruiter"></div>
 
-## Stripe notes from your doc {#from-doc}
+## Stripe practice links {#from-doc}
 
-Stripe is on your target list {doc}. Your doc's practice links live on [Coding](#/coding/resources), [LLD](#/lld/resources) and [System design](#/system-design/resources), and your negotiation rules on [Compensation](#/compensation/rules).
+Shared practice links live on [Coding](#/coding/resources), [LLD](#/lld/resources) and [System design](#/system-design/resources), and negotiation rules on [Compensation](#/compensation/rules).
 
 <details class="more"><summary>Considered and left out (5)</summary>
 

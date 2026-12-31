@@ -1,5 +1,5 @@
 > [!INTERVIEW]
-> - Every target tests high-level design at senior level (some Stripe loops skip it), and the result sets your level as well as the hire: weak design is a main cause of down-levelling ([interviewing.io, Roblox post](https://interviewing.io/blog/roblox-eng-manager-practices-on-interviewingio) {M}).
+> - Every company covered tests high-level design at senior level (some Stripe loops skip it), and the result sets your level as well as the hire: weak design is a main cause of down-levelling ([interviewing.io, Roblox post](https://interviewing.io/blog/roblox-eng-manager-practices-on-interviewingio) {M}).
 > - Rounds run 45 minutes (Meta, most Google) or about 60 (Stripe, Databricks, Airbnb, Microsoft, Rippling). Several loops add a "walk me through a system you built" round: see [Past-project deep dive](#/system-design/past-project).
 
 > [!JOB]
@@ -15,9 +15,9 @@
 > - **Name a product only if you can explain it one level down.** Set your [default stack](#/system-design/default-stack) before the first loop.
 > - **Prepare two of your own systems as deep dives.** Infra loops (Databricks, Rubrik, Nutanix, Cloudflare) also need [CS fundamentals](#/system-design/cs-fundamentals) and Kleppmann's free lectures.
 
-## The round at your targets {#round}
+## The round at the companies covered {#round}
 
-Level names and how they map across companies: [Compensation](#/compensation). AI policy for every round at every target: [AI rounds](#/ai).
+Level names and how they map across companies: [Compensation](#/compensation). AI policy for every round at every company covered: [AI rounds](#/ai).
 
 | Company | Design rounds at senior level | Length, tool, AI | What's different | Source |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ No company publishes a full rubric or levels table for this round. Our synthesis
 
 ### Rubric by level {#rubric}
 
-| Area | Below bar | Mid-level (L4 / E4) | **Senior (L5 / E5): your target** | Staff (L6 / E6) |
+| Area | Below bar | Mid-level (L4 / E4) | **Senior (L5 / E5): the target level** | Staff (L6 / E6) |
 |---|---|---|---|---|
 | Scoping and the hard part | Starts drawing at once | Gathers requirements when prompted; the interviewer points out the hard parts | 3 core features and quantified NFRs, fast; states assumptions instead of stalling; names the hard part and the design's limits before being asked | Reframes the problem; spots business constraints; challenges a requirement with a reason |
 | Solution design | Boxes don't meet the requirements | Working happy path; may be asked what each box does | Basics assumed and covered fast; meets every requirement, simple first, then evolves | Absorbs future change cheaply; anticipates second-order effects at scale |
@@ -160,7 +160,7 @@ The one home for OS, networking and database internals. Study a row only if one 
 
 | Area | Study if your loops include | Be able to explain | One resource |
 |---|---|---|---|
-| OS: processes, memory, files | Rubrik (India OA, system coding), Nutanix (OS, kernel basics), Databricks System Programming (I/O, buffering, caching) | Process vs thread; context-switch cost; virtual memory, paging, TLB; page cache and `fsync`; system-call cost; buffered file I/O | Books B5 (free online): ch. 4-5 processes, 13 address spaces, 18-19 paging and TLBs, 21-22 swapping, 39-40 files (checked 2026-12-30) |
+| OS: processes, memory, files | Rubrik (India OA, system coding), Nutanix (OS, kernel basics), Databricks System Programming (I/O, buffering, caching) | Process vs thread; context-switch cost; virtual memory, paging, TLB; page cache and `fsync`; system-call cost; buffered file I/O | Books B5 (free online), about 5 h: ch. 4-5 processes, 13 address spaces, 18-19 paging and TLBs, 21-22 swapping, 39-40 files (checked 2026-12-30). With the Study plan's 2 h, read ch. 4, 18-19 and 39 |
 | Linux troubleshooting | Nutanix; useful on call everywhere | A slow box: CPU, memory, disk, network saturation, then which process and syscall | USE method: [Performance debugging](#/performance) |
 | Networking | Cloudflare (DNS, TLS, anycast, BGP; some teams go into TCP, TLS 1.3, QUIC vs HTTP/2) | DNS end to end; TCP handshake and slow start; TLS 1.3 handshake; HTTP/2 vs HTTP/3; anycast; caching headers; DDoS basics | [Cloudflare Learning Center](https://www.cloudflare.com/learning/) {H} |
 | Database internals | Databricks database teams (Storage, Database Papers); Microsoft storage teams | B-tree vs LSM and write amplification; WAL and crash recovery; isolation levels and their anomalies; MVCC; how a query uses an index | Books B2 (storage and transactions chapters) |
@@ -169,7 +169,7 @@ Skip this block for Google, Meta, Stripe, Airbnb and Uber product loops unless t
 
 ## Problems to practise {#problems}
 
-Ordered by how many targets report them, not by difficulty. Attributions come from prep sites (medium) and forum posts (low), not company data; sources sit on each company page. Pattern tags are ours {ours}.
+Ordered by how many of the companies covered report them, not by difficulty. Attributions come from prep sites (medium) and forum posts (low), not company data; sources sit on each company page. Pattern tags are ours {ours}.
 
 Do each one timed on paper, then run the [practice loop](#/study-plan/sd-practice-loop). Free breakdowns: [Hello Interview](https://www.hellointerview.com/learn/system-design/problem-breakdowns/overview) {M}.
 
@@ -272,7 +272,7 @@ Our synthesis, not one expert's plan {ours}. Hours, calendar and mock counts: [S
 4. **Patterns.** Learn the [8 patterns](#/system-design/patterns).
 5. **Core problems.** P0, then P1, each with the attempt → review → redo [practice loop](#/study-plan/sd-practice-loop).
 6. **Infra loops only.** Kleppmann's lectures and 1-2 codingchallenges.fyi builds.
-7. **Before each loop.** Your company page, plus a few posts on that company's engineering blog.
+7. **Before each loop.** The company page, plus a few posts on that company's engineering blog.
 8. **Mocks.** Timed, with several different interviewers ([interviewing.io](https://interviewing.io/guides/system-design-interview) {M}).
 
 ## Checklist {#checklist}
@@ -307,23 +307,20 @@ Problems are ticked in [Problems to practise](#/system-design/problems).
 
 ## Resources {#resources}
 
-One per need. Every link from your doc is kept; added items are marked "added".
+One per need.
 
 | Need | Resource | Why, and how to use it | Fallback |
 |---|---|---|---|
-| Interview technique: framework, levels, breakdowns | [Hello Interview YouTube](https://www.youtube.com/@hello_interview/videos) {M} {doc}, with the free written guides ([System Design in a Hurry](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction) {M}, added) | Primary track. Attempt the problem first, then watch or read the breakdown; watching first hides your gaps ([how to prepare](https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare) {M}) | Premium-only breakdown: the Grokking copy's older walkthrough, if it has that prompt |
-| Depth: why components behave as they do | [Jordan has no life](https://www.youtube.com/@jordanhasnolife5163/playlists) {M} {doc} | Databases, replication, consensus, stream processing, CDC. Use it for gap topics and senior follow-up answers | Books B2 (replication, sharding, transactions) if you'd rather read |
-| Concept look-up and spaced repetition | [System Design Primer](https://github.com/donnemartin/system-design-primer) {M} {doc} | Look up gap topics; don't read it end to end. Use its Anki decks daily | None needed |
-| Quick visual refresher; payments and protocols | [ByteByteGo System Design 101](https://github.com/ByteByteGoHq/system-design-101?tab=readme-ov-file#communication-protocols) {M} {doc} | Skim the night before. Payments section for Stripe. Your link's `#communication-protocols` anchor no longer exists; it still opens the repo | None needed |
-| Best article per topic; engineering blogs and papers | [awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources?tab=readme-ov-file) {M} {doc} | Use as a map: pick one post per concept, and find your target's engineering blog | None needed |
-| Gap check | [roadmap.sh system design](https://roadmap.sh/system-design) {M} {doc} | At the start and end, tick the topics you can explain | None needed |
-| Backend foundations under HLD | [roadmap.sh backend](https://roadmap.sh/backend) {M} {doc} | HTTP, auth, databases, caching, messaging: only rusty topics. After you join, skim it once; job topics this site lacks go on a "learn on the job" list | None needed |
-| Hands-on depth ("I built one") | [codingchallenges.fyi](https://codingchallenges.fyi/) {M} {doc} | Build 2-3: rate limiter, Redis or Bitcask, load balancer. Helps with Google's "implement it" and system-programming rounds | None needed |
-| Breadth of end-to-end product designs | [codeKarle](https://www.youtube.com/@codeKarle/videos) {M} {doc} | WhatsApp-, Uber-, Netflix-style walkthroughs. Critics say it adds a box for everything and skips estimates ([Blind, 2022](https://www.teamblind.com/post/is-codekarle-bullshit-bvg8wzwx) {L}) | Hello Interview breakdowns, for depth |
-| Booking and reservation prompts | [Scaler hotel booking design](https://www.youtube.com/watch?v=ctDvzgZj6vw) {M} {doc} | Airbnb reservation; ticket booking at Google and Meta. Focus on double-booking prevention | Hello Interview Ticketmaster breakdown |
-| Extra classic practice prompts | [Grokking System Design, GitHub copy](https://github.com/Jeevan-kumar-Raj/Grokking-System-Design/tree/master) {L} {doc} | TinyURL, Instagram, Dropbox, Twitter. Unofficial, undated copy of the older course: prompts only | Hello Interview breakdowns |
-| Distributed-systems theory (infra loops or a diagnosed gap) | [Kleppmann's Cambridge lectures](https://martin.kleppmann.com/2020/11/18/distributed-systems-and-elliptic-curves.html) {H} (added) | 8 lectures, ~7 h, 87 pages of notes: clocks, quorums, Raft, linearizability, 2PC, CRDTs. Recorded 2020; still taught in 2026-27 ([Cambridge](https://www.cl.cam.ac.uk/teaching/2627/ConcDisSys/) {H}) | Books B2 for replication lag, sharding and isolation |
-| OS, networking, database internals | One resource per area in [CS fundamentals](#/system-design/cs-fundamentals) (added) | Only for the loops that test them | None needed |
+| Interview technique: framework, levels, breakdowns | [Hello Interview YouTube](https://www.youtube.com/@hello_interview/videos) {M}, with the free written guides ([System Design in a Hurry](https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction) {M}) | Primary track. Attempt the problem first, then watch or read the breakdown; watching first hides your gaps ([how to prepare](https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare) {M}) | Premium-only or missing prompt: product breadth from [codeKarle](https://www.youtube.com/@codeKarle/videos) {M}, which critics say skips estimates ([Blind, 2022](https://www.teamblind.com/post/is-codekarle-bullshit-bvg8wzwx) {L}); booking from [Scaler's hotel booking design](https://www.youtube.com/watch?v=ctDvzgZj6vw) {M} |
+| Depth: why components behave as they do | [Jordan has no life](https://www.youtube.com/@jordanhasnolife5163/playlists) {M} | Databases, replication, consensus, stream processing, CDC. Use it for gap topics and senior follow-up answers | Books B2 (replication, sharding, transactions) if you'd rather read |
+| Concept look-up and spaced repetition | [System Design Primer](https://github.com/donnemartin/system-design-primer) {M} | Look up gap topics; don't read it end to end. Use its Anki decks daily | None needed |
+| Quick visual refresher; payments and protocols | [ByteByteGo System Design 101](https://github.com/ByteByteGoHq/system-design-101) {M} | Skim the night before. Payment and Fintech section for Stripe | None needed |
+| Best article per topic; engineering blogs and papers | [awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources?tab=readme-ov-file) {M} | Use as a map: pick one post per concept, and find each company's engineering blog | None needed |
+| Gap check | [roadmap.sh system design](https://roadmap.sh/system-design) {M} | At the start and end, tick the topics you can explain | Rusty backend basics under HLD (HTTP, auth, databases, caching, messaging): [roadmap.sh backend](https://roadmap.sh/backend) {M}. Skim it again after you join |
+| Hands-on depth ("I built one") | [codingchallenges.fyi](https://codingchallenges.fyi/) {M} | Build 2-3: rate limiter, Redis or Bitcask, load balancer. Helps with Google's "implement it" and system-programming rounds | None needed |
+| Distributed-systems theory (infra loops or a diagnosed gap) | [Kleppmann's Cambridge lectures](https://martin.kleppmann.com/2020/11/18/distributed-systems-and-elliptic-curves.html) {H} | 8 lectures, ~7 h, 87 pages of notes: clocks, quorums, Raft, linearizability, 2PC, CRDTs. Recorded 2020; still taught in 2026-27 ([Cambridge](https://www.cl.cam.ac.uk/teaching/2627/ConcDisSys/) {H}) | Books B2 for replication lag, sharding and isolation |
+
+OS, networking and database internals, only for the loops that test them: one resource per area in [CS fundamentals](#/system-design/cs-fundamentals).
 
 ## Experts disagree {#experts-disagree}
 
@@ -343,7 +340,7 @@ One per need. Every link from your doc is kept; added items are marked "added".
 - **Hello Interview's full breakdown list by difficulty.** The P0/P1 list orders by cross-company reports, which matters more.
 - **Capacity rules of thumb** (DB node QPS, Redis ops/s, Kafka partition MB/s). Unverified, and Hello Interview's figures are paywalled: state your own assumption aloud.
 - **Per-company prompt lists; Stripe and Databricks reading lists.** They live on each company page.
-- **A per-company design checklist.** It repeated each company page's Top 5 tips (rule 3).
+- **A per-company design checklist.** It repeated each company page's Top 5 tips.
 - **The full AI system design framework and RAG walkthrough.** They live on [AI rounds](#/ai).
 - **"System design has moved into mid-level loops."** One newsletter, May 2026, citing no sources.
 - **Rubrik HLD prompts from a Nov 2024 Blind thread.** The one answer came from a non-Rubrik commenter: no evidence.

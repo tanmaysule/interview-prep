@@ -12,7 +12,7 @@
 > - **Ask every recruiter for the round list:** format, in person or virtual, AI rules and any deep dive on past work ([script](#/hiring/recruiter-screen)).
 > - **Committees read notes, not you.** Say quotable things: numbers, your role, the trade-off, the learning.
 > - **Team matching can add weeks to months** at Google and Meta, and acts as a second interview. Bring 2 stories in each team's domain.
-> - **India:** raise notice period and buyout at the first call. **UK:** confirm visa sponsorship at the first call ([India and UK](#/hiring/location)).
+> - **Raise logistics at the first call:** in India, notice period and buyout; for a UK role that needs a visa, sponsorship ([India and UK](#/hiring/location)).
 
 ## The stages {#stages}
 
@@ -36,8 +36,8 @@
 **Prepare four things:**
 1. **A 60-second pitch:** current role, scope (team size, systems), 2 headline achievements with numbers, what you want next.
 2. **Your target level and the evidence:** say you're aiming at senior (Google L5 or Meta E5 equivalent) and back it with years and scope, because the recruiter sets the loop you're judged against.
-3. **Logistics:** location (India, UK or relocation), visa needs, notice period and buyout, and other processes in flight. Say "a few", without naming companies or numbers.
-4. **The pay question:** don't anchor. Use your own deflection script on [Compensation](#/compensation/no-number), which also covers India's "current and expected CTC" question.
+3. **Logistics:** where you'd work and whether you'd relocate, visa needs, notice period and buyout, and other processes in flight. Say "a few", without naming companies or numbers.
+4. **The pay question:** don't anchor. Use the deflection scripts on [Compensation](#/compensation/no-number), which also covers India's "current and expected CTC" question.
 
 **Then ask.** Save each answer in the "Recruiter answers" box on that [company's page](#/companies).
 
@@ -94,7 +94,7 @@ At Meta and Google, team matching works as a de facto second interview ([Pragmat
 - **Buyout reimbursement** by the new employer varies and isn't public. Ask at the first recruiter call, then get it in the offer letter ([After you accept](#/compensation/after-accept)).
 - **In-person rounds:** Google's in-person pilot (2 virtual plus 3-4 in-person rounds) included Bangalore ([interviewing.io, Oct 2025](https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot) {M}). Ask which rounds are in person, and where.
 - **Meta's India engineering presence is small:** a "small number of engineering positions in Bengaluru" from Feb 2025 ([TechCrunch, Feb 2025](https://techcrunch.com/2025/02/21/despite-recent-layoffs-meta-is-expanding-in-india) {M} {outdated}). For Meta E5 product roles, London is the likelier non-US option.
-- **Senior loops in Bengaluru** are reported for Cloudflare, Nutanix and Harness. For the other targets, check each careers site for Bengaluru or Hyderabad openings; per-company notes are on each [company page](#/companies).
+- **Senior loops in Bengaluru** are reported for Cloudflare, Nutanix and Harness. For the other companies, check each careers site for Bengaluru or Hyderabad openings; per-company notes are on each [company page](#/companies).
 
 **UK**
 - **Sponsorship:** ask on the first call whether the role sponsors a Skilled Worker visa. You need a confirmed offer from a Home Office-approved employer and a certificate of sponsorship before you apply ([gov.uk Skilled Worker visa, checked Dec 2026](https://www.gov.uk/skilled-worker-visa) {H}). Every employer also checks your right to work before you start ([gov.uk, checked Dec 2026](https://www.gov.uk/check-job-applicant-right-to-work) {H}).
@@ -104,7 +104,7 @@ At Meta and Google, team matching works as a de facto second interview ([Pragmat
 
 - [ ] 60-second pitch written and timed {id:hire-pitch}
 - [ ] Target level plus evidence (years, scope) ready for every recruiter {id:hire-level}
-- [ ] Notice period and buyout answer (India) or visa answer (UK) ready {id:hire-logistics}
+- [ ] Notice period, buyout and visa answers ready, as they apply to you {id:hire-logistics}
 - [ ] Recruiter questions sent for each loop and the answers saved on its company page {id:hire-recruiter-qs}
 - [ ] 2-3 references lined up and briefed {id:hire-references}
 - [ ] Slow processes started first so offers land together ([timing](#/compensation/timing)) {id:hire-sequence}
@@ -123,9 +123,9 @@ At Meta and Google, team matching works as a de facto second interview ([Pragmat
 - **Per-company timeline table, and Google's "6-8 weeks once interviews start":** each company page is the one home for timelines.
 - **Google's 2026 Gemini pilot and where it runs:** the [AI policy](#/ai/policy) table is its home.
 - **Why each recruiter question is on the list:** explanation only; the script is enough.
-- **Haseeb's ten rules and the pay-deflection scripts from your doc:** Compensation is their one home; this page links there.
-- **Larson's "debug the loop" as a separate list:** the recruiter script already covers it (expert-plans).
-- **A "12-month window" in Meta's team-match pool:** removed in fact-check; the cited thread doesn't support it.
+- **Haseeb's ten rules and the pay-deflection scripts:** Compensation is their one home; this page links there.
+- **Larson's "debug the loop" as a separate list:** the recruiter script already covers it.
+- **A "12-month window" in Meta's team-match pool:** the thread it came from doesn't support it.
 - **UK notice periods:** not verified.
 - **Referral statistics:** low confidence and mixed with selection bias; recorded in the left-out list on [Referrals and resume](#/resume/referrals).
 

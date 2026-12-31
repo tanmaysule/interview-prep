@@ -11,7 +11,6 @@ export const BADGES = {
   L: { cls: 'conf conf-L', text: 'L', label: 'Confidence: low (single report or forum post)' },
   ours: { cls: 'lbl lbl-ours', text: 'our synthesis', label: 'Our own view, not a source\u2019s' },
   vendor: { cls: 'lbl lbl-vendor', text: 'vendor data', label: 'Figures from a company that sells interview prep' },
-  doc: { cls: 'lbl lbl-doc', text: 'from your doc', label: 'From your original prep doc' },
   outdated: { cls: 'lbl lbl-old', text: 'may be outdated', label: 'Company-process fact more than 18 months old' }
 };
 
@@ -19,7 +18,7 @@ export const WIDGET_INFO = {
   tracks: 'Tracks for your loops (On, Off or Depends, with reasons and hours), from companies.json and plan.json.',
   calendar: 'The 16-week calendar with the current phase highlighted, from plan.json.',
   gates: 'Readiness gates, sharing their state with Home, from plan.json.',
-  overview: 'The company table: senior level, signature round, DSA weight, AI, timeline, India and UK/EU for every target, from companies.json.',
+  overview: 'The company table: senior level, signature round, DSA weight, AI, timeline, India and UK/EU for every company covered, from companies.json.',
   compare: 'Compare 2-4 companies: shared prep, prep only for each, total hours and which process to start first, from companies.json.',
   loop: 'The loop strip: rounds in order with their lengths, each linking to the section that teaches it, from companies.json.',
   glance: 'At a glance: level, AI policy, in person or virtual, timeline, India, UK/EU, from companies.json.',
@@ -143,9 +142,9 @@ function calloutHTML(type, title, body) {
 const badgeExtension = {
   name: 'ipBadge',
   level: 'inline',
-  start(src) { const i = src.search(/\{(?:H|M|L|ours|vendor|doc|outdated)\}/); return i < 0 ? undefined : i; },
+  start(src) { const i = src.search(/\{(?:H|M|L|ours|vendor|outdated)\}/); return i < 0 ? undefined : i; },
   tokenizer(src) {
-    const m = /^\{(H|M|L|ours|vendor|doc|outdated)\}/.exec(src);
+    const m = /^\{(H|M|L|ours|vendor|outdated)\}/.exec(src);
     if (m) return { type: 'ipBadge', raw: m[0], key: m[1] };
     return undefined;
   },

@@ -240,7 +240,6 @@ a.ext::after { content: "\2197" / ""; font-size: .75em; margin-left: 1px; displa
 .lbl { display: inline-block; font: 600 .75rem/1.25 var(--font-sans); padding: .1em .45em; margin: 0 .1em; border-radius: 4px; border: 1px solid var(--border-strong); color: var(--text-2); background: var(--bg); vertical-align: .1em; white-space: nowrap; cursor: help; }
 .lbl-ours { border-style: dashed; }
 .lbl-vendor { background: var(--surface-2); }
-.lbl-doc { border-color: var(--tip-line); background: var(--tip-tint); color: var(--link); }
 .lbl-old { border-color: var(--warn-line); background: var(--warn-tint); color: var(--warn-ink); }
 .pill { display: inline-flex; align-items: center; gap: .4em; font: 600 .75rem/1 var(--font-sans); padding: .32em .6em; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); white-space: nowrap; vertical-align: middle; }
 .pill::before { content: ""; flex: none; width: .6em; height: .6em; border-radius: 50%; background: linear-gradient(90deg, var(--int) 50%, var(--job) 50%); }
@@ -337,6 +336,8 @@ details.more ol.sources li { margin: 4px 0; }
 /* Page footer */
 .page-foot { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--text-3); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; }
 .page-foot a { color: var(--text-2); display: inline-flex; align-items: center; min-height: 32px; }
+.page-foot .foot-note { flex-basis: 100%; margin: 0; font-size: var(--fs-xs); }
+@media (max-width: 699.98px) { .page-foot { gap: 0 var(--s3); } .page-foot .foot-src { display: none; } }
 .prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s4); }
 .prevnext a { display: block; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--r); text-decoration: none; color: var(--text); min-width: 0; }
 .prevnext a:hover { border-color: var(--border-strong); }
@@ -355,6 +356,9 @@ details.more ol.sources li { margin: 4px 0; }
 .keys { display: grid; grid-template-columns: auto 1fr; gap: 8px var(--s3); margin: 0; align-items: center; }
 .keys dt { white-space: nowrap; }
 .keys dd { margin: 0; color: var(--text-2); }
+.labels-key { list-style: none; margin: 0; padding: 0; color: var(--text-2); }
+.labels-key li { margin: 0 0 6px; }
+.labels-key li:last-child { margin-bottom: 0; }
 .toc-inline { display: none; }
 .toc-inline .toc { margin: var(--s2) 0 var(--s3); }
 @media (max-width: 1239.98px) { .toc-inline { display: block; } }
@@ -368,6 +372,13 @@ details.more ol.sources li { margin: 4px 0; }
    Home
    ========================================================= */
 .eyebrow { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin: 0 0 var(--s2) !important; }
+.intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); margin: var(--s2) 0 var(--s3); font-size: var(--fs-sm); }
+.intro-links a, .intro-links .linkish { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.intro-repo { font-weight: 600; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.intro .goal-line { margin-bottom: var(--s2) !important; }
+.intro-list { margin: 0 0 var(--s5); padding-left: 1.2em; color: var(--text-2); max-width: 66ch; font-size: .9375rem; }
+.intro-list li { margin: 4px 0; }
 .hero p.goal-line { color: var(--text-2); font-size: 1.0625rem; margin: var(--s2) 0 var(--s5); max-width: 62ch; }
 .home-sec { margin: var(--s6) 0 0; }
 .home h2.sec { font-size: var(--fs-h3); margin: 0 0 var(--s3); padding: 0; border: 0; }
@@ -379,7 +390,6 @@ details.more ol.sources li { margin: 4px 0; }
 .changes li { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--s3); padding: 10px var(--s3); border-bottom: 1px solid var(--border); margin: 0 !important; font-size: var(--fs-sm); }
 .changes li:last-child { border-bottom: 0; }
 .changes time { color: var(--text-3); font-size: var(--fs-xs); white-space: nowrap; padding-top: 2px; font-variant-numeric: tabular-nums; }
-.changes .replaces { display: block; color: var(--text-3); font-size: var(--fs-xs); }
 .empty-note { font-size: var(--fs-sm); color: var(--text-3); border: 1px dashed var(--border-strong); border-radius: var(--r); padding: var(--s3); margin: 0; }
 @media (max-width: 699.98px) {
   .situations { grid-template-columns: 1fr; }

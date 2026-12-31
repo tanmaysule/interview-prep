@@ -75,13 +75,13 @@ Themes only; forum posts are often undated.
 - **Not published.** The Apr 2025 PDF says nothing about AI tools ([Databricks prep PDF](https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf) {H} {outdated}).
 - **Practice is shifting, and reports conflict.** Late-2026 senior onsites describe the large-repo round and an algorithms round where AI wrote the code. A Feb 2026 screen banned AI, and another candidate told to expect AI got a normal task ([GitRanks, Dec 2026](https://gitranks.com/learn/lessons/databricks-ai-assisted-rounds-candidates-report) {L}).
 - **For you:** every AI-round report so far is a senior loop, so prepare both ways: hand-written concurrency pseudocode, and steering an AI through a big repo {ours}.
-- Every target side by side: [AI policy at your targets](#/ai/policy).
+- Every company side by side: [AI policy](#/ai/policy).
 
-## Databricks in India and London {#location}
+## Databricks location notes {#location}
 
 - **Bengaluru is a real R&D hub:** development centre since May 2023, a $250M three-year India investment announced 24 Apr 2025, and a ~105,000 sq ft R&D office with 100+ R&D engineers planned for 2025 ([Databricks press release, Apr 2025](https://databricks.com/company/newsroom/press-releases/databricks-invest-over-us250-million-india-over-next-three-years) {H} {outdated}).
 - **Europe:** Amsterdam (largest European R&D hub, with a plan to double it), Berlin, Belgrade and Aarhus build core platform parts ([Databricks press release, Nov 2026](https://www.databricks.com/company/newsroom/press-releases/databricks-invest-3-billion-across-europe-and-middle-east) {H}).
-- **London R&D is new and small.** The London HQ announced on 31 Mar 2026 is meant to grow a local R&D team ([Databricks press release, Mar 2026](https://www.databricks.com/company/newsroom/press-releases/databricks-announces-850m-uk-investment-accelerate-enterprise-data) {H}). Ask whether there are senior backend seats, or consider Amsterdam.
+- **London R&D is new and small.** The London HQ announced on 31 Mar 2026 is meant to grow a local R&D team ([Databricks press release, Mar 2026](https://www.databricks.com/company/newsroom/press-releases/databricks-announces-850m-uk-investment-accelerate-enterprise-data) {H}). For a London role, ask whether there are senior backend seats; Amsterdam is the larger hub.
 
 ## Databricks timeline {#timeline}
 
@@ -96,9 +96,9 @@ Themes only; forum posts are often undated.
 
 <div data-widget="recruiter"></div>
 
-## Databricks notes from your doc {#from-doc}
+## Databricks practice links {#from-doc}
 
-Databricks is on your target list {doc}. Your doc's company-wise lists and DSA sheets live on [Coding](#/coding/resources), and your negotiation rules on [Compensation](#/compensation/rules).
+Company tag lists and DSA sheets live on [Coding](#/coding/resources), and negotiation rules on [Compensation](#/compensation/rules).
 
 <details class="more"><summary>Considered and left out (5)</summary>
 

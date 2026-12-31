@@ -62,10 +62,10 @@ Themes only. Practise the pattern, not the exact problem.
 - **The environment (reported):** three panels (files, editor, AI chat). The AI reads the project files but can't edit them, and candidates found it less helpful than in practice ([Hello Interview, read Dec 2026](https://www.hellointerview.com/blog/meta-ai-enabled-coding) {M}).
 - **For you:** this is the loop where AI practice pays most {ours}. Cross-company rules: [AI policy](#/ai/policy).
 
-## Meta in India and London {#location}
+## Meta location notes {#location}
 
 - **London:** Meta's largest engineering hub outside the US in 2022, with 4,000+ staff; King's Cross holds Instagram, Reality Labs and Ads teams ([Meta Newsroom, Mar 2022](https://about.fb.com/news/2022/03/the-prince-of-wales-and-the-duchess-of-cornwall-are-officially-opening-metas-london-kings-cross-offices/) {H} {outdated}). No newer headcount was found.
-- **India:** in February 2025 Meta had 41 open Bengaluru roles and was hiring a director to build an India engineering team; a spokesperson called it a "small number" of roles ([TechCrunch, Feb 2025](https://techcrunch.com/2025/02/21/despite-recent-layoffs-meta-is-expanding-in-india) {M} {outdated}). Expect E5 roles in India to be scarce; London or relocation is the realistic path {ours}.
+- **India:** in February 2025 Meta had 41 open Bengaluru roles and was hiring a director to build an India engineering team; a spokesperson called it a "small number" of roles ([TechCrunch, Feb 2025](https://techcrunch.com/2025/02/21/despite-recent-layoffs-meta-is-expanding-in-india) {M} {outdated}). Expect E5 roles in India to be scarce; London and the US have far more {ours}.
 
 ## Meta timeline {#timeline}
 
@@ -80,9 +80,9 @@ Themes only. Practise the pattern, not the exact problem.
 
 <div data-widget="recruiter"></div>
 
-## Meta notes from your doc {#from-doc}
+## Meta practice links {#from-doc}
 
-Meta is on your target list {doc}. Hello Interview's YouTube walkthroughs (from your doc) match Meta's design prompts: [System design resources](#/system-design/resources). Company tag lists: [Coding resources](#/coding/resources).
+Hello Interview's YouTube walkthroughs match Meta's design prompts: [System design resources](#/system-design/resources). Company tag lists: [Coding resources](#/coding/resources).
 
 <details class="more"><summary>Considered and left out (5)</summary>
 

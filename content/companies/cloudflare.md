@@ -69,9 +69,9 @@ Sources: [techinterview.org, Jul 2026](https://www.techinterview.org/companies/c
 
 - **No published policy** ([AceRound, Oct 2026](https://www.aceround.app/blog/cloudflare-software-engineer-interview-ai-assisted-coding) {L}).
 - **It varies by office.** Some Austin and London loops allow Google and AI tools in the AI-assisted round. A Dec 2025 Bengaluru report allowed Google, docs and Stack Overflow but "not AI tools" ([interviewexperiences.in, Dec 2025](https://interviewexperiences.in/experience/cloudflare/cloudflare-interview-experience-software-engineer-fullstack-frontend-heavy-bengaluru) {L}).
-- **Elsewhere assume no AI** unless the interviewer says so; one candidate got search and AI in a screen after asking ([GitRanks](https://gitranks.com/interviews/cloudflare/mid-senior-software-engineer) {L}). Every target side by side: [AI policy at your targets](#/ai/policy).
+- **Elsewhere assume no AI** unless the interviewer says so; one candidate got search and AI in a screen after asking ([GitRanks](https://gitranks.com/interviews/cloudflare/mid-senior-software-engineer) {L}). Every company side by side: [AI policy](#/ai/policy).
 
-## Cloudflare in India and London {#location}
+## Cloudflare location notes {#location}
 
 - **London is the EMEA HQ** and Lisbon has been a technical hub since 2019; many engineering roles are posted as "London or Lisbon" ([Cloudflare blog, Jul 2019](https://blog.cloudflare.com/cloudflare-lisbon-office/) {M} {outdated}).
 - **Bengaluru is growing:** a Mar 2026 senior candidate said Cloudflare had started hiring aggressively there ([LeetCode Discuss, Mar 2026](https://leetcode.com/discuss/post/7901539/) {L}). Both India loops found (Dec 2025, Mar 2026) were fully virtual ([interviewexperiences.in](https://interviewexperiences.in/experience/cloudflare/cloudflare-interview-experience-software-engineer-fullstack-frontend-heavy-bengaluru) {L}).
@@ -91,9 +91,9 @@ Sources: [techinterview.org, Jul 2026](https://www.techinterview.org/companies/c
 
 <div data-widget="recruiter"></div>
 
-## Cloudflare notes from your doc {#from-doc}
+## Cloudflare practice links {#from-doc}
 
-Cloudflare is on your target list {doc}. Your doc's ByteByteGo protocols link and the backend roadmap live on [System design](#/system-design/resources), and your negotiation rules on [Compensation](#/compensation/rules).
+The ByteByteGo protocols guide and the roadmap.sh backend roadmap live on [System design](#/system-design/resources), and negotiation rules on [Compensation](#/compensation/rules).
 
 <details class="more"><summary>Considered and left out (5)</summary>
 

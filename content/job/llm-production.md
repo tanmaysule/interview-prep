@@ -59,6 +59,6 @@ Each is one of the practices above, skipped {ours}.
 
 | Item | Why it's out |
 |---|---|
-| A full six-stage LLM lifecycle table | It restated [Working with AI systems](#/ai/working-with-ai) (rule 3). Cut to the links that reuse this shelf's craft |
+| A full six-stage LLM lifecycle table | It restated [Working with AI systems](#/ai/working-with-ai). Cut to the links that reuse this shelf's craft |
 
 </details>

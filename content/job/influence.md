@@ -28,9 +28,9 @@
 5. **Ask before you assert.** Ask three good questions first. For someone who won't compromise or listen, invest heavily in aligning with them before the meeting ([Larson: learn to never be wrong, checked Dec 2026](https://staffeng.com/guides/learn-to-never-be-wrong/) {H}).
 6. **Build credibility through results.** Help stalled work get finished, make small, well-timed edits that shift a project's direction, and help the team around you grow ([Larson: work on what matters, checked Dec 2026](https://staffeng.com/guides/work-on-what-matters/) {H}).
 
-## Your negotiation rules, applied at work {#negotiation-rules}
+## Negotiation rules, applied at work {#negotiation-rules}
 
-Four of Haseeb's rules from your negotiation notes carry over to the job. The rules and their source live on [Compensation](#/compensation/rules); applying them at work is ours {ours}.
+Four of Haseeb Qureshi's rules carry over to the job. The rules and their source live on [Compensation](#/compensation/rules); applying them at work is ours {ours}.
 
 | Rule | At work |
 |---|---|
@@ -68,7 +68,7 @@ Books B10, ch. 12, in your first 90 days.
 
 | Item | Why it's out |
 |---|---|
-| Generic advice ("communicate well", "be a team player") | Filler under rule 8 |
+| Generic advice ("communicate well", "be a team player") | Filler: true everywhere, so it changes nothing |
 | An optics disagreement row (Larson vs Doshi) | Its one home is [Reviews and promotion](#/reviews-promo/experts-disagree), next to visibility |
 
 </details>

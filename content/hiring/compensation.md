@@ -7,23 +7,26 @@
 > - **Year-3 dip:** front-loaded grants (Google, Uber, Airbnb, Databricks) shrink in years 3-4. Refreshers follow your rating and fill the gap, so your first review cycles decide year-3 pay ([vesting](#/compensation/compare)).
 > - **Clawback window:** leaving within about 12 months usually repays the sign-on. Settle notice buyout before day 1 ([After you accept](#/compensation/after-accept)), then [First 90 days](#/first-90-days).
 
+> [!NOTE]
+> General information, not financial, tax or legal advice. Pay figures are self-reported and vary by team and year.
+
 > [!TLDR]
 > - **Settle the level before the money.** Ask early which level the loop targets; contest a down-level before discussing pay.
 > - **Never give the first number or name your other companies.** Deflect twice; give a range only on a third push. In India, give your true current CTC, then anchor on the level's market rate.
-> - **Competing offers are the lever.** Start Google and Meta first so 2-3 offers land within the same 2-4 weeks.
+> - **Competing offers are the lever.** Start the slowest processes first (Google and Meta team matching can add weeks) so 2-3 offers land within the same 2-4 weeks.
 > - **Compare 4-year averages, not first-year TC.** Google, Uber, Airbnb and Databricks front-load vesting; discount private stock.
 > - **Negotiate once, by email:** one counter on stock, sign-on and base, each with a market reason, closed with "If you can do X, I'll sign."
 > - **Deadlines are negotiable:** propose a specific later date with a reason. In India, get the Labour Codes breakdown and monthly in-hand pay in writing.
 
-## Rules from your doc {#rules}
+## Core negotiation rules {#rules}
 
-- **"Employment is just striking a mutual deal in the labor market."** {doc} Negotiating is expected ([Chip Huyen 3.2, c. 2021](https://huyenchip.com/ml-interviews-book/contents/3.2-negotiation.html) {M}).
-- **"It's not you being greedy, it's you trying to fulfill your goals."** {doc}
+- **Negotiating is expected:** an offer is a deal between two sides ([Chip Huyen 3.2, c. 2021](https://huyenchip.com/ml-interviews-book/contents/3.2-negotiation.html) {M}).
+- **Asking for more isn't greedy:** it's how you reach your own goals {ours}.
 - **Rescinded offers are rare;** rudeness is the real risk. Recruiters are paid by the other side: don't treat them as advisors ([interviewing.io, undated](https://interviewing.io/blog/negotiate-salary-recruiter) {M}; [interviewing.io, undated](https://interviewing.io/blog/sabotage-salary-negotiation-before-even-start) {M}).
 
-**Haseeb Qureshi's ten rules** {doc} ([2016](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) {M}; rules 6-10 in [part 2, Sep 2016](https://haseebq.com/how-not-to-bomb-your-offer-negotiation/) {M}). His examples are startup offers; notes on rules 1, 5 and 7 follow the [levels.fyi guide, Nov 2026](https://www.levels.fyi/blog/ultimate-negotiation-guide.html) {M}.
+**Haseeb Qureshi's ten rules** ([2016](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) {M}; rules 6-10 in [part 2, Sep 2016](https://haseebq.com/how-not-to-bomb-your-offer-negotiation/) {M}). His examples are startup offers; notes on rules 1, 5 and 7 follow the [levels.fyi guide, Nov 2026](https://www.levels.fyi/blog/ultimate-negotiation-guide.html) {M}.
 
-| # | Rule {doc} | How to apply it |
+| # | Rule | How to apply it |
 |---|---|---|
 | 1 | Get everything in writing | Recap email after every call; negotiate by email ([interviewing.io](https://interviewing.io/blog/sabotage-salary-negotiation-before-even-start) {M}) |
 | 2 | Always keep the door open | Never accept on the first call |
@@ -38,7 +41,7 @@
 
 **Never invent an offer or inflate your pay.** Companies ask for the letter ([levels.fyi guide](https://www.levels.fyi/blog/ultimate-negotiation-guide.html) {M}), and Indian background checks often see payslips {ours}.
 
-## Level mapping across your targets {#levels}
+## Level mapping across the companies covered {#levels}
 
 Pay bands follow the level, so this table picks your pay row. Mappings are approximate: get the level in writing before comparing offers.
 
@@ -116,7 +119,7 @@ Rubrik, Nutanix and Harness: no London data gathered. Blind posters call London 
 | Nutanix MTS4 / Senior MTS | $332K / $318K (thin, inverted) | [23 Dec 2026](https://www.levels.fyi/companies/nutanix/salaries/software-engineer/locations/san-francisco-bay-area) {M} |
 | Harness Senior SE I | $261K | [3 Dec 2026](https://www.levels.fyi/companies/harness/salaries/software-engineer/locations/san-francisco-bay-area) {M} |
 
-**Direct US hire from India:** the $100K fee on new H-1B petitions was struck down in Jun 2026 and can't be collected while appeals run ([SHRM, Jul 2026](https://www.shrm.org/topics-tools/news/appeals-court-blocks-100k-h1b-fee) {M}). Check its status first; an internal transfer after joining in India or the UK is the more common route {ours}.
+**Moving to the US on a new H-1B:** the $100K fee on new H-1B petitions was struck down in Jun 2026 and can't be collected while appeals run ([SHRM, Jul 2026](https://www.shrm.org/topics-tools/news/appeals-court-blocks-100k-h1b-fee) {M}). Check its status first; an internal transfer after joining an office outside the US (for example in India or the UK) is the more common route {ours}.
 
 ## Timing: make your offers land together {#timing}
 
@@ -124,18 +127,18 @@ Open offers are your leverage: if Meta's expires before Google finishes team mat
 
 1. **Pick a decision date and plan backwards** so every offer lands within 2-4 weeks, the biggest leverage factor per Educative ([Educative, undated](https://educative.io/courses/grokking-comp-negotiation/all-about-timing) {M} {vendor}).
 2. **Open enough processes:** expect 4-10 first conversations per one or two top-tier offers ([interviewing.io Meta guide, undated](https://interviewing.io/blog/how-to-negotiate-with-meta) {M} {vendor}).
-3. **Start Google and Meta first.** Their [team matching](#/hiring/team-matching) can add weeks to months after the loop.
-4. **Finish their onsites 4-5 weeks before the decision date** {ours}, then batch the rest into 1-2 weeks so every process reaches the same stage ([Blind, 2019](https://www.teamblind.com/post/how-do-you-time-interviews-so-you-can-leverage-multiple-offers-gpc8airo) {L}).
-5. **Pace the others.** Tell fast companies you need a week more to prepare; tell slow ones you expect decisions elsewhere around a date ([interviewing.io, undated](https://interviewing.io/blog/sabotage-salary-negotiation-before-even-start) {M}). Ask Google and Meta hiring managers for realistic team-match timelines ([interviewing.io Meta guide](https://interviewing.io/blog/how-to-negotiate-with-meta) {M}).
+3. **Start the slowest processes first.** If you're interviewing at Google or Meta, their [team matching](#/hiring/team-matching) can add weeks to months after the loop.
+4. **Finish the slow companies' onsites 4-5 weeks before the decision date** {ours}, then batch the rest into 1-2 weeks so every process reaches the same stage ([Blind, 2019](https://www.teamblind.com/post/how-do-you-time-interviews-so-you-can-leverage-multiple-offers-gpc8airo) {L}).
+5. **Pace the others.** Tell fast companies you need a week more to prepare; tell slow ones you expect decisions elsewhere around a date ([interviewing.io, undated](https://interviewing.io/blog/sabotage-salary-negotiation-before-even-start) {M}). Ask companies with team matching, such as Google and Meta, for realistic timelines ([interviewing.io Meta guide](https://interviewing.io/blog/how-to-negotiate-with-meta) {M}).
 6. **Ask for extensions** on early offers ([Exploding offers](#/compensation/deadlines)).
 
-In India, add the 60-90 day notice period to the joining date. If a loop comes before you're ready, [postpone](#/study-plan/postpone).
+If you're in India, add the usual 60-90 day notice period to the joining date. If a loop comes before you're ready, [postpone](#/study-plan/postpone).
 
 ## The number question {#no-number}
 
 **Why:** the company knows its bands and you don't, so any number you name can only cap you. One candidate's shared levels.fyi range became the ceiling ([interviewing.io, undated](https://interviewing.io/blog/negotiate-salary-recruiter) {M}).
 
-**"Sounds good. But they push back"** {doc}: escalate in this order.
+**When they push back,** escalate in this order.
 1. **First ask:** Script A.
 2. **Second ask:** ask for the band (Script B).
 3. **Asked near the offer:** say you're unsure and ask what the package would look like (Script B2). Lerner: "Do not say a number first — ever" ([interviewing.io, undated](https://interviewing.io/blog/sabotage-salary-negotiation-before-even-start) {M}).
@@ -148,7 +151,7 @@ In India, add the 60-90 day notice period to the joining date. If a loop comes b
 - Give the true split, never rounded up, then re-anchor on the level (Script D). For expected CTC, deflect; if forced, quote a range from the [pay tables](#/compensation/pay).
 - One Microsoft Hyderabad L61 candidate was told the offer was the level's "absolute maximum" ([LeetCode, Dec 2025](https://leetcode.com/discuss/post/7511608/microsoft-software-engineer-2-l61-by-m_a-6971/) {L}). The level matters more than the hike.
 
-**Script A: "What are your expectations?"** {doc} (reworded from your doc, which took it from Haseeb's part 2)
+**Script A: "What are your expectations?"** (adapted from [Haseeb Qureshi, part 2](https://haseebq.com/how-not-to-bomb-your-offer-negotiation/) {M})
 
 > [!SCRIPT]
 > I don't have a specific number yet. I'd like to learn more about the role and see whether it's a good fit both ways. If it is, I'm open to any competitive offer, and I won't accept anything elsewhere without talking to you first.
@@ -196,7 +199,7 @@ In India, add the 60-90 day notice period to the joining date. If a loop comes b
 
 **Do:** thank them, sound excited, ask for feedback and for everything in writing. **Don't:** name a number, accept, or ask when you start ([Haseeb, 2016](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) {M}).
 
-**Script F: the offer call** {doc} (reworded from your doc's after-offer script and its "I'll be in touch" close)
+**Script F: the offer call** (adapted from [Haseeb Qureshi](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) {M})
 
 > [!SCRIPT]
 > That's great news, thank you! I really felt this was a good fit and I'm glad you agree. I'm finishing a few other processes, so I can't discuss specifics until I'm closer to a decision. I'm confident we'll find a package that works for both of us, because I'd love to join. Could you send the full details in writing? I'll be in touch.
@@ -222,12 +225,12 @@ In India, add the 60-90 day notice period to the joining date. If a loop comes b
 | Airbnb | 35 / 30 / 20 / 15 | Quarterly (reported) | [levels.fyi, Dec 2026](https://www.levels.fyi/companies/airbnb/salaries/software-engineer) {M} |
 | Databricks (private) | 40 / 30 / 20 / 10 | Other sources say even: confirm | [levels.fyi, Dec 2026](https://www.levels.fyi/companies/databricks/salaries/software-engineer/locations/greater-bengaluru) {M} |
 | Stripe (private) | Not published | Reportedly a fixed dollar grant each year | [Augustus Wealth, undated](https://augustuswealth.com/equity-planning-stripe/) {L} |
-| All other targets | 25 / 25 / 25 / 25 | Confirm frequency and cliff | levels.fyi, Dec 2026: [Meta](https://www.levels.fyi/companies/facebook/salaries/software-engineer/levels/e5) {M}, [Microsoft](https://www.levels.fyi/companies/microsoft/salaries/software-engineer/locations/greater-bengaluru) {M}, [Apple](https://www.levels.fyi/companies/apple/salaries/software-engineer/locations/greater-bengaluru) {M}, [Cloudflare](https://www.levels.fyi/companies/cloudflare/salaries/software-engineer) {M}, [Rubrik](https://www.levels.fyi/companies/rubrik/salaries/software-engineer) {M}, [Nutanix](https://www.levels.fyi/companies/nutanix/salaries/software-engineer/locations/greater-bengaluru) {M}, [Rippling](https://www.levels.fyi/companies/rippling/salaries/software-engineer/locations/greater-bengaluru) {M}, [Harness](https://www.levels.fyi/companies/harness/salaries/software-engineer/locations/greater-bengaluru) {M} |
+| All other companies covered | 25 / 25 / 25 / 25 | Confirm frequency and cliff | levels.fyi, Dec 2026: [Meta](https://www.levels.fyi/companies/facebook/salaries/software-engineer/levels/e5) {M}, [Microsoft](https://www.levels.fyi/companies/microsoft/salaries/software-engineer/locations/greater-bengaluru) {M}, [Apple](https://www.levels.fyi/companies/apple/salaries/software-engineer/locations/greater-bengaluru) {M}, [Cloudflare](https://www.levels.fyi/companies/cloudflare/salaries/software-engineer) {M}, [Rubrik](https://www.levels.fyi/companies/rubrik/salaries/software-engineer) {M}, [Nutanix](https://www.levels.fyi/companies/nutanix/salaries/software-engineer/locations/greater-bengaluru) {M}, [Rippling](https://www.levels.fyi/companies/rippling/salaries/software-engineer/locations/greater-bengaluru) {M}, [Harness](https://www.levels.fyi/companies/harness/salaries/software-engineer/locations/greater-bengaluru) {M} |
 
 - **Cliff:** nothing vests before your first anniversary, which makes the sign-on worth more ([Chip Huyen 3.1.2, c. 2021](https://huyenchip.com/ml-interviews-book/contents/3.1.2-equity-grants.html) {M}).
 - **Refreshers can shrink:** Meta cut them about 10% in 2025 and 5% in 2026 ([Reuters via Yahoo, Feb 2025](https://finance.yahoo.com/news/meta-reduces-stock-options-staff-233459787.html) {M}; [Irish Times, Feb 2026](https://www.irishtimes.com/business/2026/02/20/meta-cuts-staff-stock-awards-for-a-second-straight-year) {M}).
 
-**Bengaluru, averaged over four years** {ours} (stated schedule, no refreshers, flat price):
+**Example: Bengaluru, averaged over four years** {ours} (stated schedule, no refreshers, flat price):
 - **Google L5:** Year-1 stock is ₹45.3L of the ₹1.13 Cr ([levels.fyi, checked Dec 2026](https://www.levels.fyi/companies/google/salaries/software-engineer/levels/l5/locations/greater-bengaluru) {M}). As 38% of the grant, that's roughly **₹0.90-0.97 Cr a year**.
 - **Databricks L5:** Year-1 stock is ₹1.0 Cr of the ₹1.85 Cr ([levels.fyi, checked Dec 2026](https://www.levels.fyi/companies/databricks/salaries/software-engineer/levels/l5/locations/greater-bengaluru) {M}). As 40%, that's about **₹1.4-1.47 Cr a year**, in private stock.
 - **Meta E5:** ₹1.21 Cr is already an average year, so it beats Google L5 on this basis.
@@ -235,8 +238,8 @@ In India, add the 60-90 day notice period to the joining date. If a loop comes b
 **The method**
 1. **One table per offer:** Years 1-4 across; base, bonus, stock, sign-on, assumed refresher and total down.
 2. **Discount private stock.** Google values startup stock at about 70% when weighing a competing offer; pick 50-80% by liquidity ([levels.fyi Google guide](https://www.levels.fyi/blog/google-salary-negotiation.html) {M}).
-3. **Compare in-hand, after tax,** for India and the UK ([tax and take-home](#/compensation/location)).
-4. **Weigh what compounds:** the level sets future bands and promotion speed, often worth more than ₹10-20L now {ours}.
+3. **Compare in-hand pay after tax.** India and UK notes are in [tax and take-home](#/compensation/location).
+4. **Weigh what compounds:** the level sets future bands and promotion speed, often worth more than a modest first-year pay gap {ours}.
 
 ## Private stock: Stripe, Databricks, Rippling, Harness {#private}
 
@@ -251,7 +254,7 @@ In India, add the 60-90 day notice period to the joining date. If a loop comes b
 
 ## Asking for more {#counter}
 
-**"How to Ask for More"** {doc}, filled in:
+**How to ask for more:**
 1. **Wait until all offers are in, then negotiate once.** Early negotiating speeds up their clock and burns goodwill ([interviewing.io, undated](https://interviewing.io/blog/sabotage-salary-negotiation-before-even-start) {M}).
 2. **Restate your interest,** then say why the offer doesn't work yet: a competing offer, market data or unvested stock ([Haseeb part 2](https://haseebq.com/how-not-to-bomb-your-offer-negotiation/) {M}).
 3. **Ask for stock, sign-on and base together,** each with a reason; companies usually grant about two ([interviewing.io, undated](https://interviewing.io/blog/negotiate-salary-recruiter) {M}). Banded companies move stock and sign-on more than base.
@@ -317,26 +320,26 @@ Not tax advice: confirm with a CA or accountant.
 ## Negotiation checklist {#checklist}
 
 - [ ] Target, walk-away number and BATNA set per location {id:comp-targets}
-- [ ] Level band noted for each target from the [pay tables](#/compensation/pay) {id:comp-bands}
-- [ ] Decision date set; Google and Meta started first {id:comp-decision-date}
+- [ ] Level band noted for each company from the [pay tables](#/compensation/pay) {id:comp-bands}
+- [ ] Decision date set; slowest processes started first {id:comp-decision-date}
 - [ ] 3-5 projects ready as levelling evidence {id:comp-scope-evidence}
 - [ ] Scripts A-E rehearsed aloud {id:comp-rehearse}
 - [ ] Asked each recruiter which level the loop targets {id:comp-ask-level}
-- [ ] India: current CTC split ready, never inflated {id:comp-ctc-split}
+- [ ] If you're in India: current CTC split ready, never inflated {id:comp-ctc-split}
 - [ ] Recap email sent; every [offer question](#/compensation/offer-call) answered in writing {id:comp-recap}
 - [ ] 4-year table per offer, private stock discounted, in-hand worked out {id:comp-4yr-table}
 - [ ] Extensions asked so offers line up {id:comp-extensions}
 - [ ] One reasoned counter per company {id:comp-counter}
-- [ ] India: buyout reimbursement (grossed up) and start date in the letter {id:comp-buyout}
+- [ ] If you're in India: buyout reimbursement (grossed up) and start date in the letter {id:comp-buyout}
 - [ ] Signed; declined the others {id:comp-close}
 
 ## Negotiation resources {#resources}
 
 | Need | Resource | Why | Fallback |
 |---|---|---|---|
-| Talking numbers with recruiters | [interviewing.io: negotiate with recruiters, undated](https://interviewing.io/blog/negotiate-salary-recruiter) {M} {doc} | No-number rule, deadlines | — |
-| The core rules | [Haseeb Qureshi: ten rules, 2016](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) {M} {doc}, with [part 2, Sep 2016](https://haseebq.com/how-not-to-bomb-your-offer-negotiation/) {M} | Your rules and scripts; part 2 explains rules 6-10 and the conditional close | — |
-| Comp components | [Chip Huyen, ML Interviews Book ch. 3, c. 2021](https://huyenchip.com/ml-interviews-book/contents/chapter-3.-after-an-offer.html) {M} {doc} | Read 3.1.2, 3.1.3, 3.2, 3.2.1 | — |
+| Talking numbers with recruiters | [interviewing.io: negotiate with recruiters, undated](https://interviewing.io/blog/negotiate-salary-recruiter) {M} | No-number rule, deadlines | — |
+| The core rules | [Haseeb Qureshi: ten rules, 2016](https://haseebq.com/my-ten-rules-for-negotiating-a-job-offer/) {M}, with [part 2, Sep 2016](https://haseebq.com/how-not-to-bomb-your-offer-negotiation/) {M} | The rules and scripts on this page; part 2 explains rules 6-10 and the conditional close | — |
+| Comp components | [Chip Huyen, ML Interviews Book ch. 3, c. 2021](https://huyenchip.com/ml-interviews-book/contents/chapter-3.-after-an-offer.html) {M} | Read 3.1.2, 3.1.3, 3.2, 3.2.1 | — |
 | Meta offers | [interviewing.io: Meta, undated](https://interviewing.io/blog/how-to-negotiate-with-meta) {M} | Low first offers, down-levels | — |
 | Google offers | [levels.fyi Google guide, Nov 2026](https://www.levels.fyi/blog/google-salary-negotiation.html) {M} | Proof letters, level wording | — |
 | Structuring the counter | [levels.fyi negotiation guide, Nov 2026](https://www.levels.fyi/blog/ultimate-negotiation-guide.html) {M} | Market reasons, packages | — |
@@ -347,12 +350,12 @@ Not tax advice: confirm with a CA or accountant.
 |---|---|---|
 | Giving a number when pressed | Lerner, Haseeb: never first. levels.fyi: a flexible range | Deflect twice (A, B, B2); range only on a third push (C) |
 | Which reasons to give | Haseeb (2016): personal ones. levels.fyi: those rarely sway a company | Market reasons |
-| Accept, then renege? | levels.fyi: "not uncommon", no reputational harm | Avoid it: Bengaluru circles are small; ask for an extension {ours} |
+| Accept, then renege? | levels.fyi: "not uncommon", no reputational harm | Avoid it: hiring circles are small; ask for an extension {ours} |
 
 <details class="more"><summary>Considered and left out (14)</summary>
 
-- **Amazon's 5/15/40/40 vesting:** not a target.
-- **AI-lab pay premium:** no AI lab on your list.
+- **Amazon's 5/15/40/40 vesting:** not covered here.
+- **AI-lab pay premium:** AI labs are not covered here.
 - **Pay growth by region, all-level medians:** context only.
 - **Lerner's ask sizes (equity 1.5-2x, base +10-15%):** startup context; bands move less.
 - **US pay-transparency laws:** US roles only; Script B asks for the band anyway.

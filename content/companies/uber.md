@@ -67,7 +67,7 @@ Uber's tag list is graph-heavy (topological sort, union-find, BFS): see [Coding]
 - **Reported:** AI tools aren't allowed unless the recruiter says otherwise, and some technical interviews provide an AI agent in the coding environment, announced in advance ([Educative, Dec 2026](https://www.educative.io/interview/companies/uber) {M}; [Prepfully, Nov 2026](https://prepfully.com/interview-guides/uber-software-engineer) {M}). One reported task was debugging a money-transfer app, in Java or Go only ([Educative, AI-assisted round, Dec 2026](https://www.educative.io/interview/companies/uber/ai-assisted-coding-interview) {L}).
 - **For you:** if the recruiter announces an AI round, run the drills on [AI-assisted coding](#/ai/ai-coding) in the stated language {ours}.
 
-## Uber in India and London {#location}
+## Uber location notes {#location}
 
 - **India** is a core Uber engineering base: new Bengaluru (~5,000 seats) and Hyderabad (~4,600 seats) campuses are due by the end of 2027 ([TechCrunch, May 2026](https://techcrunch.com/2026/05/14/uber-to-open-2-campuses-in-india-to-support-product-development-operations/) {M}). Senior pay there is strong ([Compensation](#/compensation/pay)).
 - **India loops** strongly emphasise the machine-coding round; most India reports above mention it {ours}.
@@ -86,9 +86,9 @@ Uber's tag list is graph-heavy (topological sort, union-find, BFS): see [Coding]
 
 <div data-widget="recruiter"></div>
 
-## Uber notes from your doc {#from-doc}
+## Uber practice links {#from-doc}
 
-Uber is on your target list {doc}. Your workat.tech and Flipkart machine-coding sets, the most useful doc items for Uber, live on [LLD resources](#/lld/resources); codeKarle's Uber-style walkthroughs on [System design resources](#/system-design/resources); company tag lists on [Coding resources](#/coding/resources).
+The workat.tech and Flipkart machine-coding sets, the most useful practice for Uber's machine-coding round, live on [LLD resources](#/lld/resources); codeKarle's Uber-style walkthroughs on [System design resources](#/system-design/resources); company tag lists on [Coding resources](#/coding/resources).
 
 <details class="more"><summary>Considered and left out (4)</summary>
 

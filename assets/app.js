@@ -16,7 +16,8 @@ const SHELVES = [
   { id: 'reference', title: 'Reference' }
 ];
 const SHELF_NAME = { interview: 'Interview', job: 'On the job', reference: 'Reference' };
-const GOAL_LINE = 'Two equal goals: pass senior loops (Google L5 / Meta E5 equivalent) at your target companies, and do the job very well once hired.';
+const ABOUT_HREF = '#/experts/how-we-curate';
+const GOAL_LINE = 'Two equal goals: pass senior loops (Google L5 / Meta E5 equivalent) at the companies covered here, and do the job very well once hired.';
 const params = new URLSearchParams(location.search);
 const IS_DEV = params.get('dev') === '1';
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,7 +32,7 @@ const TODAY = isoLocal(new Date());
 const defaults = () => ({
   v: STORE_V, theme: 'system', loops: [], planStart: null, status: 'preparing', jobStart: null,
   tasks: {}, checks: {}, gates: {}, booked: [], bugs: [], habits: {}, reviewed: {}, recruiter: {},
-  lastExport: null, lastVisit: null, recent: []
+  lastExport: null, lastVisit: null, recent: [], intro: null
 });
 // Migrations run whenever v changes: MIGRATIONS[n] turns a v=n object into v=n+1.
 const MIGRATIONS = {};
@@ -53,6 +54,7 @@ function normalize(o) {
   ['loops', 'booked', 'bugs', 'recent'].forEach((k) => fix(k, 'array'));
   ['tasks', 'checks', 'gates', 'habits', 'reviewed', 'recruiter'].forEach((k) => fix(k, 'object'));
   if (!['system', 'light', 'dark'].includes(out.theme)) out.theme = 'system';
+  if (![null, 'open', 'closed'].includes(out.intro)) out.intro = null;
   out.v = STORE_V;
   return out;
 }
@@ -131,7 +133,6 @@ async function loadSite() {
   site.pages = Array.isArray(site.pages) ? site.pages : [];
   site.situations = Array.isArray(site.situations) ? site.situations : [];
   site.changes = Array.isArray(site.changes) ? site.changes : [];
-  site.docLinks = Array.isArray(site.docLinks) ? site.docLinks : [];
   site.modules = Array.isArray(site.modules) ? site.modules : [];
   site.data = site.data && typeof site.data === 'object' ? site.data : {};
   allPages = site.pages.filter((p) => p && p.id && p.file);
@@ -239,7 +240,7 @@ function groupHTML(g) {
   if (cos.length && store.loops.length) {
     const rest = g.pages.filter((p) => !p.company);
     const mine = cos.filter((p) => store.loops.includes(p.company)), other = cos.filter((p) => !store.loops.includes(p.company));
-    list = rest.map(navLink).join('') + (mine.length ? '<li class="sub-label">My loops</li>' + mine.map(navLink).join('') + (other.length ? '<li class="sub-label">Other targets</li>' : '') : '') + other.map(navLink).join('');
+    list = rest.map(navLink).join('') + (mine.length ? '<li class="sub-label">My loops</li>' + mine.map(navLink).join('') + (other.length ? '<li class="sub-label">Other companies</li>' : '') : '') + other.map(navLink).join('');
   } else list = g.pages.map(navLink).join('');
   return '<li><details data-group="' + esc(g.group) + '"' + (open ? ' open' : '') + '><summary>' + esc(g.group) + '<span class="count" aria-label="' + g.pages.length + ' pages">' + g.pages.length + '</span></summary><ul>' + list + '</ul></details></li>';
 }
@@ -337,20 +338,40 @@ function changesSection() {
   const isNew = (c) => !!(PREV_VISIT && c.date > PREV_VISIT);
   const n = list.filter(isNew).length;
   let h = '<h2 class="sec" id="h-new">What changed' + (n ? ' <span class="new">' + n + ' new since your last visit</span>' : '') + '</h2>';
-  if (!list.length) return h + '<p class="empty-note">Nothing yet. Each edit adds a line to <code>changes</code> in site.json.</p>';
+  if (!list.length) return h + '<p class="empty-note">Nothing yet.</p>';
+  // A change names its page, or none for a site-wide entry. "replaces" (rule 9) is for editors and is not shown.
   h += '<ul class="changes" aria-labelledby="h-new">' + list.map((c) => {
     const p = byId.get(c.page);
-    const link = p ? '<a href="' + pageHref(p.id) + '">' + esc(p.title) + '</a>' : esc(c.page || 'Site');
-    return '<li><time datetime="' + esc(c.date) + '">' + esc(c.date) + '</time><span>' + link + (isNew(c) ? '<span class="new">New</span>' : '') + ': ' + esc(c.text) +
-      (c.replaces ? '<span class="replaces">Replaces: ' + esc(c.replaces) + '</span>' : '') + '</span></li>';
+    const head = p ? '<a href="' + pageHref(p.id) + '">' + esc(p.title) + '</a>' : c.page ? esc(c.page) : '';
+    const tag = isNew(c) ? '<span class="new">New</span>' : '';
+    return '<li><time datetime="' + esc(c.date) + '">' + esc(c.date) + '</time><span>' + (head ? head + tag + ': ' + esc(c.text) : esc(c.text) + tag) + '</span></li>';
   }).join('') + '</ul>';
   return h;
+}
+
+const GH_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+const repoUrl = () => 'https://github.com/' + (site.repo || 'tanmaysule/interview-prep');
+// Home intro: the repo and issue links always come first; the explanation collapses once a plan
+// is set up or the reader hides it (store.intro: null = auto, 'open', 'closed').
+function introHTML() {
+  const ext = (href, html, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '" target="_blank" rel="noopener">' + html + '<span class="sr"> (opens in a new tab)</span></a>';
+  const closed = store.intro === 'closed' || (store.intro == null && !!store.planStart);
+  const links = '<p class="intro-links">' + ext(repoUrl(), GH_SVG + 'GitHub repo', 'intro-repo') +
+    ext(repoUrl() + '/issues/new/choose', 'Suggest an update or report a mistake') +
+    '<button type="button" class="linkish" data-intro aria-expanded="' + (closed ? 'false' : 'true') + '" aria-controls="intro-more">' + (closed ? 'About this site' : 'Hide intro') + '</button></p>';
+  if (closed) return '<div class="intro" data-intro-box>' + links + '</div>';
+  return '<div class="intro" data-intro-box>' + links + '<div id="intro-more"><p class="goal-line">' + esc(GOAL_LINE) + '</p>' +
+    '<ul class="intro-list">' +
+    '<li><strong>Where it comes from:</strong> curated from public expert guides, company sources and pay data. Every claim links its source, a confidence rating and the date it was checked (<a href="' + ABOUT_HREF + '">how it\'s curated</a>).</li>' +
+    '<li><strong>How to use it:</strong> set your companies and a start date below for a week-by-week plan, or press <kbd>/</kbd> to search any topic. Your progress stays in this browser.</li>' +
+    '<li><strong>Want something updated or added?</strong> It\'s open source: open an issue on GitHub.</li>' +
+    '</ul></div></div>';
 }
 
 function viewHome() {
   const art = document.createElement('article');
   art.className = 'article home';
-  art.innerHTML = '<header class="hero"><p class="eyebrow slot" data-slot="home-eyebrow"></p><h1 tabindex="-1">Interview Prep</h1><p class="goal-line">' + esc(GOAL_LINE) + '</p></header>';
+  art.innerHTML = '<header class="hero"><p class="eyebrow slot" data-slot="home-eyebrow"></p><h1 tabindex="-1">Interview Prep</h1>' + introHTML() + '</header>';
   const core = [
     { id: 'situations', order: 50, render: situationsSection },
     { id: 'changes', order: 90, render: changesSection }
@@ -382,7 +403,6 @@ function headerHTML(p, meta) {
     '<div class="title-row"><h1 tabindex="-1">' + esc(p.title) + '</h1><div class="page-actions">' + reviewBtnHTML(p) + '<span class="slot" data-slot="header-actions"></span></div></div>' +
     '<div class="page-meta">' + C.pillHTML(p.goal || 'both') +
     (p.checked ? '<span>Checked ' + esc(p.checked) + '</span>' : '<span>Not checked yet</span>') +
-    (p.review ? '<span>' + esc(p.review) + '</span>' : '') +
     (mins ? '<span>' + mins + ' min read</span>' : '') +
     (isUpdated(p) ? '<span class="new">Updated since you reviewed it</span>' : '') +
     (p.dev ? '<span class="new">Dev page</span>' : '') + '</div>' +
@@ -409,8 +429,11 @@ function sourcesHTML(body) {
 }
 function footHTML(p) {
   const order = pages, i = order.indexOf(p), prev = order[i - 1], next = order[i + 1];
-  return '<footer class="page-foot"><a href="' + esc(githubUrl('edit', p.file)) + '" target="_blank" rel="noopener">Edit on GitHub<span class="sr"> (opens in a new tab)</span></a>' +
-    '<a href="' + esc(githubUrl('blob', p.file)) + '" target="_blank" rel="noopener">Source: <code>' + esc(p.file) + '</code><span class="sr"> (opens in a new tab)</span></a></footer>' +
+  const ext = (href, html, cls) => '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '" target="_blank" rel="noopener">' + html + '<span class="sr"> (opens in a new tab)</span></a>';
+  const issue = repoUrl() + '/issues/new?template=correction.yml&title=' + encodeURIComponent('Correction: ' + p.title) + '&page=' + encodeURIComponent(location.origin + location.pathname + pageHref(p.id));
+  return '<footer class="page-foot"><a href="' + ABOUT_HREF + '">About</a>' + ext(issue, 'Report a mistake') + ext(githubUrl('edit', p.file), 'Edit on GitHub') +
+    ext(githubUrl('blob', p.file), 'Source: <code>' + esc(p.file) + '</code>', 'foot-src') +
+    '<p class="foot-note">Independent guide, not affiliated with or endorsed by any company named.</p></footer>' +
     '<nav class="prevnext" aria-label="Previous and next page">' +
     (prev ? '<a class="prev" href="' + pageHref(prev.id) + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') +
     (next ? '<a class="next" href="' + pageHref(next.id) + '"><small>Next</small>' + esc(next.title) + '</a>' : '') + '</nav>';
@@ -429,7 +452,8 @@ async function viewPage(p, token) {
   let meta;
   try { meta = await getRendered(p); } catch (e) {
     if (token !== routeToken) return false;
-    main.innerHTML = '<article class="article">' + crumbsHTML(p) + '<h1 tabindex="-1">' + esc(p.title) + '</h1><div class="error-card" role="alert"><p>Could not load <code>' + esc(p.file) + '</code>: ' + esc(e.message) + '.</p><p>Check the path in site.json, then open the <a href="#/lint">curation check</a>.</p></div></article>';
+    main.innerHTML = '<article class="article">' + crumbsHTML(p) + '<h1 tabindex="-1">' + esc(p.title) + '</h1><div class="error-card" role="alert"><p>Could not load <code>' + esc(p.file) + '</code>: ' + esc(e.message) + '.</p>' +
+      (IS_DEV ? '<p>Check the path in site.json, then open the <a href="#/lint">curation check</a>.</p>' : '<p>Reload to try again, or read <a href="' + esc(githubUrl('blob', p.file)) + '" target="_blank" rel="noopener">this page on GitHub<span class="sr"> (opens in a new tab)</span></a>.</p>') + '</div></article>';
     rail.hidden = true; setTitle(p.title);
     return true;
   }
@@ -453,7 +477,11 @@ async function viewPage(p, token) {
   rail.hidden = false;
   rail.innerHTML = (toc ? '<p class="rail-title">On this page</p><ul class="toc">' + toc + '</ul>' : '') +
     (meta.checks.length ? railProgress(p, meta) : '') +
-    '<div class="rail-card"><p class="rail-title">Labels</p><p>' + C.badgeHTML('H') + ' ' + C.badgeHTML('M') + ' ' + C.badgeHTML('L') + ' source confidence: filled, tinted, dashed. Hover any label for its meaning.</p></div>';
+    '<div class="rail-card"><p class="rail-title">Labels</p><ul class="labels-key">' +
+    '<li>' + C.badgeHTML('H') + ' ' + C.badgeHTML('M') + ' ' + C.badgeHTML('L') + ' Source confidence: high, medium or low</li>' +
+    '<li>' + C.badgeHTML('ours') + ' Our own view, not a source\u2019s</li>' +
+    '<li>' + C.badgeHTML('vendor') + ' Figures from a company that sells interview prep</li>' +
+    '<li>' + C.badgeHTML('outdated') + ' A company-process fact more than 18 months old</li></ul></div>';
   startSpy(art);
   setTitle(p.title);
   remember(p);
@@ -466,7 +494,7 @@ async function viewPage(p, token) {
 
 function viewCompaniesPlaceholder() {
   main.innerHTML = '<article class="article">' + simpleCrumbs('Companies') + '<h1 tabindex="-1">Companies</h1>' +
-    '<p class="empty-note">No company pages are published yet. The overview, compare panel and the 13 company pages arrive with <code>companies.json</code>.</p></article>';
+    '<p class="empty-note">No company pages are published yet.</p></article>';
   rail.hidden = true;
   setTitle('Companies');
 }
@@ -629,7 +657,7 @@ function settingsCore() {
       '<button class="btn" type="button" id="set-import" data-import>Import…</button><input type="file" id="import-file" accept="application/json,.json" hidden>' +
       '<button class="btn btn-danger" type="button" id="set-reset" data-reset>Reset</button></div>' +
       '<p>Saved in this browser only' + (storage ? '' : ' (storage is blocked, so progress lasts for this session only)') + '. Safari can delete site data after 7 days without a visit, so export after big sessions.' + (store.lastExport ? ' Last export: ' + esc(store.lastExport) + '.' : ' No export yet.') + '</p></section>' },
-    { id: 'tools', order: 90, render: () => '<section class="set-sec" aria-labelledby="set-tools"><h3 id="set-tools">Tools</h3><div class="set-row"><a class="btn" href="#/lint" data-close-settings>Curation check</a><button class="btn" type="button" data-keys>Keyboard shortcuts</button></div>' +
+    { id: 'tools', order: 90, render: () => '<section class="set-sec" aria-labelledby="set-tools"><h3 id="set-tools">Tools</h3><div class="set-row">' + (IS_DEV ? '<a class="btn" href="#/lint" data-close-settings>Curation check</a>' : '') + '<button class="btn" type="button" data-keys>Keyboard shortcuts</button></div>' +
       '<p class="muted">Version ' + esc(site ? site.version || APP_VERSION : APP_VERSION) + (IS_DEV ? ' \u00b7 dev mode' : '') + '</p></section>' }
   ];
 }
@@ -715,6 +743,13 @@ $('#search-dialog [data-close-search]').addEventListener('click', () => dialogs.
 document.addEventListener('click', (e) => {
   const t = e.target;
   let b;
+  if ((b = t.closest('[data-intro]'))) {
+    const wasOpen = b.getAttribute('aria-expanded') === 'true';
+    store.intro = wasOpen ? 'closed' : 'open'; save();
+    const box = b.closest('[data-intro-box]');
+    if (box) { box.outerHTML = introHTML(); const nb = $('[data-intro]'); if (nb) nb.focus(); }
+    return;
+  }
   if ((b = t.closest('[data-export]'))) { exportProgress(); renderSettingsIfOpen(); return; }
   if ((b = t.closest('[data-import]'))) { $('#import-file').click(); return; }
   if ((b = t.closest('[data-reset]'))) { resetProgress(); return; }

@@ -7,11 +7,11 @@
 > - **Count it twice:** the RAG app with evals and traces ([week 2](#/ai/practice)) is also your AI interview story. Reviewing AI-written PRs at work: [Code review](#/code-review/ai-code).
 
 > [!TLDR]
-> - **AI rounds are real at several targets.** Meta expects you to use its built-in assistant in many interviews for select roles, design included ([Meta hiring process, checked Dec 2026](https://www.metacareers.com/hiring-process/) {H}). Google is piloting a Gemini round, and candidates report AI rounds at Stripe, Rippling, Uber, Databricks and Cloudflare ([policy table](#/ai/policy)).
+> - **AI rounds are real at several of the companies covered.** Meta expects you to use its built-in assistant in many interviews for select roles, design included ([Meta hiring process, checked Dec 2026](https://www.metacareers.com/hiring-process/) {H}). Google is piloting a Gemini round, and candidates report AI rounds at Stripe, Rippling, Uber, Databricks and Cloudflare ([policy table](#/ai/policy)).
 > - **Default rule: no AI unless told.** Ask every recruiter in writing which rounds allow it and which tool.
 > - **Classic coding stays.** Meta, Google and Stripe keep at least one no-AI coding round, so keep weekly no-AI DSA ([Coding](#/coding)).
 > - **Scored on judgment.** Meta's AI round reuses its normal four-part coding rubric ([Hello Interview, checked Dec 2026](https://www.hellointerview.com/blog/meta-ai-enabled-coding) {M}). Over-reliance gets flagged ([Rippling](#/ai/policy)), and HackerRank's report shows the panel your whole chat ([HackerRank help, checked Dec 2026](https://hackerrank-knowledge-base.help.usepylon.com/articles/4698145256) {H}).
-> - **Your 13 "Working with AI systems" points are the syllabus for both goals** ([the list](#/ai/working-with-ai)).
+> - **The 13 "Working with AI systems" points are the syllabus for both goals** ([the list](#/ai/working-with-ai)).
 > - **Six weeks at 5-6 h:** a RAG app with evals, a guarded agent, 8-10 AI-assisted drills, 3-4 AI design mocks ([plan](#/ai/practice)) {ours}.
 
 ## How AI aptitude is tested {#formats}
@@ -20,13 +20,13 @@
 |---|---|---|
 | **AI-assisted coding** | 45-60 min with a built-in assistant: fix, extend and optimise one multi-file project | [The coding round](#/ai/ai-coding) |
 | **AI system design** | Design an LLM feature, RAG assistant or agent | [The design round](#/ai/ai-design) |
-| **LLM questions in other rounds** | "How would you evaluate it? What if the model is wrong?" | [Your 13 points](#/ai/working-with-ai) |
+| **LLM questions in other rounds** | "How would you evaluate it? What if the model is wrong?" | [The 13 points](#/ai/working-with-ai) |
 | **"How do you use AI?"** | Your tools, how you check them, a time AI was wrong | [AI questions](#/ai/ai-questions) |
-| **LLM take-home** | Build a small RAG app or agent, then walk through it | Skip: reported for AI-engineer roles, not senior generalist loops at your targets |
+| **LLM take-home** | Build a small RAG app or agent, then walk through it | Skip: reported for AI-engineer roles, not senior generalist loops at the companies covered |
 
 Sources: [Hello Interview, checked Dec 2026](https://www.hellointerview.com/learn/ai-coding/overview/introduction) {M}, [techinterview.org, 2026](https://www.techinterview.org/post/3233476824/ai-engineer-interview-rag-agents-evals/) {L}.
 
-## AI policy at your targets {#policy}
+## AI policy at the companies covered {#policy}
 
 Checked 2026-12-30. Rules vary by team, office and level, so treat every row as a question for your recruiter. Each company name links to its full AI-tool section.
 
@@ -44,7 +44,7 @@ Checked 2026-12-30. Rules vary by team, office and level, so treat every row as 
 | [Airbnb](#/airbnb/ai), [Apple](#/apple/ai) | No published policy. Unconfirmed AI rounds in some Airbnb US onsites and some Apple AI/ML or manager loops; standard coding is usually AI-free | Low | [Educative Airbnb, checked Dec 2026](https://www.educative.io/interview/companies/airbnb) {L}, [Educative Apple, checked Dec 2026](https://www.educative.io/interview/companies/apple) {L} |
 | [Rubrik](#/rubrik/ai), [Nutanix](#/nutanix/ai) | No senior AI rounds reported (Rubrik has one US intern-loop mention; Nutanix searched 2026-12-30). Assume classic rounds and ask | Low | [techprep.app, checked Dec 2026](https://www.techprep.app/blog/rubrik-interview-process) {L} |
 
-**India and London loops:** Google's pilot started on US teams, and Cloudflare's AI round is reported in London and Austin. In India, expect classic coding to last longer but AI questions in design and behavioral rounds; still prepare the AI round, because pilots are spreading {ours}.
+**By location:** Google's pilot started on US teams, and Cloudflare's AI round is reported in London and Austin. In India, expect classic coding to last longer but AI questions in design and behavioral rounds; still prepare the AI round, because pilots are spreading {ours}.
 
 **Ask before every loop,** and write prompts you'd show a hiring committee: HackerRank's report includes your full chat with the assistant (HackerRank help, above).
 
@@ -103,11 +103,11 @@ LLM-serving infrastructure ("Design ChatGPT": KV cache, GPU routing, streaming) 
 - **Failures and security:** empty retrieval says "I don't know"; timeouts retry once, then fall back to a second model. Documents are untrusted input; no write tools; per-department index partitions.
 - **Trade-offs to say:** bigger context vs better retrieval, reranker latency vs quality, freshness vs indexing cost.
 
-## Working with AI systems: your 13 points {#working-with-ai}
+## Working with AI systems: 13 points {#working-with-ai}
 
-Your list, in your order. Each point gives the facts, then a "Say this" outline that is also the habit to keep on the job {ours}.
+Each point gives the facts, then a "Say this" outline that is also the habit to keep on the job {ours}.
 
-### 1. Outputs vary: design for non-determinism {doc} {#nondeterminism}
+### 1. Outputs vary: design for non-determinism {#nondeterminism}
 - **Why:** sampling (temperature, top-p); serving-side batching that shifts results even at temperature 0 ([Thinking Machines, Sep 2025](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) {H}); and changes to model, prompt or retrieved docs.
 - **Say this:**
   1. Shrink the output space (schemas, enums, short answers) and test properties, not strings.
@@ -115,7 +115,7 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
   3. Log prompt version, model snapshot, parameters and retrieved doc IDs for replay; make actions idempotent ([point 9](#/ai/retries)).
 - **Likely question:** "Why can temperature 0 still vary?"
 
-### 2. Evals: define "good", keep a test set, rerun on every change {doc} {#evals}
+### 2. Evals: define "good", keep a test set, rerun on every change {#evals}
 - **Why:** without evals, every prompt tweak or model upgrade is a guess. Husain and Shankar call error analysis (reading real outputs, grouping failures) the most important eval activity, and spend 60-80% of development time on error analysis and evaluation ([AI Evals FAQ, Sep 2026](https://hamel.dev/blog/posts/evals-faq/) {H}).
 - **Say this:**
   1. Agree success with the product owner: task success, faithfulness, safety, latency, cost.
@@ -126,7 +126,7 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
   6. Gate CI on it, and add every incident as a case ([point 13](#/ai/feedback)).
 - **Likely question:** "How do you know a prompt change helped?"
 
-### 3. Failure modes {doc} {#failure-modes}
+### 3. Failure modes {#failure-modes}
 
 | Failure | Looks like | First fix |
 |---|---|---|
@@ -140,7 +140,7 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
 - **Say this:** name the failure, then layer the fix: prevent (context, constrained output), detect (validators, sampled judging, user flags), contain (no irreversible action unchecked), learn (add to evals).
 - **Likely question:** "Your bot cites a policy that doesn't exist. Fix it."
 
-### 4. Check before acting: validate outputs, require human approval for risk {doc} {#check-before-acting}
+### 4. Check before acting: validate outputs, require human approval for risk {#check-before-acting}
 - **Why:** model output is untrusted input. OWASP's 2025 list has Improper Output Handling and Excessive Agency ([OWASP, 2025 edition](https://genai.owasp.org/llm-top-10/) {H}); the Aug 2026 edition moves Excessive Agency up to LLM03 ([Akamai summary, Aug 2026](https://www.akamai.com/blog/ai/2026/aug/owasp-top-10-llm-applications-2026-realistic-security-model) {M}).
 - **Say this:**
   1. The model proposes; deterministic code decides.
@@ -149,12 +149,12 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
   4. Parameterised queries, escaped HTML, sandboxes, an audit log.
 - **Example:** a refund agent proposes `{order_id, amount, reason}`; code checks ownership, the amount against the payment and policy cap, and the daily count. Small refunds run; large ones queue for a human; every execution carries an idempotency key.
 
-### 5. Context: what goes into the prompt decides the answer {doc} {#context}
+### 5. Context: what goes into the prompt decides the answer {#context}
 - **Why:** most "the model is dumb" bugs are context bugs: wrong chunks, stale data, missing permissions, noise. Anthropic warns of "context rot" as context grows ([Anthropic, 2025](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) {H}); Chroma found reliability drops with input length across 18 models ([Chroma, Jul 2025](https://www.trychroma.com/research/context-rot) {M}).
 - **Say this:** retrieve, don't stuff (hybrid search plus reranking); filter by permission before retrieval; compact long history; fetch details through tools; put stable instructions first so they cache.
 - **Likely question:** "Why not use a 1M-token context?"
 
-### 6. Use code where code works: workflow vs agent {doc} {#code-vs-agent}
+### 6. Use code where code works: workflow vs agent {#code-vs-agent}
 - **Why:** Anthropic separates workflows (predefined code paths) from agents (the model directs its own steps) and advises the simplest solution that works ([Anthropic, Dec 2024](https://www.anthropic.com/engineering/building-effective-agents) {H}). OpenAI says to check first whether deterministic code is enough ([OpenAI, Apr 2025](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) {H}).
 
 | Plain code | LLM step in a workflow | Agent |
@@ -169,17 +169,17 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
   4. Give agents step and token budgets, stop conditions and tool allowlists.
 - **Likely question:** "When would you not use an agent?"
 
-### 7. Versioning: pin models, version prompts {doc} {#versioning}
+### 7. Versioning: pin models, version prompts {#versioning}
 - **Why:** providers retire models and aliases move to new snapshots, so pin dated IDs and watch the deprecation pages ([OpenAI, checked Dec 2026](https://developers.openai.com/api/docs/deprecations) {H}, [Anthropic, checked Dec 2026](https://platform.claude.com/docs/en/about-claude/model-deprecations) {H}).
 - **Sharpest edge:** vectors from different embedding models can't be compared, so a new embedding model means re-embedding everything.
 - **Say this:** prompt registry with owners and changelog; log `{prompt_version, model_id, params}` per call; upgrade through evals, shadow traffic, then a 5%, 50%, 100% canary with automatic rollback; build the new index beside the old, then switch.
 
-### 8. Observability: log inputs, outputs and tool calls so you can trace and replay {doc} {#observability}
+### 8. Observability: log inputs, outputs and tool calls so you can trace and replay {#observability}
 - **Trace per request:** input, prompt version, model, retrieved doc IDs, every tool call (arguments, result, latency), output, tokens, cost, finish reason, guardrail decisions, feedback. OpenTelemetry's GenAI conventions are still in development, so expect attribute names to change ([GitHub, Jun 2026](https://github.com/open-telemetry/semantic-conventions-genai) {H}).
 - **Say this:** dashboards for first-token and total latency (p95), errors, cost per tenant, guardrail rates, sampled judge scores and thumbs-down rate; PII redacted before logging; all metadata, sampled payloads.
 - **Likely question:** "The bot gave a wrong answer yesterday. Debug it." Trace, check the chunks, replay with the fix, add an eval case.
 
-### 9. Retries and fallbacks: timeouts, retries, safe actions that can run twice {doc} {#retries}
+### 9. Retries and fallbacks: timeouts, retries, safe actions that can run twice {#retries}
 - **Why:** besides timeouts, 5xx and 429s, LLMs return bad JSON and cut-off output, and naive retries double side effects. Stripe's `Idempotency-Key` is the model answer: a repeated key returns the saved result ([Stripe docs, checked Dec 2026](https://docs.stripe.com/api/idempotent_requests) {H}).
 - **Say this:**
   1. Timeouts for first token and for the whole request; retries, backoff and budgets as for any remote call ([Reliability](#/reliability/rules)).
@@ -188,7 +188,7 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
   4. Fallback chain: region, other model, cached answer, human. Exercise it, because untested fallbacks fail when needed ([Reliability](#/reliability/experts-disagree)).
   5. Long agent jobs on a queue with checkpoints.
 
-### 10. Cost and speed {doc} {#cost-speed}
+### 10. Cost and speed {#cost-speed}
 - **Why:** tokens drive both. Output tokens usually cost more and come out one at a time; reasoning models also bill thinking tokens.
 - **Levers** {ours}:
   1. **Prompt caching:** stable prefix first. Anthropic bills cache reads at 0.1x base input (less on its newest models) and writes at 1.25x (5-minute) or 2x (1-hour) ([Anthropic docs, checked Dec 2026](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) {H}).
@@ -198,14 +198,14 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
 - **Say this:** cost = requests × (input tokens × input price + output tokens × output price); budget latency per hop; check each lever against evals.
 - **Likely question:** "p95 is 8 s and we need 2 s."
 
-### 11. Security: prompt injection, data leaks, PII, least privilege {doc} {#security}
+### 11. Security: prompt injection, data leaks, PII, least privilege {#security}
 - **Know the list:** OWASP LLM Top 10 2025, led by Prompt Injection and Sensitive Information Disclosure ([OWASP, 2025 edition](https://genai.owasp.org/llm-top-10/) {H}). The Aug 2026 edition keeps those two on top and broadens System Prompt Leakage into Hidden Context Exposure (Akamai, above); use the 2025 names unless you've read it.
 - **For agents:** OWASP's Agentic Top 10 opens with Agent Goal Hijack and Tool Misuse ([OWASP, Dec 2025](https://genai.owasp.org/ai-security-initiative/top-10-for-agentic-applications/) {H}).
 - **Lethal trifecta:** private data, untrusted content and a way to send data out, together, invite leaks ([Simon Willison, Jun 2025](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) {H}). Remove one leg, usually outbound {ours}.
 - **Say this:** read-only scoped tools; authorisation in code, never the prompt; tenant-filtered indexes; no secrets in prompts; allowlisted output URLs; PII redacted; token quotas; injection cases in evals.
 - **Likely question:** "Can a better system prompt stop injection?" Not reliably; design for containment.
 
-### 12. Compliance: where data goes, how long it's kept, which region {doc} {#compliance}
+### 12. Compliance: where data goes, how long it's kept, which region {#compliance}
 - **Know the flow:** what leaves for the provider, training use (commercial APIs generally don't train on API data by default: [OpenAI, checked Dec 2026](https://openai.com/enterprise-privacy/) {H}), retention, and region.
 - **Name, don't recite:**
   - **GDPR:** erasure must reach vector stores, caches and logs.
@@ -213,11 +213,11 @@ Your list, in your order. Each point gives the facts, then a "Say this" outline 
   - **EU AI Act:** high-risk duties for AI in hiring and credit move to 2 Dec 2027 ([Hogan Lovells, May 2026](https://www.hlc.com/en/publications/eu-legislators-agree-to-delay-for-highrisk-ai-rules) {M}).
 - **Say this:** draw the data flow, classify fields, redact before the model, route by region, set retention per store, keep audit trails.
 
-### 13. Feedback loops: capture corrections, feed them back into evals {doc} {#feedback}
+### 13. Feedback loops: capture corrections, feed them back into evals {#feedback}
 - **What:** explicit signals (thumbs, edits to drafts) and implicit ones (retry, escalate, abandon) feed error analysis, then the eval set, then fixes.
 - **Say this:** attach feedback to the trace ID; triage weekly; turn confirmed failures into regression tests; watch for bias (unhappy users click more); get consent before fine-tuning on it; report edit and escalation rates as KPIs.
 
-## LLM fundamentals your list doesn't cover {#fundamentals}
+## LLM fundamentals beyond the 13 points {#fundamentals}
 
 | Concept | Be able to say | Source |
 |---|---|---|
@@ -248,9 +248,9 @@ About 5-6 h a week alongside DSA and system design; placement in the 16 weeks is
 | 1 | The 13 points and fundamentals; Anthropic's agents and context guides; the evals FAQ | You can explain each point aloud in 2 minutes |
 | 2 | **Mini RAG app** over docs you know: hybrid search, reranking, citations | A 30-50 question eval set with recall@5 and faithfulness runs in CI |
 | 3 | **Small tool-using agent** with schema checks, approval for writes, idempotency keys and a step budget | It survives one injection attack you wrote |
-| 4 | **AI-assisted drills**, 2 × 60 min ([format](#/ai/ai-coding)) | Self-scored on Meta's four areas, with over-reliance noted |
-| 5 | **3 AI design mocks**: internal-docs assistant, refund agent, 10M-tickets-a-day summariser | Cost and latency estimates on each; one mock with a peer |
-| 6 | **Company polish:** Meta practice session and a Mermaid design mock; Gemini code reading (Google); HackerRank multi-part builds plus no-AI Integration and Bug Squash (Stripe); a large-repo agent task (Databricks) | Written AI-policy answer from each recruiter |
+| 4 | **AI-assisted drills**, 3 × 60 min: planted bug, feature, "make it scale" ([format](#/ai/ai-coding)) | Self-scored on Meta's four areas, with over-reliance noted |
+| 5 | **3 AI design mocks**: internal-docs assistant with permissions, refund agent, eval platform | Cost and latency estimates on each; one mock with a peer |
+| 6 | **Company polish:** Meta practice session and a Mermaid design mock; Gemini code reading (Google); HackerRank multi-part builds plus no-AI Integration and Bug Squash (Stripe); a large-repo agent task (Databricks); 3 more timed drills | Written AI-policy answer from each recruiter |
 
 Every week: one or two timed **no-AI** DSA sessions ([Coding](#/coding)).
 
@@ -291,11 +291,11 @@ No book for this page. Machine-coding sets live on [LLD](#/lld/problem-set) and 
 
 | Item | Why it's out |
 |---|---|
-| A 2025-2026 timeline | Dates sit inline and in the policy table (rule 3) |
+| A 2025-2026 timeline | Dates sit inline and in the policy table |
 | Company-attributed AI-engineer prompts (Scale AI, Sierra, xAI, Anthropic) | AI-engineer loops, not generalist backend |
 | *AI Engineering* (Huyen); ByteByteGo's *Generative AI System Design Interview* | Newer free sources cover evals; the ByteByteGo book targets ML-engineer rounds ([Books](#/books)) |
 | The full OWASP 2026 order; fine compliance dates (DPDP phases, EU watermarking) | Not checked against primary text, or too fine for an interview |
-| Amazon's GenAI ban and Canva's AI-first round as context rows | Not your targets; Canva's rubric is used in the coding section |
+| Amazon's GenAI ban and Canva's AI-first round as context rows | Not covered here; Canva's rubric is used in the coding section |
 | Eval sample sizes (30+ traces, 100-200 labels) as a disagreement row | Dropped in expert curation; error analysis and judge validation are in point 2. Other expert drops: [Experts](#/experts/left-out) |
 | Eugene Yan's LLM patterns (2023); Karpathy's tokenizer lecture | Older or deeper than loops test |
 

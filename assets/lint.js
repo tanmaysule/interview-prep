@@ -1,8 +1,8 @@
 /* lint.js (lazy): the curation check at #/lint (FINAL-DESIGN section 7).
-   Runs the mechanical parts of CURATION-RULES.md over every page in site.json (dev pages only with ?dev=1),
+   Runs the mechanical parts of the curation rules over every page in site.json (dev pages only with ?dev=1),
    plus data-integrity checks. Results are also exposed as JSON on window.__lint for headless runs. */
 
-import { esc, textOf, rawTextOf, parseJSON } from './content.js';
+import { esc, textOf, rawTextOf, parseJSON, BADGES } from './content.js';
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const MON_RE = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(20\d\d)\b/g;
@@ -17,7 +17,6 @@ const RESERVED = ['search', 'lint'];
 const parseISO = (s) => { const a = String(s).split('-').map(Number); return new Date(a[0], (a[1] || 1) - 1, a[2] || 1); };
 const secOf = (node) => { const s = node && node.closest && node.closest('section[data-sec]'); return s ? s.dataset.sec : ''; };
 const clip = (s, n = 100) => (s.length > n ? s.slice(0, n - 1) + '\u2026' : s);
-const normUrl = (u) => String(u || '').trim().replace(/#.*$/, '').replace(/\/+$/, '');
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 
 function sentenceCount(t) {
@@ -39,14 +38,13 @@ function oldDate(t, checked) {
   return null;
 }
 
-/** Sibling badges after a link: returns { conf, doc, outdated } flags. */
+/** Sibling badges after a link: returns { conf, outdated } flags. */
 function badgesAfter(a) {
-  const out = { conf: null, doc: false, outdated: false };
+  const out = { conf: null, outdated: false };
   for (let n = a.nextSibling; n; n = n.nextSibling) {
     if (n.nodeType === 3) { if (!n.textContent.trim()) continue; break; }
     if (n.nodeType !== 1 || !n.matches('.conf,.lbl')) break;
     if (n.matches('.conf')) out.conf = n.dataset.badge;
-    else if (n.dataset.badge === 'doc') out.doc = true;
     else if (n.dataset.badge === 'outdated') out.outdated = true;
   }
   return out;
@@ -150,23 +148,6 @@ export async function run(IP) {
     });
     return out;
   });
-  add(3, 'Each {doc} link lives on one page only', () => {
-    const where = new Map();
-    each((p, el) => el.querySelectorAll('a.ext').forEach((a) => {
-      if (!badgesAfter(a).doc) return;
-      const u = normUrl(a.getAttribute('href'));
-      if (!where.has(u)) where.set(u, new Set());
-      where.get(u).add(p.id);
-    }));
-    const out = [];
-    where.forEach((set, u) => { if (set.size > 1) out.push(siteIssue(u + ' is marked {doc} on ' + set.size + ' pages', [...set].join(', '))); });
-    return out;
-  });
-  add(3, 'Every docLinks URL appears on the site', () => {
-    const all = new Set();
-    each((p, el) => el.querySelectorAll('a.ext').forEach((a) => all.add(normUrl(a.getAttribute('href')))));
-    return (site.docLinks || []).filter((u) => !all.has(normUrl(u))).map((u) => siteIssue('docLinks URL not linked from any page: ' + u));
-  });
   const resolves = (pageId, section) => {
     if (!byId.has(pageId)) return false;
     if (!section) return true;
@@ -238,12 +219,12 @@ export async function run(IP) {
     }));
     return out;
   });
-  add(4, 'Added resources: at most 8 per page (plus {doc} links)', () => {
+  add(4, 'Resources: at most 8 rows per page', () => {
     const out = [];
     each((p, el) => {
       let n = 0, first = null;
-      tablesWithHeader(el, /^need$/i).forEach(({ rows }) => rows.forEach((r) => { if (!r.querySelector('[data-badge="doc"]')) { n++; first = first || r; } }));
-      if (n > 8) out.push(at(p, first, n + ' added resources'));
+      tablesWithHeader(el, /^need$/i).forEach(({ rows }) => rows.forEach((r) => { n++; first = first || r; }));
+      if (n > 8) out.push(at(p, first, n + ' resources'));
     });
     return out;
   });
@@ -265,11 +246,10 @@ export async function run(IP) {
   });
 
   /* ---------- Rule 6: source, confidence, date */
-  add(6, 'Every source link has a confidence badge ({H}/{M}/{L}, or {doc})', () => {
+  add(6, 'Every source link has a confidence badge ({H}/{M}/{L})', () => {
     const out = [];
     each((p, el) => el.querySelectorAll('a.ext').forEach((a) => {
-      const b = badgesAfter(a);
-      if (!b.conf && !b.doc) out.push(at(p, a, 'No badge after "' + clip(textOf(a), 60) + '"', a.getAttribute('href')));
+      if (!badgesAfter(a).conf) out.push(at(p, a, 'No badge after "' + clip(textOf(a), 60) + '"', a.getAttribute('href')));
     }));
     return out;
   });
@@ -284,6 +264,22 @@ export async function run(IP) {
         VAGUE.lastIndex = 0;
         while ((m = VAGUE.exec(t))) out.push(at(p, n, '"' + m[0] + '"', clip('\u2026' + t.slice(Math.max(0, m.index - 40), m.index + 50) + '\u2026', 110)));
       });
+    });
+    return out;
+  });
+  // Any {word} still in the rendered text is a label the renderer does not know (a retired one such as {doc},
+  // a typo, or one inside raw HTML, where Markdown is not parsed). Code is skipped: it shows tokens on purpose.
+  const KNOWN = Object.keys(BADGES).map((k) => '{' + k + '}').join(' ');
+  add(6, 'No unknown labels (known: ' + KNOWN + ')', () => {
+    const out = [];
+    each((p, el) => {
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (n.parentElement && n.parentElement.closest('code, pre')) continue;
+        const re = /\{([A-Za-z][\w-]*)\}/g;
+        let m;
+        while ((m = re.exec(n.textContent))) out.push(at(p, n.parentElement, '"' + m[0] + '" is not a label', BADGES[m[1]] ? 'it sits where Markdown is not parsed' : 'known: ' + KNOWN));
+      }
     });
     return out;
   });
@@ -345,7 +341,7 @@ export async function run(IP) {
   });
 
   /* ---------- Rule 9: edit, don't append */
-  add(9, 'Every change entry says what it replaces', () => (site.changes || []).filter((c) => !c || !String(c.replaces || '').trim()).map((c) => siteIssue('Change ' + ((c && c.date) || '?') + ' on "' + ((c && c.page) || '?') + '" has no "replaces"', clip((c && c.text) || ''))));
+  add(9, 'Every change entry says what it replaces', () => (site.changes || []).filter((c) => !c || !String(c.replaces || '').trim()).map((c) => siteIssue('Change ' + ((c && c.date) || '?') + ' on "' + ((c && c.page) || 'site') + '" has no "replaces"', clip((c && c.text) || ''))));
 
   /* ---------- Rule 11: naming */
   add(11, 'No "SDE" or level (L5, E5, IC4...) in page titles or H1s', () => {
@@ -378,8 +374,7 @@ export async function run(IP) {
     });
     (site.pages || []).forEach((p, i) => { if (!p || !p.id || !p.file) out.push(siteIssue('pages[' + i + '] needs at least id and file')); });
     (site.situations || []).forEach((s, i) => { if (!s || !s.t || !s.href || !GOALS.includes(s.goal)) out.push(siteIssue('situations[' + i + '] needs t, href and goal')); });
-    (site.changes || []).forEach((c, i) => { if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(c.date || '') || !c.page || !c.text) out.push(siteIssue('changes[' + i + '] needs date (YYYY-MM-DD), page and text')); });
-    (site.docLinks || []).forEach((u, i) => { if (typeof u !== 'string' || !/^https?:\/\//.test(u)) out.push(siteIssue('docLinks[' + i + '] must be a URL string')); });
+    (site.changes || []).forEach((c, i) => { if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(c.date || '') || !c.text || ('page' in c && typeof c.page !== 'string')) out.push(siteIssue('changes[' + i + '] needs date (YYYY-MM-DD) and text; page is optional (omit it for a site-wide entry)')); });
     if (!site.version) out.push(siteIssue('Missing "version"'));
     if (!/^[\w.-]+\/[\w.-]+$/.test(site.repo || '')) out.push(siteIssue('"repo" must be owner/name'));
     return out;
@@ -451,7 +446,7 @@ export function renderView(results, root) {
   const fails = results.checks.filter((c) => c.status === 'fail');
   let h = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Curation check</span></nav>' +
     '<h1 tabindex="-1">Curation check</h1>' +
-    '<p class="page-meta">The mechanical parts of CURATION-RULES.md and the data-integrity checks, run in your browser over ' + results.pages.length + ' page' + (results.pages.length === 1 ? '' : 's') + (results.dev ? ' (dev mode: dev pages included)' : '') + '. Rules 2 and 10 still need an editor.</p>' +
+    '<p class="page-meta">The mechanical parts of the curation rules and the data-integrity checks, run in your browser over ' + results.pages.length + ' page' + (results.pages.length === 1 ? '' : 's') + (results.dev ? ' (dev mode: dev pages included)' : '') + '. Rules 2 and 10 still need an editor.</p>' +
     '<p id="lint-summary" role="status"><strong class="' + (results.ok ? 'lint-ok' : 'lint-bad') + '">' + (results.ok ? '\u2713 All checks pass.' : results.total + ' issue' + (results.total === 1 ? '' : 's') + ' to fix.') + '</strong> Run this before every commit that touches <code>content/</code>.</p>' +
     '<div class="table-wrap" role="region" aria-label="Table: curation check results" tabindex="0"><table><thead><tr><th scope="col">Rule</th><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>' +
     results.checks.map((c) => '<tr><td>' + esc(c.rule === 'data' ? 'Data' : c.rule) + '</td><td>' + esc(c.name) + '</td><td>' +

@@ -8,14 +8,14 @@
 > - **Practical rounds preview the work:** debugging an unfamiliar repo or extending an app is also what your first weeks look like, so those drills count twice {ours}.
 
 > [!TLDR]
-> - **Do the shared core once.** Coding, system design, behavioral and recruiter prep apply at all 13 targets; Compare shows what each extra loop adds {ours}.
-> - **Every target has one round you won't see elsewhere:** the Signature round column. Prepare it after the shared core, from that company's page {ours}.
+> - **Do the shared core once.** Coding, system design, behavioral and recruiter prep apply at all 13 companies covered; Compare shows what each extra loop adds {ours}.
+> - **Every company has one round you won't see elsewhere:** the Signature round column. Prepare it after the shared core, from that company's page {ours}.
 > - **The biggest shared extras are concurrency and practical coding.** Concurrency is On at Uber, Databricks, Rubrik and Nutanix; practical rounds at Stripe, Airbnb, Cloudflare and Rubrik ([patterns](#/companies/patterns)) {ours}.
 > - **Start the slow processes first.** Google, Meta, Apple, Databricks, Cloudflare and Harness are marked slow; Rippling can take from a day to about two weeks ([dev.to, Dec 2026](https://dev.to/kevin2023code/rippling-interview-process-questions-263d) {M}). How to time offers: [Timing](#/compensation/timing).
-> - **AI rounds are uneven:** On at Meta, Stripe, Rippling and Harness, Depends at seven more, none reported at Rubrik and Nutanix {ours}. Detail: [AI policy at your targets](#/ai/policy).
+> - **AI rounds are uneven:** On at Meta, Stripe, Rippling and Harness, Depends at seven more, none reported at Rubrik and Nutanix {ours}. Detail: [AI policy](#/ai/policy).
 > - **Ask every recruiter the same questions in writing,** then save the answers on each company page ([script](#/hiring/recruiter-screen)).
 
-## Your 13 targets side by side {#table}
+## The 13 companies covered, side by side {#table}
 
 <div data-widget="overview"></div>
 
@@ -27,7 +27,7 @@ Tick 2-4 companies. Hours come from the study plan's track hours, and the start 
 
 <div data-widget="compare"></div>
 
-## Patterns across your targets {#patterns}
+## Patterns across the companies covered {#patterns}
 
 These hold across several companies, so no single company page carries them.
 
@@ -36,16 +36,16 @@ These hold across several companies, so no single company page carries them.
 | Passing the loop is not yet an offer | Team match follows the loop at Google ([Hello Interview, 2026](https://www.hellointerview.com/guides/google/l5) {M}), Meta ([Hello Interview, 2026](https://www.hellointerview.com/guides/meta) {M}), Uber ([Educative, Dec 2026](https://www.educative.io/interview/companies/uber) {M}) and Airbnb ([Educative, Dec 2026](https://www.educative.io/interview/companies/airbnb/software-engineer) {M}). Databricks matches before its panel ([Databricks guide, Apr 2025](https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf) {H} {outdated}) | Treat each match call as an interview, and use matching to pace offers ([Team matching](#/hiring/team-matching)) |
 | Down-levelling is the usual soft fail | Google's committee ([interviewing.io, read Dec 2026](https://interviewing.io/guides/hiring-process/google) {M}), Meta ([interviewing.io, read Dec 2026](https://interviewing.io/blog/how-to-negotiate-with-meta) {M} {vendor}), Uber L5A to L4 ([Educative, Dec 2026](https://www.educative.io/interview/companies/uber) {M}) and Apple's half-step-lower offers ([DesignGurus, Aug 2026](https://www.designgurus.io/blog/apple-ict-levels) {M}) | Get the level in writing before the loop and contest it before pay ([Down-levels](#/compensation/down-level)) |
 | Real work replaces puzzles | Bug fixing in an unfamiliar repo at Stripe ([interviewing.io, read Dec 2026](https://interviewing.io/stripe-interview-questions) {M}) and Cloudflare ([GitRanks, Dec 2026](https://gitranks.com/interviews/cloudflare/mid-senior-software-engineer) {L}); extending an app at Rippling ([dev.to, Dec 2026](https://dev.to/kevin2023code/rippling-interview-process-questions-263d) {M}); an existing codebase at Harness ([Harness guide, read 2026-12-30](https://www.harness.io/company/careers/india/engineering-candidate-guide) {H}); seeded pull requests at Airbnb ([Hello Interview, Feb 2026](https://www.hellointerview.com/guides/airbnb/g9) {M}) | Set up your local dev environment and do one bug-fix drill a week ([Practical rounds](#/lld/practical-rounds)) |
-| Concurrency pays at four loops | On at Uber, Databricks, Rubrik and Nutanix; Depends at Apple and Harness (companies.json tracks) {ours} | Two weeks on threads, locks, queues and thread pools before the first of them ([Concurrency](#/lld/concurrency)) |
-| London is realistic at only some targets | Google, Meta, Apple, Cloudflare and Rippling list London; Stripe's European hub is Dublin and Databricks' is Amsterdam; Nutanix UK roles seen were junior (UK and Europe column) {ours} | Decide India or London per company before applying; visas and notice periods: [India and UK](#/hiring/location) |
+| Concurrency pays at four loops | On at Uber, Databricks, Rubrik and Nutanix; Depends at Apple and Harness (tracks in the site's company data) {ours} | Two weeks on threads, locks, queues and thread pools before the first of them ([Concurrency](#/lld/concurrency)) |
+| London engineering roles exist at only some companies | Google, Meta, Apple, Cloudflare and Rippling list London; Stripe's European hub is Dublin and Databricks' is Amsterdam; Nutanix UK roles seen were junior (UK and Europe column) {ours} | Check which offices hire at your level before applying; visas and notice periods: [India and UK](#/hiring/location) |
 
-## Other companies worth adding {#more}
+## Other companies worth a look {#more}
 
-A company gets its own page and a companies.json entry only when it becomes a target.
+Not covered in depth yet, so they have no company page and don't appear in the table or Compare.
 
-<details class="more"><summary>Other companies worth adding (11)</summary>
+<details class="more"><summary>Other companies worth a look (11)</summary>
 
-| Company | Why add it | What the loop is known for | Source |
+| Company | Why look at it | What the loop is known for | Source |
 |---|---|---|---|
 | Amazon | Large senior hiring, India included; listed, so RSUs are liquid | Leadership Principles questions in most rounds and a Bar Raiser from another team; senior loops add system design and real code | [Amazon: Bar Raisers, read Dec 2026](https://www.aboutamazon.com/news/workplace/amazon-job-interview-questions-tips-bar-raisers) {H}; [Amazon senior interview prep, read Dec 2026](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-iii) {H} |
 | Atlassian | Many senior reports from Bengaluru; a documented loop | Two-part coding (data structures, code design), 60-min system design, manager and values interviews, then a committee | [Atlassian engineering interviews, read Dec 2026](https://www.atlassian.com/company/careers/resources/interviewing/engineering) {H} |
@@ -65,11 +65,11 @@ A company gets its own page and a companies.json entry only when it becomes a ta
 
 - **A cross-company pay table.** Pay has one home: [Compensation](#/compensation/pay).
 - **The below and above levels for each company.** They live in [Level mapping](#/compensation/levels).
-- **The research files' "What changed in 2025-2026" timelines.** AI changes live in [AI policy](#/ai/policy) and office openings in companies.json; a dated list here would be a second home.
-- **The shared resource lists from your doc (practice sheets, company-wise lists, design links).** Each sits in the resources table of [Coding](#/coding/resources), [LLD](#/lld/resources) or [System design](#/system-design/resources).
-- **Both files' prep checklists (coding, design, behavioral, concurrency and practical tracks).** The plan's tasks and each round page's checklist cover them, and Compare shows which apply.
-- **Negotiation notes and your ten rules.** They live on [Compensation](#/compensation/rules).
-- **The open questions neither file could verify.** Each became a recruiter question on its company page.
+- **A dated "What changed in 2025-2026" timeline per company.** AI changes live in [AI policy](#/ai/policy) and office openings in each company's location notes; a dated list here would be a second home.
+- **Shared resource lists (practice sheets, company tag lists, design links).** Each sits in the resources table of [Coding](#/coding/resources), [LLD](#/lld/resources) or [System design](#/system-design/resources).
+- **Per-company prep checklists (coding, design, behavioral, concurrency and practical tracks).** The plan's tasks and each round page's checklist cover them, and Compare shows which apply.
+- **Negotiation notes, including Haseeb Qureshi's ten rules.** They live on [Compensation](#/compensation/rules).
+- **Open questions no public source answers.** Each became a recruiter question on its company page.
 - **A per-company "onsite shape" row.** Each company page's loop strip shows the rounds in order.
 
 </details>

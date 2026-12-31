@@ -1,5 +1,5 @@
 > [!INTERVIEW]
-> - **Two calls on this page change how you prep:** propose 2-3 deep dives with a reason each and let the interviewer redirect, and keep practising algorithms, because all your targets still test them ([disagreements](#/experts/disagree)) {ours}.
+> - **Two calls on this page change how you prep:** propose 2-3 deep dives with a reason each and let the interviewer redirect, and keep practising algorithms, because every company covered still tests them ([disagreements](#/experts/disagree)) {ours}.
 > - **Found a "new" prep resource?** Check the [left-out list](#/experts/left-out) first. Most finds were already on the site or fell below the trust bar {ours}.
 
 > [!JOB]
@@ -9,8 +9,16 @@
 > [!TLDR]
 > - **Who to trust, by topic:** the Books B1 authors for coding practice, Hello Interview and Xu for design, Huynh for behavioral level, Lerner for postponing and the number question, Anthropic and OpenAI for evals and agents {ours}.
 > - **interviewing.io and Hello Interview sell prep.** Treat their figures as a rough guide.
-> - **Jordan and codeKarle stay because they're in your doc,** not because they passed the trust bar.
+> - **Two video channels sit below the trust bar on merit:** Jordan has no life for depth on databases and stream processing, codeKarle for end-to-end product walkthroughs.
 > - **Nine more disagreements are settled on the page each one changes** ([list](#/experts/disagree)).
+
+## How this site is curated {#how-we-curate}
+
+- **Who it's for:** engineers preparing for senior roles at large tech companies, roughly Google L5 or Meta E5.
+- **Scope:** 13 large companies, with location notes for India, the UK and the US where sources exist.
+- **How sources are rated:** each source carries a confidence badge (H, M or L). Labels mark our synthesis, vendor data and facts that may be outdated. Each need gets one best resource.
+- **Freshness:** every page shows the date it was last checked.
+- **Mistakes:** report them via [GitHub issues](https://github.com/tanmaysule/interview-prep/issues) {H}.
 
 ## Who we trust, and why {#trusted}
 
@@ -29,12 +37,12 @@
 | Hello Interview (Evan King, Stefan Mai) | King: ex-Meta Staff Engineer and interviewer. Mai: 10+ years at Meta and Amazon, thousands of interviews. Sells prep | [Diagnose-first study order](#/system-design/study-order), [practice loop](#/study-plan/sd-practice-loop), [8 patterns](#/system-design/patterns), [default stack](#/system-design/default-stack), [simplified LLD notation](#/lld/whiteboard-ood) | [How to prepare, 2026](https://www.hellointerview.com/learn/system-design/in-a-hurry/how-to-prepare) {M} |
 | Alex Xu | Founder of ByteByteGo, author of the system design interview books (Books B3) | [Check before estimating; confirm the design before deep dives](#/system-design/framework) | [Framework chapter, read 2026-12-30](https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews) {H} |
 | Martin Kleppmann | Cambridge associate professor, Books B2 co-author | [Free lectures for infra loops](#/system-design/resources) | [Course post, Nov 2020](https://martin.kleppmann.com/2020/11/18/distributed-systems-and-elliptic-curves.html) {H} |
-| Donne Martin | Author of the System Design Primer, which is in your doc | [The engineering-blog line](#/stripe/before) on every company page | The Primer, linked on [System design](#/system-design/resources) |
+| Donne Martin | Author of the System Design Primer, a widely adopted open guide on GitHub | [The engineering-blog line](#/stripe/before) on every company page | The Primer, linked on [System design](#/system-design/resources) |
 | Arpit Bhayani | Ex-Google Staff Engineer (self-reported) | [Explain every box one level down](#/study-plan/sd-practice-loop) | [Note, Aug 2023](https://arpitbhayani.me/notes/system-design-is-not-about-drawing-boxes-you-need-to) {M} |
 | Gaurav Chandak (workat.tech) | Ex-Flipkart and Microsoft | [UML is optional](#/lld/whiteboard-ood) | [How to ace machine coding, read 2026-12-30](https://workat.tech/machine-coding/article/how-to-ace-machine-coding-round-hi8lnpp8tlmo) {M} |
 | Steve Huynh | 17 years at Amazon, Principal Engineer, nearly 1,000 interviews (about 600 as a Bar Raiser) | [Behavioral hours](#/study-plan/tracks), [the level check](#/behavioral/level-check) | [Pragmatic Engineer, Apr 2026](https://newsletter.pragmaticengineer.com/p/learnings-from-conducting-1000-interviews) {H} |
 | Anthropic and OpenAI engineering guides | Model vendors; the guides draw on customers' production deployments | [pass^k, eval suites and when to split agents](#/ai/working-with-ai) | [Anthropic, Jan 2026](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) {H}; [OpenAI, Apr 2025](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) {H} |
-| Jordan has no life; codeKarle | In your doc, so kept. Credentials not checked to this bar | [Depth videos for gap topics](#/system-design/resources) | Linked on [System design](#/system-design/resources) |
+| Jordan has no life; codeKarle | Credentials not checked to this bar. Kept for free long-form video the trusted sources don't offer: Jordan on databases, replication and stream processing; codeKarle on end-to-end product designs | [Depth videos for gap topics](#/system-design/resources) | Linked on [System design](#/system-design/resources) |
 
 Negotiation experts (Haseeb Qureshi, Patrick McKenzie, Levels.fyi) are profiled on [Compensation](#/compensation); Husain and Shankar's evals work is on [AI](#/ai/working-with-ai).
 
@@ -45,11 +53,11 @@ Nine disagreements live on the page they change: [Coding](#/coding/experts-disag
 | Question | Positions | Our call |
 |---|---|---|
 | Who picks the deep dives in system design? | Hello Interview: the senior candidate finds and leads them ([levels article, read 2026-12-30](https://www.hellointerview.com/blog/the-system-design-interview-what-is-expected-at-each-level) {M}). Xu: decide with the interviewer which parts to prioritise ([framework chapter](https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews) {H}) | Propose 2-3 dives with a reason each, then ask if the interviewer wants a different focus ([Framework](#/system-design/framework)) {ours} |
-| Should a senior engineer still practise algorithms? | Larson: many staff-plus engineers refuse to practise interview coding, as a personal boundary ([StaffEng, read 2026-12-30](https://staffeng.com/guides/interviewing-staff-plus-roles) {H}). Orosz, King and Mai: DSA rounds got harder in 2025, with complete, validated code expected ([Pragmatic Engineer, Apr 2025](https://newsletter.pragmaticengineer.com/p/the-reality-of-tech-interviews) {H}) | Yes: all 13 of your targets run coding rounds ([Coding](#/coding/at-your-targets)). Larson's stance is a staff-plus career choice, not a prep shortcut {ours} |
+| Should a senior engineer still practise algorithms? | Larson: many staff-plus engineers refuse to practise interview coding, as a personal boundary ([StaffEng, read 2026-12-30](https://staffeng.com/guides/interviewing-staff-plus-roles) {H}). Orosz, King and Mai: DSA rounds got harder in 2025, with complete, validated code expected ([Pragmatic Engineer, Apr 2025](https://newsletter.pragmaticengineer.com/p/the-reality-of-tech-interviews) {H}) | Yes: all 13 companies covered run coding rounds ([Coding](#/coding/at-your-targets)). Larson's stance is a staff-plus career choice, not a prep shortcut {ours} |
 
 ## What we left out {#left-out}
 
-Don't re-add an item without new evidence (rule 10). Books left out are on [Books](#/books).
+Don't re-add an item without new evidence. Books left out are on [Books](#/books).
 
 <details class="more"><summary>Considered and left out (29)</summary>
 
@@ -80,7 +88,7 @@ Don't re-add an item without new evidence (rule 10). Books left out are on [Book
 | LeetCode contests | No meaningful link to interview results in interviewing.io's data {vendor} |
 | Paid Grokking courses (DesignGurus, Educative); InterviewReady; Arpit's Masterclass | Same core content as the free sources on the site |
 | Larson's staff archetypes; Books B11 for interview prep | About doing a staff job, not passing a senior loop. Books B11 is in for the job only, ch. 5-6 |
-| Tech Interview Handbook negotiation pages | They match Haseeb's ten rules, which are in your doc and on [Compensation](#/compensation/rules) |
+| Tech Interview Handbook negotiation pages | They match Haseeb's ten rules, already on [Compensation](#/compensation/rules) |
 | Hello Interview's coding guide; prep-company blogs such as Exponent | The coding guide names no author or credentials, so Hello Interview is trusted for design only. Prep-company blogs fall below the trust bar |
 | Paywalled Pragmatic Engineer sections; dollar-gain claims from negotiation services | Unreadable, or marketing |
 | Unverified claims: BCtCI's "nearly 15% on being stuck", Meta's "40% → 71%" pass rate, Gaurav Sen's employment history | Not confirmed on a primary page. Don't cite them |

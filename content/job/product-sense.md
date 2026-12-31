@@ -46,7 +46,7 @@ Raise feasibility risks during discovery, while the spec can still change {ours}
 > "I want this to land. Adding [X] by [date] means dropping [Y] or moving the date by about [N] weeks, but [X-lite] gets most of the user benefit for [cost]. I'd go with X-lite because [metric or user reason]; which do you prefer?"
 
 **Rules** {ours}:
-- Give the reason. It's the "proclaim reasons" rule from your negotiation notes ([at work](#/influence/negotiation-rules)).
+- Give the reason. It's Haseeb Qureshi's "proclaim reasons" rule ([at work](#/influence/negotiation-rules)).
 - Offer at least one option, tied to a user or business metric.
 - Let the PM make the value call: value risk is theirs (Cagan, above).
 

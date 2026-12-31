@@ -17,7 +17,7 @@
 
 ## Which LLD round you will get {#formats}
 
-| Format | Length | You produce | Must run? | At your targets |
+| Format | Length | You produce | Must run? | Where it shows up |
 |---|---|---|---|---|
 | **Whiteboard OOD** | ~35-60 min | Entities, a simplified class diagram, method signatures, pseudocode for key methods | Usually no | Microsoft, Harness, Apple (inside loops), some Airbnb and Uber Freight loops |
 | **Machine coding** | 60-120 min | An in-memory app with a `main` or driver, then a demo | Yes | Uber (Coding 2), Rippling, India product companies |
@@ -30,7 +30,7 @@ Evidence for each row: [company table](#/lld/targets).
 > [!SCRIPT]
 > Is there a low-level design, machine-coding or practical round in my loop? Do you expect runnable code or pseudocode? Will I use my own IDE, and is any AI tool allowed in that round?
 
-## LLD at your target companies {#targets}
+## LLD at the companies covered {#targets}
 
 LLD-type rounds only; full loops, timelines and question themes are on each company page.
 
@@ -231,7 +231,7 @@ Use this list in the interview and when reviewing concurrent code at work. From 
 
 ## The LLD problem set {#problem-set}
 
-These recur across reports at your targets; no list is complete. Tick one only when you've built it runnable, with tests, in 90 minutes or less. The workat.tech list from your doc ([resources](#/lld/resources)) supplies several.
+These recur across reports at the companies covered; no list is complete. Tick one only when you've built it runnable, with tests, in 90 minutes or less. The workat.tech list ([resources](#/lld/resources)) supplies several.
 
 - [ ] **Parking lot:** floors and slot types; allocation and fees as Strategy; two cars, one spot. Microsoft, Uber ([Educative, Microsoft LLD](https://www.educative.io/interview/companies/microsoft/low-level-design-interview) {M}) {id:lld-prob-parking}
 - [ ] **Rate limiter:** token bucket and sliding window as strategies; per-client state in a concurrent map; injected clock. Stripe, Google, Uber ([interviewing.io, Stripe](https://interviewing.io/stripe-interview-questions) {M}) {id:lld-prob-ratelimiter}
@@ -259,7 +259,7 @@ About 5-6 hours a week; compress to 4 weeks if an Uber, Rippling, Databricks or 
 | 2 | Classic LLD | Parking lot, Splitwise. Then Elevator whiteboard-only in 40 min with the [35-minute framework](#/lld/whiteboard-ood) |
 | 3 | Data-structure-heavy | LRU then LFU. KV store with nested transactions. File system |
 | 4 | Concurrency basics | Books B5 (move to week 1 if a Rubrik or Databricks loop is booked). LeetCode concurrency set. Bounded blocking queue from scratch. Make your LRU thread-safe with TTL. Write one deterministic concurrency test |
-| 5 | Concurrency applied | Rate limiter (two strategies, per key, injected clock). Job scheduler with a worker pool. Async logger with back-pressure |
+| 5 | Concurrency applied | Rate limiter (two strategies, per key, injected clock). Job scheduler with a worker pool. Optional, for Databricks loops: async logger with back-pressure |
 | 6 | Practical rounds | Plant 3-5 bugs in a small open-source repo (or ask a friend to) and fix them in 45 min, aloud. Build a public REST API client from its docs in 45 min: pagination, retries with backoff, idempotency. A tiny REST service in 90 min |
 | 7 | Company mocks (top 2) | Uber: 60-min thread-safe OOD with tests. Databricks: crawler, cache or log writer, single- then multi-threaded. Rubrik: debug a 150-200 line multithreaded program; DAG scheduler. Microsoft: parking lot with SOLID questions. Rippling: delivery cost tracker with tests |
 | 8 | AI-assisted + polish | Two AI-assisted "fix, extend, optimise" sessions in an unfamiliar repo ([AI aptitude](#/ai)). Redo your 3 weakest problems from scratch, timed |
@@ -300,8 +300,8 @@ After each session, score it against the [rubric](#/lld/rubric) and note one thi
 
 | Need | Resource | Why | Fallback |
 |---|---|---|---|
-| Machine-coding format, rubric, mock template | [workattech/flipkart-machine-coding-round](https://github.com/workattech/flipkart-machine-coding-round) {M} {doc} | The 15/90/15 format and rubric this page uses | — |
-| Machine-coding practice problems | [workat.tech: how to practise machine coding](https://workat.tech/machine-coding/article/how-to-practice-for-machine-coding-kp0oj3sw2jca) {M} {doc} | 10 problems in the India format. Written "a few years ago"; the format still matches 2026 reports | Once those 10 are done: [ashishps1/awesome-low-level-design](https://github.com/ashishps1/awesome-low-level-design) {M}, 33 problems by difficulty plus 9 concurrency problems |
+| Machine-coding format, rubric, mock template | [workattech/flipkart-machine-coding-round](https://github.com/workattech/flipkart-machine-coding-round) {M} | The 15/90/15 format and rubric this page uses | — |
+| Machine-coding practice problems | [workat.tech: how to practise machine coding](https://workat.tech/machine-coding/article/how-to-practice-for-machine-coding-kp0oj3sw2jca) {M} | 10 problems in the India format. Written "a few years ago"; the format still matches 2026 reports | Once those 10 are done: [ashishps1/awesome-low-level-design](https://github.com/ashishps1/awesome-low-level-design) {M}, 33 problems by difficulty plus 9 concurrency problems |
 | Whiteboard framework and senior expectations | [Hello Interview, LLD in a Hurry](https://www.hellointerview.com/learn/low-level-design) {M} | Delivery framework, follow-up expectations, concurrency problem types; some pages are locked | — |
 | Pattern lookup | [Refactoring Guru](https://refactoring.guru/design-patterns) {M} | Free, visual, code in 10 languages | — |
 | Concurrency drills | [LeetCode concurrency set](https://leetcode.com/problemset/concurrency/) {H} | Small problems that drill wait/notify | — |
@@ -322,10 +322,10 @@ After each session, score it against the [rubric](#/lld/rubric) and note one thi
 - **A Java concurrency book:** left out on [Books](#/books); Books B5 plus the Java row above cover the need.
 - **Pattern-name drilling and a refactoring curriculum:** the patterns table is the right depth for these rounds.
 - **90-minute machine-coding prep for Google or Meta:** neither runs a standard LLD round at L5/E5.
-- **Booking systems:** little evidence at your targets; double booking is the correctness row above.
+- **Booking systems:** little evidence at the companies covered; double booking is the correctness row above.
 - **Full per-company question lists:** they live on each company page, and no list is complete.
 - **Builder, Template method and Iterator patterns:** rarely the core of a prompt.
-- **Cloudflare Workers take-homes:** no source found (unverified in research).
-- **Coding Challenges #27 (rate limiter) and #8 (Redis server):** a second practice source with no slot in the 8-week plan; the main site from your doc lives on [System design](#/system-design).
+- **Cloudflare Workers take-homes:** not confirmed by a public source.
+- **Coding Challenges #27 (rate limiter) and #8 (Redis server):** a second practice source with no slot in the 8-week plan; codingchallenges.fyi itself lives on [System design](#/system-design).
 
 </details>

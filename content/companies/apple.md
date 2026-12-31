@@ -34,7 +34,7 @@ Each team runs its own loop. Order and count vary, and round titles don't always
 | Team screen | Phone or live coding: coding, design or product sense, with peers or a senior engineer | same |
 | Final loop | Remote or onsite, often 6 interviews (coding, system design, behavioral) in cloud-infra and hardware SWE loops. Some teams add a 24-hour Python take-home; some split the loop over 2 days | same |
 
-- **Design rounds:** usually 1-2 at senior level, 45-60 minutes, with privacy, auth and on-device vs server trade-offs ([System design at your targets](#/system-design/round)).
+- **Design rounds:** usually 1-2 at senior level, 45-60 minutes, with privacy, auth and on-device vs server trade-offs ([System design by company](#/system-design/round)).
 
 ## How Apple scores each round {#scoring}
 
@@ -59,7 +59,7 @@ Themes only. Practise the pattern, not the exact problem.
 - **Reported:** standard coding rounds are "usually not" AI-assisted. Some screens allow AI and web search on a task, and some AI/ML and manager loops use an assistant (Claude on an Apple laptop, in one report). Some rounds billed as AI rounds were ordinary coding ([Educative, Dec 2026](https://www.educative.io/interview/companies/apple) {M}).
 - **For you:** ask about every round, and prepare a 2-minute "how I use AI at work" answer, since Hyderabad candidates report being asked ([AI questions](#/ai/ai-questions)) {ours}.
 
-## Apple in India and London {#location}
+## Apple location notes {#location}
 
 - **India:** Apple Jobs lists software roles in Hyderabad (such as Apple Ads search and indexing) and Bengaluru (such as SRE and ML systems), about 209 India openings on 2026-12-30 ([Apple Jobs, India search, read Dec 2026](https://jobs.apple.com/en-in/search?location=india-INDC) {H}). In-person final rounds are reported in Hyderabad (themes above).
 - **London:** Battersea Power Station is Apple's largest UK location and hires for Software and Services ([Apple Careers, London, read Dec 2026](https://www.apple.com/careers/uk/work-at-apple/locations/london.html) {H}).
@@ -76,9 +76,9 @@ Themes only. Practise the pattern, not the exact problem.
 
 <div data-widget="recruiter"></div>
 
-## Apple notes from your doc {#from-doc}
+## Apple practice links {#from-doc}
 
-Apple is on your target list {doc}. Company tag lists live on [Coding resources](#/coding/resources); nothing else in your doc is Apple-specific.
+Company tag lists live on [Coding resources](#/coding/resources); none of the other shared practice links is Apple-specific.
 
 <details class="more"><summary>Considered and left out (3)</summary>
 

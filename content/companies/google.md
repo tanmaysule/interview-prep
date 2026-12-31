@@ -65,7 +65,7 @@ Themes only. Practise the pattern, not the exact problem.
 - **October 2026:** a spokesperson confirmed AI fluency is required for all SWE jobs; the new formats "remain in the pilot phase" ([Tech Times UK, Oct 2026](https://www.techtimes.co.uk/google-ai-fluency-software-engineering-interviews-1809326) {M}) but have spread beyond the first test groups ([Tekedia, Oct 2026](https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/) {M}).
 - **For you:** no source places the pilot in L5, India or London loops. Expect the no-AI loop, ask the recruiter, and have a 2-minute answer on how you use AI and check its output ([AI questions](#/ai/ai-questions)) {ours}.
 
-## Google in India and London {#location}
+## Google location notes {#location}
 
 - **India:** Bengaluru's Ananta campus, opened February 2025, is one of Google's largest offices worldwide ([Google India blog, Feb 2025](https://blog.google/intl/en-in/company-news/welcome-to-ananta-google-indias-new-campus-in-bengaluru/) {H} {outdated}). Pune has had a Cloud product engineering office since 2022 ([Google India blog, Jan 2022](https://blog.google/intl/en-in/company-news/inside-google/new-google-cloud-office-pune/) {H} {outdated}).
 - **India loop:** the same shape (3 coding, 1 design, 1 G&L). Some candidates had to solve two problems in about 40 minutes, so speed matters ([LeetCode Discuss, Jan 2025](https://leetcode.com/discuss/post/6349651/) {L} {outdated}).
@@ -86,9 +86,9 @@ Themes only. Practise the pattern, not the exact problem.
 
 <div data-widget="recruiter"></div>
 
-## Google notes from your doc {#from-doc}
+## Google practice links {#from-doc}
 
-Google is on your target list {doc}. Your Google-variation notes (AtCoder DP, state-machine DP, knapsack, Dijkstra, two deques) live on [Your algorithm notes](#/coding/your-notes) and [AtCoder DP](#/coding/atcoder-dp); company tag lists on [Coding resources](#/coding/resources).
+Notes on Google-style variations (AtCoder DP, state-machine DP, knapsack, Dijkstra, two deques) live on [Algorithm notes](#/coding/your-notes) and [AtCoder DP](#/coding/atcoder-dp); company tag lists on [Coding resources](#/coding/resources).
 
 <details class="more"><summary>Considered and left out (5)</summary>
 
@@ -96,6 +96,6 @@ Google is on your target list {doc}. Your Google-variation notes (AtCoder DP, st
 - **Google's "four attributes" (cognitive ability, RRK, leadership, Googleyness):** from a 2017 interview, with no 2025-2026 official restatement. The G&L attributes above replace them.
 - **interviewing.io's Google-style question set:** their own mocks, not confirmed Google questions. Topic coverage lives on Coding.
 - **"Interview 3 times in 5 years":** one interviewer's remark, not a stated rule.
-- **Hyderabad and Gurugram teams:** mentioned in the research without a source.
+- **Hyderabad and Gurugram teams:** mentioned in public sources, but none cited a primary source.
 
 </details>

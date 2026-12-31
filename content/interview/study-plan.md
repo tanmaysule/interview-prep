@@ -3,13 +3,13 @@
 > - **Ready means the gates pass,** not that week 16 arrived. A gate still open 14 days before a loop means [postpone](#/study-plan/postpone).
 
 > [!JOB]
-> - **Six Both tasks sit inside these hours,** so goal 2 costs no extra time {ours}: brag doc (week 1), decision record (week 2), mentoring story (week 3), two of your own systems as deep dives (week 5), a real design doc (week 8) and a small RAG app with evals (week 12).
+> - **Six Both tasks sit inside these hours,** so the on-the-job goal costs no extra time {ours}: brag doc (week 1), decision record (week 2), mentoring story (week 3), two of your own systems as deep dives (week 5), a real design doc (week 8) and a small RAG app with evals (week 12).
 > - **After the offer,** set Status to Hired in Settings. Home switches to the [first 90 days](#/first-90-days) steps, habits (the brag doc keeps going every 2 weeks) and "when it happens" triggers.
 
 > [!TLDR]
 > - **Run three phases, not every track at once.** All the round plans side by side cost about 30 h a week. The calendar fits them into 17-18 h a week over 16 weeks, after a diagnosis week {ours}.
 > - **Turn on only the tracks your loops test.** DSA, system design and behavioral apply everywhere. The recruiter's written round list decides the rest.
-> - **Protect behavioral and design hours:** about 1/8 for behavioral ([Huynh, Pragmatic Engineer, Apr 2026](https://newsletter.pragmaticengineer.com/p/learnings-from-conducting-1000-interviews) {H}) and a fixed 3-4 h a week for design {ours}. DSA can't borrow from either.
+> - **Protect behavioral and design hours:** 1/10 to 1/8 for behavioral ([Huynh, Pragmatic Engineer, Apr 2026](https://newsletter.pragmaticengineer.com/p/learnings-from-conducting-1000-interviews) {H}) and a fixed 3-4 h a week for design {ours}. DSA can't borrow from either.
 > - **Gate before you go:** most unseen Mediums solved in 20-25 minutes ([NeetCode, Jul 2026](https://neetcode.io/courses/lessons/how-to-use-neetcode-effectively) {H}). If you won't be ready by the date, postpone.
 > - **Mock, then write a postmortem:** 5+ coding mocks with algorithm questions ([interviewing.io, undated](https://interviewing.io/blog/technical-interview-practice-gap) {M} {vendor}), and 3+ design mocks with different interviewers {ours}.
 
@@ -23,12 +23,12 @@
 
 | Track | Hours {ours} | Basis |
 |---|---|---|
-| Coding (DSA) | ~114 | The [Coding plan](#/coding/plan), 10 weeks at ~12 h, run lighter in weeks 6-16 |
-| System design | ~60 | 3-4 h every week (~55 h), plus 4 h of Both tasks |
-| LLD, concurrency, practical rounds | ~40 | The [LLD plan](#/lld/practice-order), 8 weeks at 5-6 h. Split 21 / 14.5 / 4.5 h, so each part turns on only where it's tested |
-| AI-assisted coding, AI design | ~33 | The [AI plan](#/ai/practice), 6 weeks at 5-6 h. Split 13 / 20 h |
-| CS fundamentals (infra loops) | ~14.5 | Kleppmann's lectures, about 7 h of video ([course post, Nov 2020](https://martin.kleppmann.com/2020/11/18/distributed-systems-and-elliptic-curves.html) {H}), plus Books B2 ch. 4 and 12 |
-| Behavioral | ~33 | About 1/8: Huynh moves 10 of 80 hours to non-technical prep ([Pragmatic Engineer, Apr 2026](https://newsletter.pragmaticengineer.com/p/learnings-from-conducting-1000-interviews) {H}) |
+| Coding (DSA) | ~114 | The [Coding plan](#/coding/plan) at 11 h a week, then 6-7 h from week 6, so about 10 new problems a week instead of 15-20; then 4 h a week of re-solves and mocks. Tech Interview Handbook's plan is 3 months at 11 h a week ([Dec 2026](https://www.techinterviewhandbook.org/coding-interview-study-plan/) {H}) |
+| System design | ~60 | A fixed 3-4 h every week (4 h in weeks 1-10, 3 h after), including 4 h of Both tasks |
+| LLD, concurrency, practical rounds | ~40 | The [LLD plan](#/lld/practice-order), 8 weeks at 5-6 h; its week 8 AI sessions count under AI. Split 21 / 14.5 / 4.5 h, so each part turns on only where it's tested |
+| AI-assisted coding, AI design | ~33 | The [AI plan](#/ai/practice), 6 weeks at 5 h, plus LLD week 8's two AI sessions (3 h). Split 13 / 20 h |
+| CS fundamentals (infra loops) | ~14.5 | Kleppmann's lectures, about 7 h of video ([course post, Nov 2020](https://martin.kleppmann.com/2020/11/18/distributed-systems-and-elliptic-curves.html) {H}), Books B2 ch. 4 and 12, and 2 h on one [CS area](#/system-design/cs-fundamentals) (OS needs about 5) |
+| Behavioral | ~33 | About 1/9 of the full plan, 1/7 of Google only. Huynh moves about 10 of every 80-100 prep hours to non-technical prep ([Pragmatic Engineer, Apr 2026](https://newsletter.pragmaticengineer.com/p/learnings-from-conducting-1000-interviews) {H}) |
 | Recruiters, resume, negotiation | ~8 | ~3 h of [negotiation](#/compensation) prep before the first recruiter call, plus resume, referrals and references |
 
 **Totals {ours}:** about 285 h with every track on except CS fundamentals, and about 300 h with it. Google only (DSA, system design, behavioral, recruiters) is about 215 h.
@@ -37,9 +37,9 @@
 
 <div data-widget="calendar"></div>
 
-- **Week 0 diagnoses** {ours}: 3 timed Mediums, one timed design problem on paper, and a story brainstorm. Finish its ~3 h of negotiation prep before your first recruiter call.
+- **Week 0 diagnoses in about 8 h** {ours}: 3 timed Mediums, one timed design problem on paper, and a story brainstorm. Finish its ~3 h of negotiation prep before your first recruiter call.
 - **Each track keeps its own page's order** {ours}: DSA weeks 1-10 run in calendar weeks 1-10, LLD weeks 1-8 in weeks 6-16, and AI weeks 1-6 in weeks 11-16.
-- **Infra loops run over budget:** CS fundamentals adds 2-3.5 h a week in weeks 11-15 {ours}.
+- **Infra loops fit the budget** unless AI system design is also on. Then CS fundamentals pushes weeks 11-13 and 15 to 20-21.5 h {ours}.
 - **Unfinished tasks carry over** to Home, in amber. Nothing reschedules itself: drop work with the [compress steps](#/study-plan/compress).
 
 ## Readiness gates {#gates}
@@ -79,7 +79,7 @@ Home shows this banner when a booked loop is 14 days or less away and a gate is 
 
 | Round | How many | When | Note |
 |---|---|---|---|
-| Coding | 5+ with algorithm questions | Weekly from week 4; 2-3 a week in the last 2 weeks | Experienced engineers were 25% less likely than new grads to pass a first mock ([interviewing.io, undated](https://interviewing.io/blog/roblox-eng-manager-practices-on-interviewingio) {M} {vendor}). Mocks unlike the real loop add less ([senior guide, undated](https://interviewing.io/guides/hiring-process) {M}) |
+| Coding | 5+ with algorithm questions; the calendar has 18-20 {ours} | Weekly from week 4; 2-3 a week in weeks 9-10 and 15-16 | Experienced engineers were 25% less likely than new grads to pass a first mock ([interviewing.io, undated](https://interviewing.io/blog/roblox-eng-manager-practices-on-interviewingio) {M} {vendor}). Mocks unlike the real loop add less ([senior guide, undated](https://interviewing.io/guides/hiring-process) {M}) |
 | System design | 3+, each with a different interviewer; the calendar has 4-6 {ours} | Weeks 11-16 | Variety of interviewers matters ([interviewing.io guide, undated](https://interviewing.io/guides/system-design-interview) {M}) |
 | Behavioral | 2+ with senior or staff engineers; the calendar has 3 {ours} | Week 8, then weeks 11-16 | Ask each one: "What level did that sound like?" |
 | LLD / machine coding | 2 company-style | Weeks 13-14 | The [90-minute format](#/lld/machine-coding) |
@@ -120,7 +120,7 @@ Use [MIKE and the 25-minute rule](#/coding/when-stuck) on Coding.
 | A problem or week count for system design | No trusted expert sets one (we checked Xu, Hello Interview, the Primer and DesignGurus) |
 | Running every track's plan side by side | About 30 h a week next to a full-time job. The phased calendar replaces it |
 | An interview-day logistics page | Formats (in person or virtual, CoderPad or IDE) sit on each company page. A generic checklist would be filler |
-| An LLD readiness gate | The research sets none. Use the [LLD checklist](#/lld/checklist) |
+| An LLD readiness gate | No trusted source sets one. Use the [LLD checklist](#/lld/checklist) |
 | Watching other people's recorded mocks | Passive, with no pass or fail signal. Real mocks and self-scoring calibrate better |
 
 </details>

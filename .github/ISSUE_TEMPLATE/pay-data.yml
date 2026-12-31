@@ -1,0 +1,26 @@
+name: Pay data update
+description: A salary or level figure is missing or out of date.
+title: "Pay data: "
+labels: ["pay-data"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Company and level
+      placeholder: e.g. Amazon SDE3 (L6), Bengaluru
+    validations:
+      required: true
+  - type: textarea
+    id: figure
+    attributes:
+      label: Figure
+      description: Total compensation (base, stock per year, bonus) and the currency.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source and date
+      description: For example a levels.fyi page. Please don't share private offer letters or anyone's personal details.
+    validations:
+      required: true

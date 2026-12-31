@@ -46,10 +46,11 @@ Themes only. Practise the pattern, not the exact problem.
 - **Default:** the policy, in one line ([Source, Mon YYYY](https://example.com) {H}).
 - **For you:** only where the level changes the advice.
 
-## India and London {#location}
+## Location notes {#location}
 
 - **India:** offices and any loop differences ([Source, Mon YYYY](https://example.com) {H}).
-- **London:** offices and any loop differences.
+- **UK (London):** offices and any loop differences.
+- **US:** only where a source shows a difference.
 
 ## Timeline {#timeline}
 
@@ -63,6 +64,6 @@ Themes only. Practise the pattern, not the exact problem.
 
 <div data-widget="recruiter"></div>
 
-## From your doc {#from-doc}
+## Practice links {#from-doc}
 
-One line pointing to where your notes on this company live (rule 3).
+One line pointing to the shared resources most useful for this company (rule 3).

@@ -1,5 +1,5 @@
 > [!INTERVIEW]
-> - **Where it shows up:** every target reportedly runs a behavioral, values or hiring-manager round. At senior level it sets your level as well as hire or no-hire ([at your targets](#/behavioral/at-your-targets)).
+> - **Where it shows up:** every company covered reportedly runs a behavioral, values or hiring-manager round. At senior level it sets your level as well as hire or no-hire ([company table](#/behavioral/at-your-targets)).
 > - **The signal:** team-wide scope, what *you* did, numbers, and an honest learning. A polished story at mid-level scope gets you down-levelled.
 
 > [!JOB]
@@ -14,7 +14,7 @@
 > - **Have 1-2 past projects you can whiteboard.** Google's G&L pilot adds a design discussion of your past work; Uber (L5A), Databricks, Rippling and Harness deep-dive one too ([table](#/behavioral/at-your-targets)).
 > - **Prepare "How do you use AI at work, and how do you check it?"** It is a reported theme at Uber and Microsoft ([answer skeleton](#/behavioral/ai-at-work)).
 
-## The behavioral round at your targets {#at-your-targets}
+## The behavioral round at the companies covered {#at-your-targets}
 
 | Company | Round, who runs it, length | Emphasise | Sources |
 |---|---|---|---|
@@ -249,7 +249,7 @@ The technical side (evals, failure modes, data security) is on [AI aptitude](#/a
 > [!SCRIPT] Why leaving (still employed)
 > I've had a great run at [company], leading [X]. I'm looking for [larger-scale systems / a specific domain] that isn't available there.
 
-> [!SCRIPT] Why a large company now (your situation) {ours}
+> [!SCRIPT] Why a large company now (if you're moving from a startup) {ours}
 > I want to own critical systems at real scale, with the engineering rigour and depth of senior peers that come with it. [One example of the scale you mean at this company.]
 
 Frame the move as scale and rigour, never as wanting stability or escaping burnout.
@@ -306,7 +306,7 @@ No book needed. If two or more mocks say "not senior enough", see Huynh's 2026 b
 
 | Question | Positions | Our call |
 |---|---|---|
-| How many stories | Naor: brainstorm 20-30, keep 8-10 strong (6-10 in his FAQ). Our research said 8-12, so no story repeats in a loop. TIH and Huynh give no number | 8-12 cards from a 20-30 brainstorm, at least 6 of them strong; the plan's tasks build 12 |
+| How many stories | Naor: brainstorm 20-30, keep 8-10 strong (6-10 in his FAQ). This page uses 8-12, so no story repeats in a loop. TIH and Huynh give no number | 8-12 cards from a 20-30 brainstorm, at least 6 of them strong; the plan's tasks build 12 |
 | Does every loop have a behavioral round? | Google: some candidates get no G&L (interviewing.io guide). Microsoft AA: optional and "a positive sign" ([Hello Interview, checked Dec 2026](https://www.hellointerview.com/guides/microsoft/senior) {M}) vs everyone gets one ([Raymond Chen, Microsoft DevBlogs, 2023](https://devblogs.microsoft.com/oldnewthing/20231017-00/?p=108897) {M} {outdated}) | Prepare as if you'll get one, and ask the recruiter |
 
 <details class="more"><summary>Considered and left out (12)</summary>

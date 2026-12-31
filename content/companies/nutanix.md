@@ -70,9 +70,9 @@ Source: [Glassdoor, read Dec 2026](https://www.glassdoor.com/Interview/Nutanix-I
 ## Nutanix AI-tool policy {#ai}
 
 - **Not published, and no AI-allowed rounds reported** (rechecked Dec 2026, including the Aug 2026 senior report). Assume no AI and confirm with the recruiter {ours}.
-- Every target side by side: [AI policy at your targets](#/ai/policy).
+- Every company side by side: [AI policy](#/ai/policy).
 
-## Nutanix in India and London {#location}
+## Nutanix location notes {#location}
 
 - **The loop above is effectively the India loop:** most reports come from Bengaluru and Pune.
 - **UK:** the only UK engineering postings are junior roles in Cambridge (Junior Rust Engineer, Junior Software Engineer, virtualisation and systems). No senior UK roles or London loop reports were found ([Nutanix careers, read Dec 2026](https://jobs.jobvite.com/nutanix) {H}).
@@ -90,9 +90,9 @@ Source: [Glassdoor, read Dec 2026](https://www.glassdoor.com/Interview/Nutanix-I
 
 <div data-widget="recruiter"></div>
 
-## Nutanix notes from your doc {#from-doc}
+## Nutanix practice links {#from-doc}
 
-Nutanix is on your target list {doc}. Your doc's Striver sheet, AtCoder DP and Dijkstra note live on [Coding](#/coding/resources), Jordan has no life and Hello Interview on [System design](#/system-design/resources), and your negotiation rules on [Compensation](#/compensation/rules).
+Striver's sheet, AtCoder DP and the Dijkstra note live on [Coding](#/coding/resources), Jordan has no life and Hello Interview on [System design](#/system-design/resources), and negotiation rules on [Compensation](#/compensation/rules).
 
 <details class="more"><summary>Considered and left out (5)</summary>
 

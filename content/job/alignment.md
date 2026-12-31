@@ -67,7 +67,7 @@ Books B14, before your first decision request.
 | Design doc and ADR templates | Their one home is [Design docs](#/design-docs). Only the decision header stays here |
 | RACI and RAPID | One decision-roles framework is enough, and DACI is used |
 | Atlassian's claim that DACI gives 25% higher success (citing McKinsey) | Not verified against McKinsey |
-| Amazon PR/FAQ and six-page narratives | A product-launch tool rarely written by senior engineers at your targets. The design doc covers the need |
-| Bezos's "Type 1 / Type 2" labels via Business Insider India | The site was unreachable on 2026-12-30. The 2016 letter makes the same point as two-way doors |
+| Amazon PR/FAQ and six-page narratives | A product-launch tool rarely written by senior engineers at the companies covered. The design doc covers the need |
+| Bezos's "Type 1 / Type 2" labels via Business Insider India | The 2016 letter makes the same point as two-way doors |
 
 </details>

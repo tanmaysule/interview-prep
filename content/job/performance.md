@@ -1,5 +1,5 @@
 > [!INTERVIEW]
-> - **[Databricks](#/databricks)' System Programming round** expects rough hardware costs, e.g. how long an SSD write takes ([LLD targets](#/lld/targets)).
+> - **[Databricks](#/databricks)' System Programming round** expects rough hardware costs, e.g. how long an SSD write takes ([LLD by company](#/lld/targets)).
 > - **[Cloudflare](#/cloudflare) and [Stripe](#/stripe) run debugging rounds.** The loop is the same as below: hypothesis, measure, smallest fix {ours}.
 > - **Latency numbers to know** are on [Estimation numbers](#/system-design/numbers). For a "slow Linux box" question ([Nutanix](#/nutanix) asks them), answer with the USE step below ([CS fundamentals](#/system-design/cs-fundamentals)).
 

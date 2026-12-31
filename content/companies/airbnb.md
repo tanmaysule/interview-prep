@@ -62,7 +62,7 @@ Themes only. Practise the pattern, not the exact problem.
 - **Default:** Airbnb has published no candidate AI policy. Live coding is reported without AI, and the OA is proctored with AI banned. Some US onsites may include an "AI coding interview" of unknown format ([Educative, Dec 2026](https://www.educative.io/interview/companies/airbnb/software-engineer) {L}).
 - **For you:** prepare the loop without AI and ask about each round ([AI policy](#/ai/policy)) {ours}.
 
-## Airbnb in India and London {#location}
+## Airbnb location notes {#location}
 
 - **India:** 2026 Bangalore postings covered senior and staff roles in Trust & Safety, Guest & Host, BizTech (including AI products) and Payments. They had closed by 2026-12-30; check [Airbnb Careers, read Dec 2026](https://careers.airbnb.com/) {H}.
 - **India team size:** small next to Google, Microsoft or Uber, so openings are fewer but less crowded {ours}.
@@ -81,9 +81,9 @@ Themes only. Practise the pattern, not the exact problem.
 
 <div data-widget="recruiter"></div>
 
-## Airbnb notes from your doc {#from-doc}
+## Airbnb practice links {#from-doc}
 
-Airbnb is on your target list {doc}. The hotel-booking design video from your doc is direct practice for Airbnb's reservation and double-booking prompts: [System design resources](#/system-design/resources). Company tag lists: [Coding resources](#/coding/resources).
+The Scaler hotel-booking design video is direct practice for Airbnb's reservation and double-booking prompts: [System design resources](#/system-design/resources). Company tag lists: [Coding resources](#/coding/resources).
 
 <details class="more"><summary>Considered and left out (4)</summary>
 

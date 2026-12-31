@@ -80,7 +80,7 @@ Made-up example of the shape: *Cut p99 checkout latency from 800 ms to 300 ms fo
 | Need | Resource | Why | Fallback |
 |---|---|---|---|
 | Resume format and ATS rules | [Tech Interview Handbook, resume, Dec 2026](https://www.techinterviewhandbook.org/resume/) {M} | Maintained, concrete formatting rules | none |
-| Writing bullets | [Google: How we hire](https://www.google.com/about/careers/applications/how-we-hire/) {H} | The X-Y-Z formula from a target company | [Google resume-writing guide, 2021](https://services.google.com/fh/files/misc/resume-writing-tips-for-veterans-2021.pdf) {H}: if the main page won't load (it renders by script) |
+| Writing bullets | [Google: How we hire](https://www.google.com/about/careers/applications/how-we-hire/) {H} | The X-Y-Z formula, from Google itself | [Google resume-writing guide, 2021](https://services.google.com/fh/files/misc/resume-writing-tips-for-veterans-2021.pdf) {H}: if the main page won't load (it renders by script) |
 | A senior engineer's resume | [Orosz, freeCodeCamp, 2020](https://www.freecodecamp.org/news/how-to-write-a-developer-resume-recruiters-will-read/) {M} | An ex-Uber engineering manager's rules: tailoring, impact first, numbers | none |
 | Asking for referrals | [Aced, referral guide](https://www.aced.io/blog/guide-to-tech-job-employee-referral) {M} | Who to ask and how, in order | none |
 
@@ -95,7 +95,7 @@ Made-up example of the shape: *Cut p99 checkout latency from 800 ms to 300 ms fo
 - **Referral hire-rate statistics** (Standout's ~7x, citing Pinpoint; an INFORMS column's ~60% offer rate): low confidence, mixed with selection bias, and they don't change how you ask.
 - **Orosz's reported two-page remark (Coding Sans interview):** paywalled and unverified; Google's own guide answers the question.
 - **A LinkedIn bullet in the TL;DR:** the hygiene checklist covers it.
-- **"Cold applications rarely work" (Orosz, 2026):** anecdotal quotes, not survey data (expert-plans).
+- **"Cold applications rarely work" (Orosz, 2026):** anecdotal quotes, not survey data.
 - **Referral bonuses as a reason the referrer benefits:** true at many big companies, but it doesn't change how you ask.
 
 </details>

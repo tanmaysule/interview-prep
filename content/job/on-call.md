@@ -41,7 +41,7 @@ Google's SRE limits, published in 2016 ([SRE book: being on-call](https://sre.go
 - **Load:** at most 2 incidents per 12-hour shift.
 - **Cost:** about 6 hours per incident, including the postmortem.
 
-Use these numbers when you push back on an overloaded rotation. On-call load and pay at your target companies aren't public, so ask during team matching ([Team matching](#/hiring/team-matching)) {ours}.
+Use these numbers when you push back on an overloaded rotation. On-call load and pay for specific companies and teams aren't public, so ask during team matching ([Team matching](#/hiring/team-matching)) {ours}.
 
 ## Practices {#practices}
 
@@ -85,6 +85,6 @@ Before your first shift on a new team. Each item comes from a page on this shelf
 
 | Item | Why it's out |
 |---|---|
-| SRE book ch. 12, Effective Troubleshooting | Suggested as an optional add, but not yet summarised or checked in the research. The method on [Performance debugging](#/performance/practices) covers slow services |
+| SRE book ch. 12, Effective Troubleshooting | Suggested as an optional add, but not yet summarised or checked against public sources. The method on [Performance debugging](#/performance/practices) covers slow services |
 
 </details>

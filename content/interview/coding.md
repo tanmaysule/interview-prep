@@ -1,5 +1,5 @@
 > [!INTERVIEW]
-> - **Where it counts:** all 13 targets. Google, Meta, Uber, Microsoft, Nutanix, Rubrik and Harness run classic LeetCode-style rounds; Stripe, Rippling, Apple and Cloudflare lean practical; Airbnb and Databricks mix both ([table](#/coding/at-your-targets)).
+> - **Where it counts:** all 13 companies covered. Google, Meta, Uber, Microsoft, Nutanix, Rubrik and Harness run classic LeetCode-style rounds; Stripe, Rippling, Apple and Cloudflare lean practical; Airbnb and Databricks mix both ([table](#/coding/at-your-targets)).
 > - **The signal:** how you work. Reach the optimal idea alone, write clean code, test it yourself, state complexity precisely, handle follow-ups ([senior bar](#/coding/senior-bar)).
 > - **Keep it in its lane:** DSA mustn't eat the system design and behavioral blocks. Candidates who prep only algorithms get rejected or down-levelled in onsite design ([Lerner, interviewing.io, read Dec 2026](https://interviewing.io/blog/its-ok-to-postpone-your-interviews-if-youre-not-ready) {H}). Hours: [Study plan](#/study-plan/tracks).
 
@@ -13,10 +13,10 @@
 > - "Design a small class with state, then extend it" is the largest single question type: 24.2% of 2,818 reported questions, and 41.8% at Databricks ([PracHub, Aug 2026](https://prachub.com/resources/most-common-coding-interview-patterns-by-company-analysis-of-prachub-question-data) {M} {vendor}).
 > - Medium is the core. Expect follow-ups at Google, two Mediums per round at Meta, and Hard-leaning problems at Databricks, Airbnb and Uber.
 > - Google L5 candidates must reach the optimal solution without guidance; L4 may get hints ([DG Learning, May 2026](https://dglearning.substack.com/p/inside-the-google-2026-loop-rounds) {M}).
-> - The path: Striver's 180 → AtCoder DP A–P → liquidslr company lists → stateful-class problems → mocks. About 10 weeks at 12 hours a week ([plan](#/coding/plan)).
+> - The path: Striver's 180 → AtCoder DP A–P → liquidslr company lists → stateful-class problems → mocks. About 10 weeks at 12 hours a week; the Study plan fits it beside the other tracks at 6-11 h a week ([plan](#/coding/plan)).
 > - Stuck in a round: run [MIKE](#/coding/when-stuck). Stuck in practice for 25 minutes: read the solution, then redo it from scratch 2 days later.
 
-## The coding round at your targets {#at-your-targets}
+## The coding round at the companies covered {#at-your-targets}
 
 | Company | Coding rounds at senior level | Style | DSA weight | Drill first |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ After every solved problem, write down 2 of these and solve at least one {ours}:
 
 | Follow-up | Example move |
 |---|---|
-| Change a constraint | Huge weights: index by value (AtCoder E). A time limit: state becomes (node, time) (your LC 1928 note) |
+| Change a constraint | Huge weights: index by value (AtCoder E). A time limit: state becomes (node, time) (the [LC 1928 note](#/coding/note-dijkstra)) |
 | Generalise a parameter | 2 steps to k (AtCoder B); one transaction to k |
 | Many queries | Prefix sums, sparse table or Fenwick tree |
 | Updates arrive | Fenwick or segment tree, ordered map; union-find online |
@@ -119,11 +119,11 @@ After every solved problem, write down 2 of these and solve at least one {ours}:
 - Every 10 problems, do one disguised problem: reword a known problem's story yourself, or take one from a company list {ours}.
 - **DP at Google:** 2021 Blind posters disagreed on whether DP is discouraged; several got DP ([Blind, Feb 2021](https://www.teamblind.com/post/how-often-does-google-ask-dp-lc-hard-for-l5-candidates-snprobc5) {L} {outdated}). Learn core DP and AtCoder A–P, but don't add weeks of exotic DP for Google.
 
-## Your algorithm notes {#your-notes}
+## Worked notes: DP and graphs {#your-notes}
 
 ### DP by state machine {#note-state-machine}
 
-- [ ] [Best Time to Buy and Sell Stock with Cooldown: state-machine solution](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/solutions/75928/share-my-dp-solution-by-state-machine-thinking) {H} {doc} {id:dsa-stock-cooldown}
+- [ ] [Best Time to Buy and Sell Stock with Cooldown: state-machine solution](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/solutions/75928/share-my-dp-solution-by-state-machine-thinking) {H} {id:dsa-stock-cooldown}
 
 When each step leaves you in one of a few named states (holding, sold, resting), keep one DP variable per state and one transition per arrow. Space is O(1).
 
@@ -132,7 +132,7 @@ When each step leaves you in one of a few named states (holding, sold, resting),
 
 ### 0/1 knapsack in disguise {#note-knapsack}
 
-- [ ] [Painting the Walls](https://leetcode.com/problems/painting-the-walls/description/) {H} {doc} {id:dsa-painting-the-walls}
+- [ ] [Painting the Walls](https://leetcode.com/problems/painting-the-walls/description/) {H} {id:dsa-painting-the-walls}
 
 Paying for wall i costs cost[i] and covers time[i] + 1 walls (that wall plus those the free painter finishes meanwhile). You need coverage of at least n at minimum cost: a 0/1 knapsack where capacity is walls covered, capped at n.
 
@@ -141,7 +141,7 @@ Paying for wall i costs cost[i] and covers time[i] + 1 walls (that wall plus tho
 
 ### Dijkstra with an extra constraint {#note-dijkstra}
 
-- [ ] [Minimum Cost to Reach Destination in Time](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/description/) {H} {doc} {id:dsa-min-cost-in-time}
+- [ ] [Minimum Cost to Reach Destination in Time](https://leetcode.com/problems/minimum-cost-to-reach-destination-in-time/description/) {H} {id:dsa-min-cost-in-time}
 
 It's in the 2025 all-time tag lists for Databricks and Airbnb ([Databricks CSV](https://github.com/liquidslr/leetcode-company-wise-problems/blob/main/Databricks/5.%20All.csv) {M}; [Airbnb CSV](https://github.com/liquidslr/leetcode-company-wise-problems/blob/main/Airbnb/5.%20All.csv) {M}). You minimise the fee under a time limit.
 
@@ -151,7 +151,7 @@ It's in the 2025 all-time tag lists for Databricks and Airbnb ([Databricks CSV](
 
 ### Sliding-window min and max with two deques {#note-two-deques}
 
-- [ ] [Longest Continuous Subarray With Absolute Diff ≤ Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/description/) {H} {doc} {id:dsa-abs-diff-limit}
+- [ ] [Longest Continuous Subarray With Absolute Diff ≤ Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/description/) {H} {id:dsa-abs-diff-limit}
 
 - Keep one deque of indices with decreasing values (front = window max) and one with increasing values (front = window min).
 - When max − min exceeds the limit, move the left edge and drop expired indices from the deque fronts.
@@ -159,7 +159,7 @@ It's in the 2025 all-time tag lists for Databricks and Airbnb ([Databricks CSV](
 
 ## AtCoder DP for Google-style variations {#atcoder-dp}
 
-[AtCoder Educational DP Contest, tasks A–Z](https://atcoder.jp/contests/dp/tasks) {H} {doc}: 26 problems from January 2019, one per classic DP type. They aren't sorted by difficulty, and the contest page recommends fast languages such as C++ or Java ([contest page](https://atcoder.jp/contests/dp) {H}).
+[AtCoder Educational DP Contest, tasks A–Z](https://atcoder.jp/contests/dp/tasks) {H}: 26 problems from January 2019, one per classic DP type. They aren't sorted by difficulty, and the contest page recommends fast languages such as C++ or Java ([contest page](https://atcoder.jp/contests/dp) {H}).
 
 Why it helps at Google {ours}: each task is one clean DP type, and Google's twists move a known problem into another type.
 
@@ -169,7 +169,7 @@ Why it helps at Google {ours}: each task is one clean DP type, and Google's twis
 | Task | DP type |
 |---|---|
 | A Frog 1, B Frog 2 | 1D linear. B generalises A to k steps, a typical follow-up |
-| C Vacation | State machine (pairs with your LC 309 note) |
+| C Vacation | State machine (pairs with the [LC 309 note](#/coding/note-state-machine)) |
 | D Knapsack 1, E Knapsack 2 | 0/1 knapsack. E swaps the dimension because weights are huge |
 | F LCS | Two strings, plus reconstructing the string |
 | G Longest Path | DP on a DAG |
@@ -187,7 +187,9 @@ Q–Z are closer to competitive programming. X Tower (exchange-argument sort plu
 
 ## Ten-week plan {#plan}
 
-About 12 hours a week: 1.5 hours on four weekdays plus 6 at the weekend {ours}. Do Striver's 180 modules in this order, not the sheet's. These are calendar weeks 1-10 on the [Study plan](#/study-plan/calendar).
+About 12 hours a week: 1.5 hours on four weekdays plus 6 at the weekend {ours}. Do Striver's 180 modules in this order, not the sheet's.
+
+The [Study plan](#/study-plan/calendar) runs these as calendar weeks 1-10 at 11 h a week, cut to 6-7 h from week 6 (about 10 new problems a week), then adds 4 h a week of re-solves and mocks in weeks 11-16.
 
 | Week | Focus | Milestone |
 |---|---|---|
@@ -197,14 +199,14 @@ About 12 hours a week: 1.5 hours on four weekdays plus 6 at the weekend {ours}. 
 | 4 | Linked lists, trees, BSTs, tries | First mock |
 | 5 | Graphs I: BFS/DFS, grids, multi-source, topological sort, union-find | Union-find and Kahn's algorithm from memory, under 5 min each |
 | 6 | Graphs II: Dijkstra variants ([LC 1928 note](#/coding/note-dijkstra)), 0-1 BFS, state BFS, K-stops. Backtracking | One Dijkstra problem with an extra state dimension |
-| 7 | DP I: 1D, state machine, knapsack, LIS, grid. AtCoder A–H. Your [LC 309](#/coding/note-state-machine) and [Painting the Walls](#/coding/note-knapsack) notes | Draw the state diagram before coding, every time |
+| 7 | DP I: 1D, state machine, knapsack, LIS, grid. AtCoder A–H. The [LC 309](#/coding/note-state-machine) and [Painting the Walls](#/coding/note-knapsack) notes | Draw the state diagram before coding, every time |
 | 8 | DP II: strings, interval, tree, bitmask, DP plus binary search. Bit manipulation. AtCoder I–P | Reconstruct the answer, not just its value, in 2 DP problems |
 | 9 | Stateful classes. liquidslr 3- and 6-month lists for your top 2 companies | 2 mocks; one is "design a class, then extend it" |
 | 10 | Top 25-30 problems for companies 3-4. Follow-up drills. Re-solve weak problems | 3 mocks: one in a plain doc (Google), one with 2 problems in 40 min (Meta) |
 
 **Weekly rhythm**
 
-- 15-20 new problems, about 70% Medium, plus 5 earlier problems re-solved from memory {ours}.
+- 15-20 new problems (about 10 in weeks 6-10 on the Study plan), about 70% Medium, plus 5 earlier problems re-solved from memory {ours}.
 - From week 4, take re-solves and mock problems from mixed topics, so you practise choosing the pattern yourself ([Mamano, Toolkit-X, Dec 2025](https://nilmamano.com/blog/toolkit) {H}; [Tech Interview Handbook, Dec 2026](https://www.techinterviewhandbook.org/coding-interview-study-plan/) {H}).
 - After about 100 Mediums, make the non-Medium problems popular Hards; the data shows correlation, not proof ([Mroczka, interviewing.io, read Dec 2026](https://interviewing.io/blog/how-well-do-leetcode-ratings-predict-interview-performance) {M} {vendor}).
 - One timed mock a week from week 4; 2-3 a week in weeks 9-10. The rest lives on Study plan: [mock count](#/study-plan/mock-plan), [readiness gate](#/study-plan/gates), [postponing](#/study-plan/postpone) and [postmortems](#/study-plan/after-every-mock).
@@ -224,7 +226,7 @@ Know these cold so syntax doesn't cost interview minutes {ours}:
 
 ## Patterns and problems {#patterns}
 
-Tick a problem once you solve it unaided in 25 minutes; (P) means LeetCode Premium. Company names come from the 2025 liquidslr tag lists ([resources](#/coding/resources)); an untagged problem is the pattern's template. Signal lines are our synthesis {ours}, and your own notes' problems are ticked in [Your algorithm notes](#/coding/your-notes).
+Tick a problem once you solve it unaided in 25 minutes; (P) means LeetCode Premium. Company names come from the 2025 liquidslr tag lists ([resources](#/coding/resources)); an untagged problem is the pattern's template. Signal lines are our synthesis {ours}, and the worked notes' problems are ticked in [Worked notes](#/coding/your-notes).
 
 ### Hashing and prefix sums
 
@@ -261,7 +263,7 @@ Tick a problem once you solve it unaided in 25 minutes; (P) means LeetCode Premi
 
 ### Monotonic deque
 
-*Signal:* max or min of a sliding window; DP over a window. Start with your [two-deque note](#/coding/note-two-deques).
+*Signal:* max or min of a sliding window; DP over a window. Start with the [two-deque note](#/coding/note-two-deques).
 
 - [ ] [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) {H} · Nutanix {id:dsa-sliding-window-maximum}
 - [ ] [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) {H} · deque over prefix sums {id:dsa-shortest-subarray-sum-k}
@@ -331,7 +333,7 @@ Tick a problem once you solve it unaided in 25 minutes; (P) means LeetCode Premi
 
 ### Dijkstra and variants
 
-*Signal:* weighted shortest path, minimum effort, cost under a limit. *Follow-up:* put the new constraint in the state. Start with your [LC 1928 note](#/coding/note-dijkstra).
+*Signal:* weighted shortest path, minimum effort, cost under a limit. *Follow-up:* put the new constraint in the state. Start with the [LC 1928 note](#/coding/note-dijkstra).
 
 - [ ] [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) {H} · Stripe, Airbnb {id:dsa-cheapest-flights}
 - [ ] [Path With Minimum Effort](https://leetcode.com/problems/path-with-minimum-effort/) {H} · Nutanix {id:dsa-minimum-effort}
@@ -356,14 +358,14 @@ Tick a problem once you solve it unaided in 25 minutes; (P) means LeetCode Premi
 
 ### DP: state machine
 
-*Signal:* each step leaves you in one of a few named states. Start with your [LC 309 note](#/coding/note-state-machine).
+*Signal:* each step leaves you in one of a few named states. Start with the [LC 309 note](#/coding/note-state-machine).
 
 - [ ] [Best Time to Buy and Sell Stock with Transaction Fee](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/) {H} {id:dsa-stock-fee}
 - [ ] [Best Time to Buy and Sell Stock IV](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/) {H} · state = transactions used × holding {id:dsa-stock-iv}
 
 ### DP: knapsack
 
-*Signal:* each item is used once (or without limit), adds to a budget, and you optimise something else. Start with your [Painting the Walls note](#/coding/note-knapsack).
+*Signal:* each item is used once (or without limit), adds to a budget, and you optimise something else. Start with the [Painting the Walls note](#/coding/note-knapsack).
 
 - [ ] [Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/) {H} {id:dsa-partition-equal-subset}
 - [ ] [Ones and Zeroes](https://leetcode.com/problems/ones-and-zeroes/) {H} · 2D capacity {id:dsa-ones-and-zeroes}
@@ -435,10 +437,10 @@ LRU, LFU and the hit counter are ticked on the [LLD problem set](#/lld/problem-s
 
 | Need | Resource | Why, and how to use it | Fallback |
 |---|---|---|---|
-| Main problem list | [Striver's 180, read Dec 2026](https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems) {H} {doc} | Your P0. 179 problems in 17 pattern modules, heaviest on graphs (29) and DP (19), which suits Google and Uber. Thin on tries, bit manipulation and design classes: the [checklist](#/coding/patterns) fills those | No second list. Grind 75 or NeetCode 150 only as a last "missed a classic?" check, because they overlap heavily |
-| DP types and Google-style variations | AtCoder Educational DP: [link, A–P table and order](#/coding/atcoder-dp) | Your P0. One task per DP type, ideal for constraint-change follow-ups | None needed |
-| Company tag lists | [liquidslr/leetcode-company-wise-problems](https://github.com/liquidslr/leetcode-company-wise-problems) {M} {doc} | Freshest free data (README 1 June 2025, description 20 Oct 2025). Start with the 3- and 6-month CSVs | LeetCode Premium for one month before the loop: live tags beat any snapshot |
-| Older tag lists (history only) | [krishnadey30/LeetCode-Questions-CompanyWise](https://github.com/krishnadey30/LeetCode-Questions-CompanyWise) {M} {doc} (bulk data Aug 2020) · [hxu296/leetcode-company-wise-problems-2022](https://github.com/hxu296/leetcode-company-wise-problems-2022) {M} {doc} (May 2022) | Shows long-running favourites | Don't plan from them |
+| Main problem list | [Striver's 180, read Dec 2026](https://takeuforward.org/interviews/strivers-sde-sheet-top-coding-interview-problems) {H} | P0. 179 problems in 17 pattern modules, heaviest on graphs (29) and DP (19), which suits Google and Uber. Thin on tries, bit manipulation and design classes: the [checklist](#/coding/patterns) fills those | No second list. Grind 75 or NeetCode 150 only as a last "missed a classic?" check, because they overlap heavily |
+| DP types and Google-style variations | AtCoder Educational DP: [link, A–P table and order](#/coding/atcoder-dp) | P0. One task per DP type, ideal for constraint-change follow-ups | None needed |
+| Company tag lists | [liquidslr/leetcode-company-wise-problems](https://github.com/liquidslr/leetcode-company-wise-problems) {M} | Freshest free data (README 1 June 2025, description 20 Oct 2025). Start with the 3- and 6-month CSVs | LeetCode Premium for one month before the loop: live tags beat any snapshot |
+| Older tag lists (history only) | [krishnadey30/LeetCode-Questions-CompanyWise](https://github.com/krishnadey30/LeetCode-Questions-CompanyWise) {M} (bulk data Aug 2020) · [hxu296/leetcode-company-wise-problems-2022](https://github.com/hxu296/leetcode-company-wise-problems-2022) {M} (May 2022) | Shows long-running favourites | Don't plan from them |
 | A walkthrough after 25 minutes stuck | NeetCode videos, via the [NeetCode 250 list](https://neetcode.io/practice/practice/neetcode250) {H} | Pattern-organised videos; watch, then redo the problem 2 days later | Striver's video for the same problem |
 | Getting unstuck: the reasoning | [Mamano, free resources, Aug 2025](https://nilmamano.com/blog/bctci-free-resources) {H} | The boosters diagram and interview checklist behind [MIKE](#/coding/when-stuck) | Books B1, two chapters |
 
@@ -446,7 +448,7 @@ LRU, LFU and the hit counter are ticked on the [LLD problem set](#/lld/problem-s
 
 | Question | Positions | Our call |
 |---|---|---|
-| How long to stay stuck before reading the solution | NeetCode: 15-20 minutes ([lesson, Jul 2026](https://neetcode.io/courses/lessons/how-to-use-neetcode-effectively) {H}). Mroczka and Mamano: try first, no number. Our research: 25 minutes | Keep 25 minutes, then redo from scratch 2 days later. The [readiness gate](#/study-plan/gates) tells you when to stop |
+| How long to stay stuck before reading the solution | NeetCode: 15-20 minutes ([lesson, Jul 2026](https://neetcode.io/courses/lessons/how-to-use-neetcode-effectively) {H}). Mroczka and Mamano: try first, no number. This page: 25 minutes | Keep 25 minutes, then redo from scratch 2 days later. The [readiness gate](#/study-plan/gates) tells you when to stop |
 | When to add Hards | Tech Interview Handbook: only in the final week ([study plan, Dec 2026](https://www.techinterviewhandbook.org/coding-interview-study-plan/) {H}). interviewing.io data: popular Hards after about 100 Mediums ([Mroczka, read Dec 2026](https://interviewing.io/blog/how-well-do-leetcode-ratings-predict-interview-performance) {M} {vendor}) | After about 100 Mediums. Google, Databricks, Airbnb and Uber lean Hard |
 | How many problems | Grind 75, up to 169 ([Grind 75, Dec 2026](https://www.techinterviewhandbook.org/grind75/about) {H}); NeetCode 150 or 250; Striver's 180. interviewing.io data: returns flatten past about 500 ([Mroczka, read Dec 2026](https://interviewing.io/blog/how-well-do-leetcode-ratings-predict-interview-performance) {M} {vendor}) | No count target. One main list plus company lists; track patterns covered |
 

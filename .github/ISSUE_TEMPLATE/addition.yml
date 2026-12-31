@@ -1,0 +1,27 @@
+name: Add or update content
+description: Suggest a company, resource, topic or update that the site should cover.
+title: "Add: "
+labels: ["addition"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change
+      options:
+        - A company to cover
+        - A resource (guide, video, book)
+        - A topic or section
+        - An update to existing content
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What to add or change, and why
+      description: Say which need it serves. The site keeps one best resource per need, so say what it would replace if something already covers it.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link or source

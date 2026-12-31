@@ -10,7 +10,7 @@
 > - **The two-goal strip comes first**, then this TL;DR, with 6 bullets at most.
 > - **Every H2 carries a stable id** such as `{#practices}`, so links survive a rename.
 > - **Every source link carries a badge:** {H} official, {M} trusted secondary, {L} a single report.
-> - **Labels say whose view it is:** {ours}, {vendor}, {doc} and {outdated}.
+> - **Labels say whose view it is:** {ours}, {vendor} and {outdated}.
 > - **Books are named by ID only**, for example Books B2.
 > - **Checklists save on this device**, and scripts have a Copy button.
 
@@ -23,7 +23,6 @@
 | `{L}` | Low: a single report or forum post | [LeetCode Discuss, Google 2026 report](https://leetcode.com/discuss/post/8546037/google-2026-interviews-8-leetcode-proble-6c8a/) {L} |
 | `{ours}` | Our synthesis | Run one framework the same way every time {ours} |
 | `{vendor}` | Vendor data | Experienced engineers did worse than new grads on a first mock ([interviewing.io, Roblox post](https://interviewing.io/blog/roblox-eng-manager-practices-on-interviewingio) {vendor} {M}) |
-| `{doc}` | From your doc | [Example doc link](https://example.com/sample-doc-link) {doc} |
 | `{outdated}` | May be outdated | Safari's 7-day cap on script-written storage ([WebKit blog, Mar 2020](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) {H} {outdated}) |
 
 ## Callouts {#callouts}
@@ -68,7 +67,6 @@ Widgets render from JSON data. Until their module ships, a placeholder shows ins
 | Interview technique | [Hello Interview, delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) {M} | One framework for every design prompt | The System Design Primer, if you prefer text |
 | Coding readiness gate | [NeetCode, how to use NeetCode](https://neetcode.io/courses/lessons/how-to-use-neetcode-effectively) {H} | Unseen Mediums in 20-25 minutes is the gate | None needed |
 | Mock scoring | [Tech Interview Handbook, rubrics](https://www.techinterviewhandbook.org/coding-interview-rubrics/) {H} | Four areas to score after each mock | None needed |
-| Topic map | [Example doc link](https://example.com/sample-doc-link) {doc} | Your own checklist of design topics | None needed |
 | Fundamentals at depth | Books B2, selected chapters | Replication, sharding and transactions, one level down | Kleppmann's free lectures, for infra loops |
 
 ## Page blocks {#blocks}
@@ -81,7 +79,7 @@ Which block each template requires, and what the curation check counts {ours}.
 | TL;DR | Required | Optional | Optional | 6 bullets | Rule 4 |
 | Top tips | None | None | Required | 5 tips | Rule 4 |
 | Experts disagree | Optional | None | None | 3 rows | Rule 4 |
-| Resources | Required | None | None | 8 added, plus `{doc}` links | Rules 1 and 4 |
+| Resources | Required | None | None | 8 rows | Rules 1 and 4 |
 
 ## Experts disagree {#disagree}
 

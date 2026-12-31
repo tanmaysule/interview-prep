@@ -7,7 +7,7 @@
 -->
 > [!INTERVIEW]
 > - What this round decides at senior level, in one line ([Source, Mon YYYY](https://example.com) {M}).
-> - Round length and tool at your targets, in one line.
+> - Round length and tool at the companies covered, in one line.
 
 > [!JOB]
 > - What carries over to daily work. This strip is the one home for the link between the goals.
@@ -17,7 +17,7 @@
 > - **One bold claim per bullet**, then the reason and its source ([Source, Mon YYYY](https://example.com) {H}).
 > - Six bullets at most.
 
-## The round at your targets {#round}
+## The round at the companies covered {#round}
 
 | Company | Level | Rounds | Length and tool | What's different | Source |
 |---|---|---|---|---|---|
@@ -72,6 +72,6 @@
 
 | Item | Why it's out |
 |---|---|
-| A rejected idea | One-line reason (rule 10) |
+| A rejected idea | One-line reason |
 
 </details>

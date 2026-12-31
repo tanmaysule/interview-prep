@@ -124,8 +124,8 @@ function factHTML(f, ref, opts = {}) {
     (opts.slow && f.slow ? '<span class="fact-note"><span class="chip chip-slow">Slow process</span> start it early</span>' : '') + srcHTML(f, ref, opts.label);
 }
 function missing(what) {
-  return '<p class="widget-ph" role="note"><strong>' + esc(what) + '</strong> renders from content/companies.json' +
-    (dataError ? ', which could not load: ' + esc(dataError) : ' (site.json data.companies), which is not set') + '.</p>';
+  return '<p class="widget-ph" role="note"><strong>' + esc(what) + '</strong> renders from the site\u2019s company data' +
+    (dataError ? ', which could not load: ' + esc(dataError) : ', which is not set up') + '.</p>';
 }
 function aiRound(c) {
   const s = statusOf(c, 'ai-coding');
@@ -167,9 +167,9 @@ IP.registerPageEnhancer(({ page, slots }) => {
 /* ================================================================ company page widgets: loop, glance, recruiter */
 function loopWidget(el, ctx) {
   const id = ctx.page && ctx.page.company, c = entry(id);
-  if (!c) { el.innerHTML = entries ? '<p class="widget-ph" role="note">companies.json has no entry for "' + esc(id || ctx.page.id) + '" yet.</p>' : missing('The loop strip'); return; }
+  if (!c) { el.innerHTML = entries ? '<p class="widget-ph" role="note">The site\u2019s company data has no entry for "' + esc(id || ctx.page.id) + '" yet.</p>' : missing('The loop strip'); return; }
   const rounds = Array.isArray(c.rounds) ? c.rounds.filter((r) => r && r.name) : [];
-  if (!rounds.length) { el.innerHTML = '<p class="widget-ph" role="note">companies.json lists no rounds for ' + esc(c.name) + ' yet.</p>'; return; }
+  if (!rounds.length) { el.innerHTML = '<p class="widget-ph" role="note">The site\u2019s company data lists no rounds for ' + esc(c.name) + ' yet.</p>'; return; }
   const items = rounds.map((r) => {
     const meta = [r.len, r.ai ? 'AI round' : ''].filter(Boolean).join(' \u00b7 ');
     const inner = esc(r.name) + (meta ? '<small>' + esc(meta) + '</small>' : '');
@@ -187,11 +187,11 @@ function tracksLine(c) {
   const on = [], dep = [];
   trackOrder().forEach((t) => { const s = statusOf(c, t); if (s === 'on') on.push(trackName(t)); else if (s === 'dep') dep.push(trackName(t)); });
   return '<span class="fact-t"><strong>On:</strong> ' + esc(on.join(', ') || 'none') + '</span>' + (dep.length ? '<span class="fact-t"><strong>Depends:</strong> ' + esc(dep.join(', ')) + '</span>' : '') +
-    '<span class="fact-src">From companies.json tracks; they drive your plan ' + badge('ours') + '</span>';
+    '<span class="fact-src">From the site\u2019s company data; these tracks drive your plan ' + badge('ours') + '</span>';
 }
 function glanceWidget(el, ctx) {
   const id = ctx.page && ctx.page.company, c = entry(id);
-  if (!c) { el.innerHTML = entries ? '<p class="widget-ph" role="note">companies.json has no entry for "' + esc(id || ctx.page.id) + '" yet.</p>' : missing('At a glance'); return; }
+  if (!c) { el.innerHTML = entries ? '<p class="widget-ph" role="note">The site\u2019s company data has no entry for "' + esc(id || ctx.page.id) + '" yet.</p>' : missing('At a glance'); return; }
   const ref = refDate(c);
   const row = (k, html) => '<tr><th scope="row">' + esc(k) + '</th><td>' + html + '</td></tr>';
   const rows = FACTS.map((k) => row(FACT_NAME[k], factHTML(c[k], ref, { note: k === 'level', slow: k === 'timeline', label: c.name + ': ' + FACT_NAME[k].toLowerCase() }))).join('') +
@@ -199,12 +199,12 @@ function glanceWidget(el, ctx) {
     row('Tracks it tests', tracksLine(c));
   el.classList.add('co-widget');
   el.innerHTML = '<div class="table-wrap" role="region" aria-label="Table: ' + esc(c.name) + ' at a glance" tabindex="0"><table class="co-glance"><thead><tr><th scope="col">Fact</th><th scope="col">What we know</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="widget-foot">From companies.json, checked ' + esc(ref) + '. Facts dated more than 18 months earlier are marked \u201cmay be outdated\u201d automatically. Every company side by side: <a href="#/companies">Overview and compare</a>.</p>';
+    '<p class="widget-foot">From the site\u2019s company data, checked ' + esc(ref) + '. Facts dated more than 18 months earlier are marked \u201cmay be outdated\u201d automatically. Every company side by side: <a href="#/companies">Overview and compare</a>.</p>';
 }
 
 function recruiterWidget(el, ctx) {
   const id = ctx.page && ctx.page.company, c = entry(id);
-  if (!c) { el.innerHTML = entries ? '<p class="widget-ph" role="note">companies.json has no entry for "' + esc(id || ctx.page.id) + '" yet.</p>' : missing('Recruiter answers'); return; }
+  if (!c) { el.innerHTML = entries ? '<p class="widget-ph" role="note">The site\u2019s company data has no entry for "' + esc(id || ctx.page.id) + '" yet.</p>' : missing('Recruiter answers'); return; }
   const asks = Array.isArray(c.ask) ? c.ask.filter((q) => typeof q === 'string' && q.trim()) : [];
   const saved = IP.store.recruiter[c.id] || {};
   const field = (q, i, orphan) => '<div class="rec-q"><label for="rec-' + esc(c.id) + '-' + (orphan ? 'old-' : '') + i + '">' + esc(q) + '</label>' +
@@ -213,7 +213,7 @@ function recruiterWidget(el, ctx) {
   el.classList.add('co-widget');
   el.innerHTML = '<p class="widget-foot">Ask in writing, then paste each answer here. Saved in this browser only, so export from Settings after big sessions.</p>' +
     asks.map((q, i) => field(q, i, false)).join('') +
-    (orphans.length ? '<details class="more rec-old"><summary>Earlier answers (' + orphans.length + ')</summary><div class="rec-old-body"><p class="small muted">Their questions have since been reworded in companies.json.</p>' + orphans.map((q, i) => field(q, i, true)).join('') + '</div></details>' : '') +
+    (orphans.length ? '<details class="more rec-old"><summary>Earlier answers (' + orphans.length + ')</summary><div class="rec-old-body"><p class="small muted">Their questions have since been reworded in the site\u2019s company data.</p>' + orphans.map((q, i) => field(q, i, true)).join('') + '</div></details>' : '') +
     '<div class="set-row rec-foot"><button class="btn btn-sm" type="button" id="rec-copy-' + esc(c.id) + '" data-rec-copy="' + esc(c.id) + '">Copy the questions</button>' +
     '<span class="small muted" data-rec-status="' + esc(c.id) + '" aria-live="polite">' + esc(recStatus(c)) + '</span></div>';
 }
@@ -258,10 +258,10 @@ function overviewWidget(el) {
     : '<p class="widget-foot">Choose My loops in <button class="link-btn" type="button" data-plan-settings>Settings</button> to highlight your rows and compare them.</p>';
   el.classList.add('co-widget');
   el.innerHTML = toggle +
-    '<div class="table-wrap ov-wrap' + (onlyMine && chosen.length ? ' ov-only' : '') + '" role="region" aria-label="Table: your target companies side by side" tabindex="0"><table class="ov-table"><thead><tr>' +
+    '<div class="table-wrap ov-wrap' + (onlyMine && chosen.length ? ' ov-only' : '') + '" role="region" aria-label="Table: companies covered, side by side" tabindex="0"><table class="ov-table"><thead><tr>' +
     ['Company', 'Senior level', 'Signature round', 'DSA weight', 'AI in interviews', 'Timeline', 'India', 'UK and Europe'].map((h) => '<th scope="col">' + h + '</th>').join('') +
     '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="widget-foot">From companies.json, checked ' + esc(checked) + '. Each fact links its source; facts dated more than 18 months earlier get \u201cmay be outdated\u201d. DSA weight is our reading of each loop\u2019s coding rounds ' + badge('ours') + '. Detail, tips and recruiter questions are on each company page.</p>';
+    '<p class="widget-foot">From the site\u2019s company data, checked ' + esc(checked) + '. Each fact links its source; facts dated more than 18 months earlier get \u201cmay be outdated\u201d. DSA weight is our reading of each loop\u2019s coding rounds ' + badge('ours') + '. Detail, tips and recruiter questions are on each company page.</p>';
 }
 
 /* ================================================================ compare widget */
