@@ -5,7 +5,7 @@
 
 import * as C from './content.js';
 
-const APP_VERSION = '2026-12-31.7';
+const APP_VERSION = '2026-12-31.8';
 const STORE_KEY = 'interview-prep:v1';
 const STORE_V = 1;
 const SITE_URL = 'content/site.json';
@@ -677,11 +677,14 @@ async function viewLint(token) {
 }
 
 /* ---------- TOC scrollspy: marks the section being read in the rail and the "On this page" bar. */
-let spy = null, spySync = null;
+// Safari has no 'scrollend' event: there, a scroll pause of 120 ms stands in for it.
+const HAS_SCROLLEND = 'onscrollend' in window;
+let spy = null, spySync = null, spyOnScroll = null, spyTimer = 0;
 function startSpy(art) {
   if (spy) spy.disconnect();
-  if (spySync) window.removeEventListener('scrollend', spySync);
-  spy = spySync = null;
+  if (spyOnScroll) { window.removeEventListener('scrollend', spyOnScroll); window.removeEventListener('scroll', spyOnScroll); }
+  clearTimeout(spyTimer);
+  spy = spySync = spyOnScroll = null;
   if (!('IntersectionObserver' in window)) return;
   const heads = $$('section[data-sec] > h2, section[data-sec] > h3', art);
   const setActive = (id) => {
@@ -704,7 +707,8 @@ function startSpy(art) {
     for (const h of heads) { if (h.getBoundingClientRect().top <= limit) act = h; else break; }
     setActive(act ? act.id : '');
   };
-  window.addEventListener('scrollend', spySync, { passive: true });
+  spyOnScroll = HAS_SCROLLEND ? spySync : () => { clearTimeout(spyTimer); spyTimer = setTimeout(spySync, 120); };
+  window.addEventListener(HAS_SCROLLEND ? 'scrollend' : 'scroll', spyOnScroll, { passive: true });
 }
 
 /* ================================================================ router */
