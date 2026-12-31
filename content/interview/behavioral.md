@@ -33,7 +33,7 @@
 | [Harness](#/harness) | Official: a project retrospective and a collaboration-and-leadership stage (mentorship for senior). Bengaluru reports: an HM screen first and a final HM round | One past project: decisions, challenges, disagreements, lessons; why Harness | [Harness India candidate guide, checked 2026-12-30](https://www.harness.io/company/careers/india/engineering-candidate-guide) {H}, [Glassdoor, Jan 2026](https://www.glassdoor.com/Interview/Harness-Interview-E1828521-RVW103198971.htm) {L} |
 
 **What this means for you** {ours}:
-1. One story bank covers all 13. Switch the values vocabulary per company with the [mapping matrix](#/behavioral/matrix).
+1. One story bank covers every company. Switch the values vocabulary per company with the [mapping matrix](#/behavioral/matrix).
 2. A whiteboardable past project is needed at Google (pilot), Uber L5A, Databricks, Rippling and Harness. Draw its architecture and list 3 trade-offs and 1 regret.
 3. Ask each recruiter whether a round deep-dives a past project and which rounds are in person ([recruiter script](#/hiring/recruiter-screen)).
 
@@ -322,6 +322,6 @@ No book needed. If two or more mocks say "not senior enough", see Huynh's 2026 b
 - **STAR vs CARL as an "experts disagree" row:** the format table already makes the call.
 - **University of Denver and IEEE Spectrum layoff articles:** same advice as Aced and Formation.
 - **TIH senior page and Hello Interview as separate resource rows:** this page already carries their leadership dimensions and delivery techniques; both stay cited inline.
-- **"Angles to research" table for all 13 companies:** our guesses; company pages carry the engineering-blog line instead.
+- **"Angles to research" table for every company covered:** our guesses; company pages carry the engineering-blog line instead.
 
 </details>

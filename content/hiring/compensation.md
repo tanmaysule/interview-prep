@@ -65,6 +65,8 @@ How the level gets set and how to contest it: [Down-levels](#/compensation/down-
 
 ## Senior pay: India, London, US {#pay}
 
+This section compares senior offers at the original 13 companies. Every level at 170+ companies in Bengaluru and Europe is on [Expected salaries](#/salaries).
+
 - **The numbers:** averages, not medians, of self-reported levels.fyi data, fetched 2026-12-30; a verified email confirms the employer, not the pay ([levels.fyi 2026 report](https://www.levels.fyi/2026) {M}). Refresh before the offer stage.
 - **Rows marked "1st yr"** count only Year-1 stock plus sign-on, so front-loaded companies look bigger. Other rows are average years. Convert with the [4-year method](#/compensation/compare).
 

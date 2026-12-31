@@ -6,12 +6,12 @@
      triggers, Books, archived offer track).
    - Study plan widgets: <div data-widget="tracks">, "calendar" and "gates".
    - "From your plan" on content pages: at most 3 open tasks that link to the page.
-   - Settings: My loops (default all 13), plan start date, status (Preparing or Hired), job start date.
+   - Settings: My loops (default: every company), plan start date, status (Preparing or Hired), job start date.
    - Banners: compress, postpone, export reminder.
    - Lint checks for plan.json: gate and track links, entry shape, track hours.
 
    Company-dependent parts (track selection, booked loops) read content/companies.json through
-   site.json "data.companies". Until that file exists they fall back to the 13 built-in company
+   site.json "data.companies". Until that file exists they fall back to the built-in company
    names, and every track other than DSA, system design, behavioral and recruiters shows "Depends".
    The hooks for the company features live on IP.plan (bottom of this file). */
 

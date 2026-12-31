@@ -1,5 +1,5 @@
 <!--
-  Company page template (FINAL-DESIGN section 5.4), one template for all 13.
+  Company page template (FINAL-DESIGN section 5.4), one template for every company page.
   1. Add the company to content/companies.json first: every fact as {t, s, c, d} (text, source URL, H/M/L, date).
   2. Copy this file to content/companies/COMPANY-ID.md.
   3. Add one line to content/site.json with "group": "Companies" and "company": "COMPANY-ID". Then open #/lint.

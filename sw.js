@@ -5,7 +5,7 @@
    - One versioned cache. Activating a new version deletes every older interview-prep-* cache.
    Bump VERSION whenever this file or the precache list changes. */
 
-const VERSION = '2026-12-31.3';
+const VERSION = '2026-12-31.4';
 const CACHE = 'interview-prep-' + VERSION;
 const PRECACHE = [
   './',

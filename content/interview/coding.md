@@ -1,5 +1,5 @@
 > [!INTERVIEW]
-> - **Where it counts:** all 13 companies covered. Google, Meta, Uber, Microsoft, Nutanix, Rubrik and Harness run classic LeetCode-style rounds; Stripe, Rippling, Apple and Cloudflare lean practical; Airbnb and Databricks mix both ([table](#/coding/at-your-targets)).
+> - **Where it counts:** every company covered. Google, Meta, Uber, Microsoft, Nutanix, Rubrik and Harness run classic LeetCode-style rounds; Stripe, Rippling, Apple and Cloudflare lean practical; Airbnb and Databricks mix both ([table](#/coding/at-your-targets)).
 > - **The signal:** how you work. Reach the optimal idea alone, write clean code, test it yourself, state complexity precisely, handle follow-ups ([senior bar](#/coding/senior-bar)).
 > - **Keep it in its lane:** DSA mustn't eat the system design and behavioral blocks. Candidates who prep only algorithms get rejected or down-levelled in onsite design ([Lerner, interviewing.io, read Dec 2026](https://interviewing.io/blog/its-ok-to-postpone-your-interviews-if-youre-not-ready) {H}). Hours: [Study plan](#/study-plan/tracks).
 

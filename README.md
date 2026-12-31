@@ -42,7 +42,7 @@ assets/lint.js         lazy: the curation check (#/lint)
 assets/icons/          icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
 content/site.json      the manifest (contract below)
 content/plan.json      phases, track hours, tasks, gates, first 90 days, habits, triggers
-content/companies.json comparable facts for the 13 companies (shape under "Add a company")
+content/companies.json comparable facts for every company with a guide (shape under "Add a company")
 content/_dev/sample.md dev-only page that exercises every convention (hidden unless ?dev=1)
                        keep its "dev-sample" entry in site.json: automated tests open ?dev=1#/dev-sample
 content/interview/_template.md, content/companies/_template.md, content/job/_template.md
@@ -215,7 +215,7 @@ Listed in `site.json` `modules`. It reads `content/plan.json` through `data.plan
 - **Weeks:** week 0 (diagnosis) starts on `planStart`, and week n starts 7n days later. Day 1 is `jobStart`.
 - **Saved state:** done tasks and done first-90 steps go in `tasks` as `id: date`. Gates are `id: true`, habits are `id: last-done date`, and booked loops are `{company, stage, date, asked}`. An empty `loops` means all companies.
 - **Links:** a task links to `page/section`. If the page isn't in `site.json`, the row shows no link. If the section is missing, following the link opens the page instead. `#/lint` reports both.
-- **Company data:** tracks come from `companies.json` (`data.companies`). Without it, the 13 built-in names are used: coding, system design, behavioral and recruiters are On, and every other track is Depends.
+- **Company data:** tracks come from `companies.json` (`data.companies`). Without it, the 13 built-in names from the first edition are used: coding, system design, behavioral and recruiters are On, and every other track is Depends.
 - **Gates:** a gate shows when a loop in My loops tests its track. The AI gate needs a loop whose AI track is On; a Depends AI track keeps the AI tasks but hides the gate, with a note to ask the recruiter. The postpone banner counts the gates for the booked loop's company, and the compress banner names the tracks that company doesn't test.
 
 Hooks on `IP.plan`, for the company features:

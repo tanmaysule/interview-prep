@@ -15,7 +15,7 @@
 ## How this site is curated {#how-we-curate}
 
 - **Who it's for:** engineers preparing for senior roles at large tech companies, roughly Google L5 or Meta E5.
-- **Scope:** 13 large companies, with location notes for India, the UK and the US where sources exist.
+- **Scope:** full guides for 23 large companies; [every company that pays well and hires in Bengaluru](#/bengaluru); [expected salaries](#/salaries) by level in Bengaluru and Europe; and [relocating to Europe](#/europe-relocation). Location notes cover India, the UK and the US where sources exist.
 - **How sources are rated:** each source carries a confidence badge (H, M or L). Labels mark our synthesis, vendor data and facts that may be outdated. Each need gets one best resource.
 - **Freshness:** every page shows the date it was last checked.
 - **Mistakes:** report them via [GitHub issues](https://github.com/tanmaysule/interview-prep/issues) {H}.

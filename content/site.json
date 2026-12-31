@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31.1",
+  "version": "2026-12-31.2",
   "repo": "tanmaysule/interview-prep",
   "branch": "main",
   "modules": [
@@ -93,12 +93,39 @@
       "checked": "2026-12-31"
     },
     {
+      "id": "salaries",
+      "title": "Expected salaries",
+      "shelf": "interview",
+      "group": "Getting hired",
+      "goal": "interview",
+      "file": "content/hiring/salaries.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "europe-relocation",
+      "title": "Relocating to Europe",
+      "shelf": "interview",
+      "group": "Getting hired",
+      "goal": "interview",
+      "file": "content/hiring/europe.md",
+      "checked": "2026-12-31"
+    },
+    {
       "id": "companies",
       "title": "Overview and compare",
       "shelf": "interview",
       "group": "Companies",
       "goal": "interview",
       "file": "content/companies/overview.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "bengaluru",
+      "title": "Hiring in Bengaluru",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "file": "content/companies/bengaluru.md",
       "checked": "2026-12-31"
     },
     {
@@ -229,6 +256,106 @@
       "goal": "interview",
       "company": "harness",
       "file": "content/companies/harness.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "amazon",
+      "title": "Amazon",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "amazon",
+      "file": "content/companies/amazon.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "atlassian",
+      "title": "Atlassian",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "atlassian",
+      "file": "content/companies/atlassian.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "linkedin",
+      "file": "content/companies/linkedin.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "salesforce",
+      "title": "Salesforce",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "salesforce",
+      "file": "content/companies/salesforce.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "flipkart",
+      "title": "Flipkart",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "flipkart",
+      "file": "content/companies/flipkart.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "adobe",
+      "title": "Adobe",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "adobe",
+      "file": "content/companies/adobe.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "phonepe",
+      "title": "PhonePe",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "phonepe",
+      "file": "content/companies/phonepe.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "nvidia",
+      "title": "NVIDIA",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "nvidia",
+      "file": "content/companies/nvidia.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "intuit",
+      "title": "Intuit",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "intuit",
+      "file": "content/companies/intuit.md",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "oracle",
+      "title": "Oracle (OCI)",
+      "shelf": "interview",
+      "group": "Companies",
+      "goal": "interview",
+      "company": "oracle",
+      "file": "content/companies/oracle.md",
       "checked": "2026-12-31"
     },
     {
@@ -460,6 +587,21 @@
   ],
   "situations": [
     {
+      "t": "Which companies pay well and are hiring in Bengaluru?",
+      "href": "#/bengaluru",
+      "goal": "interview"
+    },
+    {
+      "t": "What does each level pay at a company?",
+      "href": "#/salaries",
+      "goal": "interview"
+    },
+    {
+      "t": "I want a European employer to relocate me",
+      "href": "#/europe-relocation",
+      "goal": "interview"
+    },
+    {
       "t": "I have a system design round this week",
       "href": "#/system-design/framework",
       "goal": "interview"
@@ -480,13 +622,8 @@
       "goal": "interview"
     },
     {
-      "t": "I need a quick capacity estimate for a design doc",
-      "href": "#/system-design/numbers",
-      "goal": "job"
-    },
-    {
-      "t": "I'm reviewing a teammate's class design",
-      "href": "#/lld/rubric",
+      "t": "I just got my first mentee",
+      "href": "#/mentoring/modes",
       "goal": "job"
     },
     {
@@ -495,8 +632,13 @@
       "goal": "job"
     },
     {
-      "t": "I just got my first mentee",
-      "href": "#/mentoring/modes",
+      "t": "I need a quick capacity estimate for a design doc",
+      "href": "#/system-design/numbers",
+      "goal": "job"
+    },
+    {
+      "t": "I'm reviewing a teammate's class design",
+      "href": "#/lld/rubric",
       "goal": "job"
     }
   ],
@@ -510,6 +652,11 @@
       "date": "2026-12-31",
       "text": "Public edition: personal notes removed, an About section and disclaimers added, book chapters verified, and study-plan hours rebalanced.",
       "replaces": "the first edition's personal notes, launch-day changelog and review counts"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Bengaluru and salaries: 10 new company guides (Amazon, Atlassian, LinkedIn, Salesforce, Flipkart, Adobe, PhonePe, NVIDIA, Intuit, Oracle), Hiring in Bengaluru (every company that pays well and is hiring there), Expected salaries by level, and Relocating to Europe.",
+      "replaces": "the 13-company scope of the first edition"
     }
   ]
 }

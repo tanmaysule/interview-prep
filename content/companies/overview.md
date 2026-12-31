@@ -8,18 +8,18 @@
 > - **Practical rounds preview the work:** debugging an unfamiliar repo or extending an app is also what your first weeks look like, so those drills count twice {ours}.
 
 > [!TLDR]
-> - **Do the shared core once.** Coding, system design, behavioral and recruiter prep apply at all 13 companies covered; Compare shows what each extra loop adds {ours}.
+> - **Do the shared core once.** Coding, system design, behavioral and recruiter prep apply at every company covered; Compare shows what each extra loop adds {ours}.
 > - **Every company has one round you won't see elsewhere:** the Signature round column. Prepare it after the shared core, from that company's page {ours}.
 > - **The biggest shared extras are concurrency and practical coding.** Concurrency is On at Uber, Databricks, Rubrik and Nutanix; practical rounds at Stripe, Airbnb, Cloudflare and Rubrik ([patterns](#/companies/patterns)) {ours}.
 > - **Start the slow processes first.** Google, Meta, Apple, Databricks, Cloudflare and Harness are marked slow; Rippling can take from a day to about two weeks ([dev.to, Dec 2026](https://dev.to/kevin2023code/rippling-interview-process-questions-263d) {M}). How to time offers: [Timing](#/compensation/timing).
 > - **AI rounds are uneven:** On at Meta, Stripe, Rippling and Harness, Depends at seven more, none reported at Rubrik and Nutanix {ours}. Detail: [AI policy](#/ai/policy).
 > - **Ask every recruiter the same questions in writing,** then save the answers on each company page ([script](#/hiring/recruiter-screen)).
 
-## The 13 companies covered, side by side {#table}
+## Companies covered, side by side {#table}
 
 <div data-widget="overview"></div>
 
-Pay has one home, [Compensation](#/compensation/pay). Rows in My loops are highlighted; set My loops in Settings or with "In My loops" on a company page.
+Pay by level is on [Expected salaries](#/salaries), and senior pay in India, London and the US on [Compensation](#/compensation/pay). Every company that pays well and hires in Bengaluru is on [Hiring in Bengaluru](#/bengaluru). Rows in My loops are highlighted; set My loops in Settings or with "In My loops" on a company page.
 
 ## Compare your loops {#compare}
 

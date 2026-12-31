@@ -383,5 +383,303 @@
       "Will there be HLD and project-retrospective rounds, or LLD only?",
       "Are any rounds in the office?"
     ]
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "checked": "2026-12-31",
+    "level": {"t": "SDE III (L6)", "note": "SDE II is L5, so a senior engineer can be offered SDE II; reports say Amazon down-levels often", "s": "https://dglearning.substack.com/p/inside-the-amazon-2026-loop-rounds", "c": "L", "d": "2026-05"},
+    "signature": {"t": "Leadership Principles in every round, plus a Bar Raiser with a veto", "s": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-iii", "c": "H", "d": "2026-12-31"},
+    "ai": {"t": "Online assessment: a built-in AI assistant only. Live interviews: GenAI tools banned unless the recruiter permits", "s": "https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon", "c": "M", "d": "2026-01-22"},
+    "timeline": {"t": "~4-8 weeks, plus team matching", "slow": false, "s": "https://www.hellointerview.com/guides/amazon/l6", "c": "M", "d": "2026"},
+    "inperson": {"t": "Loop usually virtual (reported); no official statement on an in-person step", "s": "https://www.hellointerview.com/guides/amazon/l6", "c": "M", "d": "2026"},
+    "india": {"t": "Large Bengaluru base: ~110 open software roles on amazon.jobs (all India offices, our feed check), a new 7,000-seat campus opened Feb 2026 (reported); L6 average total comp about INR 1.34 Cr", "s": "https://www.levels.fyi/companies/amazon/salaries/software-engineer/locations/greater-bengaluru", "c": "M", "d": "2026-12-29"},
+    "ukeu": {"t": "Open roles cluster in Dublin, London, Berlin and Zurich (our feed check: 85 EU/UK roles); mostly relocation-only; same loop assumed", "s": "https://www.amazon.jobs/en/search?base_query=software+development+engineer", "c": "L", "d": "2026-12-31"},
+    "dsa": "high",
+    "tracks": ["dsa", "sd", "lld?", "behavioral", "ai-coding?", "negotiation"],
+    "rounds": [
+      {"name": "Online assessment (often skipped at L6)", "len": "varies", "ai": true, "teach": "ai/ai-coding"},
+      {"name": "Technical phone screen", "len": "45-60 min", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Coding 1 (plus LP questions)", "len": "55 min", "ai": false, "teach": "coding/patterns"},
+      {"name": "Coding 2 (plus LP questions)", "len": "55 min", "ai": false, "teach": "coding/senior-bar"},
+      {"name": "System design", "len": "55 min", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "OOD or project deep dive (team's choice)", "len": "55 min", "ai": false, "teach": "lld/whiteboard-ood"},
+      {"name": "Bar Raiser (Leadership Principles)", "len": "55 min", "ai": false, "teach": "behavioral/format"}
+    ],
+    "ask": [
+      "Is the role SDE III (L6), and can you confirm it in writing before the loop?",
+      "Which team and org is this for (AWS or retail)? The system design topic usually follows the team",
+      "Is the fifth round OOD or a project deep dive, and which Leadership Principles does each interviewer cover?",
+      "Do I skip the online assessment, and does any round provide an AI assistant?",
+      "How long does team matching take after a positive debrief?"
+    ]
+  },
+  {
+    "id": "atlassian",
+    "name": "Atlassian",
+    "checked": "2026-12-31",
+    "level": {"t": "P50", "note": "Senior Engineer. P60 is called Principal but covers what Google and Meta call Staff; levels are written P5/P6 or P50/P60 interchangeably, and Atlassian doesn't publish the table", "s": "https://www.designgurus.io/blog/atlassian-software-engineer-levels", "c": "M", "d": "2026-10-01"},
+    "signature": {"t": "Code Design (extensible code as requirements change), then Values and Manager interviews", "s": "https://www.educative.io/interview/companies/atlassian", "c": "M", "d": "2026-12-10"},
+    "ai": {"t": "No public candidate policy. Reported: AI off in screens, Data Structures and system design; a built-in agent in HackerRank for the AI-enabled round; outside tools not allowed", "s": "https://www.educative.io/interview/companies/atlassian", "c": "M", "d": "2026-12-10"},
+    "inperson": {"t": "Official guide is written for remote or onsite (Zoom, own IDE, whiteboard or paper); no Bengaluru in-person requirement found", "s": "https://www.atlassian.com/dam/jcr%3A8209d168-ae8c-48bd-9d46-6136fbcbb23c/Fullstack.pdf", "c": "M", "d": "2023-08"},
+    "india": {"t": "Bengaluru R&D site (Jira Service Management, dev infra); Team Anywhere lets staff work from home, the office, or both", "s": "https://www.atlassian.com/india", "c": "H", "d": "2026-12-31"},
+    "ukeu": {"t": "No UK/EU loop difference found; hiring is by legal entity and time zone, so confirm the role's location rules", "s": "https://interviewing.io/atlassian-interview-questions", "c": "L", "d": "2026-12-31"},
+    "timeline": {"t": "~4-10 weeks (Atlassian publishes none)", "slow": false, "s": "https://www.educative.io/interview/companies/atlassian", "c": "M", "d": "2026-12-10"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld", "ai-coding?", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Recruiter screen", "len": "20-30 min", "ai": false, "teach": "behavioral/why-company"},
+      {"name": "Technical screen (often Karat)", "len": "45-60 min", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Coding: data structures", "len": "up to 60 min", "ai": false, "teach": "coding/patterns"},
+      {"name": "Code design (classic or AI-enabled)", "len": "up to 60 min", "ai": true, "teach": "lld/whiteboard-ood"},
+      {"name": "System design", "len": "60 min", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Manager interview", "len": "60 min", "ai": false, "teach": "behavioral/senior-bar"},
+      {"name": "Values interview", "len": "45 min", "ai": false, "teach": "behavioral/questions"}
+    ],
+    "ask": [
+      "Can you confirm in writing that the role is P50 (Senior), not P40?",
+      "Is the code design round classic or AI-enabled, and which tool and languages does it use?",
+      "Is there a Karat or HackerRank screen first, and is AI off in it?",
+      "Which loop applies to this team (backend, fullstack or frontend), and which rounds are 45 versus 60 minutes?",
+      "Which time zones must this team's hires sit in, and is the role Bengaluru-based or remote within India?",
+      "How long do the hiring committee and team matching take after the loop?"
+    ]
+  },
+  {
+    "id": "linkedin",
+    "name": "LinkedIn",
+    "checked": "2026-12-31",
+    "level": {"t": "IC3 (Senior Software Engineer)", "note": "IC4 is Staff, not 'Senior II'; level is set by the hiring committee after the loop, and LinkedIn publishes no level matrix", "s": "https://www.designgurus.io/blog/linkedin-software-engineer-levels", "c": "M", "d": "2026-10-01"},
+    "signature": {"t": "AI-assisted coding round plus a craftsmanship round (defend your past work) and a host manager round", "s": "https://www.educative.io/interview/companies/linkedin", "c": "M", "d": "2026-12-10"},
+    "ai": {"t": "Off in live interviews unless the recruiter says in advance that AI is part of the format; one AI-assisted coding round is reported", "s": "https://careers.linkedin.com/Howwehire/ai-usage", "c": "H", "d": "2026"},
+    "inperson": {"t": "Onsite is a virtual loop of about 5-6 one-hour rounds (reported); no in-person requirement found", "s": "https://www.educative.io/interview/companies/linkedin", "c": "M", "d": "2026-12-10"},
+    "india": {"t": "Bengaluru is hiring Staff and Senior Staff infrastructure roles on a hybrid model; no campus address verified", "s": "https://jobs.anitab.org/companies/linkedin-3-496a6401-d340-42f0-8d7a-d62312522866/jobs/100915486-staff-software-engineer-network-infrastructure", "c": "M", "d": "2026-11-27"},
+    "ukeu": {"t": "No current London or Dublin software-engineering source found; check careers.linkedin.com", "s": "https://www.eurotoptech.com/jobs/company/linkedin", "c": "L", "d": "2026"},
+    "timeline": {"t": "~4-8 weeks; team matching after the hiring committee can take days to months", "slow": false, "s": "https://www.educative.io/interview/companies/linkedin", "c": "M", "d": "2026-12-10"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "ai-coding", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Recruiter screen", "len": "30 min", "ai": false, "teach": "behavioral/format"},
+      {"name": "Technical screen (lead plus shadow)", "len": "60 min", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Coding, no AI", "len": "60 min", "ai": false, "teach": "coding/patterns"},
+      {"name": "AI-assisted coding (reported)", "len": "~60 min", "ai": true, "teach": "ai/ai-coding"},
+      {"name": "System design", "len": "60 min", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Craftsmanship (past work)", "len": "60 min", "ai": false, "teach": "system-design/past-project"},
+      {"name": "Host manager", "len": "45-60 min", "ai": false, "teach": "behavioral/format"},
+      {"name": "Behavioral", "len": "60 min", "ai": false, "teach": "behavioral"}
+    ],
+    "ask": [
+      "Which level (IC3 or IC4) is the role, and can you confirm it in writing before the loop?",
+      "Does my loop include the AI-assisted coding round, which tool does it use, and how is it assessed?",
+      "Which rounds will my loop contain (craftsmanship, host manager, one or two design rounds)?",
+      "How long does team matching usually take after the hiring committee, and how long do onsite results stay valid?",
+      "Which Bengaluru teams are hiring for this role, and what is the hybrid in-office expectation?"
+    ]
+  },
+  {
+    "id": "salesforce",
+    "name": "Salesforce",
+    "checked": "2026-12-31",
+    "level": {"t": "SMTS (LMTS for 8+ years)", "note": "Senior MTS is the senior title, but Salesforce titles run about one step above the same title elsewhere; LMTS is nearer Google L5. No official level map exists", "s": "https://www.designgurus.io/blog/salesforce-software-engineer-levels", "c": "M", "d": "2026-10-01"},
+    "signature": {"t": "Hiring Manager Connect with a project deep dive, then a HackerRank test and a virtual technical loop with design at SMTS and above", "s": "https://www.educative.io/interview/companies/salesforce", "c": "M", "d": "2026-12-10"},
+    "ai": {"t": "Off unless the interviewer sets an AI exercise; no recording or transcribing; allowed for preparation", "s": "https://www.salesforce.com/blog/salesforce-candidate-interview-tips/", "c": "H", "d": "2025-08-13"},
+    "inperson": {"t": "An on-site interview at a Salesforce office is required before an offer; other rounds are virtual on Google Meet with camera on", "s": "https://www.salesforce.com/company/careers/culture/how-we-hire/", "c": "H", "d": "2026-12-31"},
+    "india": {"t": "Bengaluru and Hyderabad both hire engineers; a May 2026 LMTS posting lists both cities (aggregator listing)", "s": "https://jobs.omegavp.com/companies/salesforce-2/jobs/77695636-software-engineering-lmts", "c": "L", "d": "2026-05-07"},
+    "ukeu": {"t": "No 2025-2026 source on UK or EU engineering loops found; check Salesforce careers for open roles", "s": "https://www.salesforce.com/company/careers/culture/how-we-hire/", "c": "L", "d": "2026-12-31"},
+    "timeline": {"t": "~3-4 weeks for software engineers", "slow": false, "s": "https://www.educative.io/interview/companies/salesforce", "c": "M", "d": "2026-12-10"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Hiring Manager Connect", "len": "30-45 min", "ai": false, "teach": "behavioral/story-bank"},
+      {"name": "HackerRank assessment (proctored)", "len": "timed; ~60 min reported", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Coding (virtual loop)", "len": "not published", "ai": false, "teach": "coding/patterns"},
+      {"name": "Low-level design (virtual loop)", "len": "not published", "ai": false, "teach": "lld/whiteboard-ood"},
+      {"name": "System design (SMTS and above)", "len": "not published", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Half-day on-site: behavioral and live coding", "len": "half day", "ai": false, "teach": "behavioral/format"}
+    ],
+    "ask": [
+      "Is the role SMTS or LMTS, and can you confirm the level in writing before the loop?",
+      "In what order do the rounds run, and which are on one day: the HackerRank test, coding, LLD, system design?",
+      "Is the hiring-manager round before the technical loop or after it, and is it behavioral or technical?",
+      "How long is each technical round, and is the on-site mandatory in Bengaluru or Hyderabad for my team?",
+      "Will any round be an AI exercise, and if so which tool?",
+      "What is the vesting schedule for the stock grant, and what is the base, bonus and stock split at my level?"
+    ]
+  },
+  {
+    "id": "flipkart",
+    "name": "Flipkart",
+    "checked": "2026-12-31",
+    "level": {"t": "SDE-3", "note": "3rd of 7 software levels; SDE-4 is above it at ~₹84 LPA. Confirm the level in writing", "s": "https://levels.fyi/companies/flipkart/salaries/software-engineer/levels/sde-3", "c": "M", "d": "2026-12"},
+    "signature": {"t": "Machine coding (90 min online) plus next-day code review", "s": "https://prachub.com/interview-experiences/flipkart-software-development-engineer-sde-3-interview-with-multiple-technical-domains-13320", "c": "L", "d": "2025-03"},
+    "ai": {"t": "No official policy found; one 2026 candidate was told AI use was suspected in machine coding. Assume off", "s": "https://prachub.com/interview-experiences/flipkart-software-engineer-interview-with-machine-coding-and-a-later-reversal-5691", "c": "L", "d": "2026-01"},
+    "inperson": {"t": "Machine coding reported online; other rounds' format not stated", "s": "https://prachub.com/interview-experiences/flipkart-software-engineer-interview-with-machine-coding-and-a-later-reversal-5691", "c": "L", "d": "2026-01"},
+    "india": {"t": "Headquarters moved back to India (Bengaluru engineering hub) in March 2026", "s": "https://techcrunch.com/2026/03/09/flipkart-moves-its-headquarters-back-to-india-ahead-of-ipo/", "c": "M", "d": "2026-03"},
+    "ukeu": {"t": "No UK/EU engineering office found; Bengaluru only", "s": "https://techcrunch.com/2026/03/09/flipkart-moves-its-headquarters-back-to-india-ahead-of-ipo/", "c": "L", "d": "2026-12-31"},
+    "timeline": {"t": "No full figure; ~4+ weeks of waiting after the loop in one 2026 report", "slow": true, "s": "https://prachub.com/interview-experiences/flipkart-software-engineer-interview-with-machine-coding-and-a-later-reversal-5691", "c": "L", "d": "2026-01"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld", "concurrency", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Machine coding", "len": "90 min", "ai": false, "teach": "lld/machine-coding"},
+      {"name": "Code review of your solution", "len": "~30 min", "ai": false, "teach": "lld/machine-coding"},
+      {"name": "DSA / problem solving", "len": "45 min (reported)", "ai": false, "teach": "coding/round-plan"},
+      {"name": "System design (LLD + HLD)", "len": "1-2 hr (reported)", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Hiring manager", "len": "45 min", "ai": false, "teach": "system-design/past-project"}
+    ],
+    "ask": [
+      "Can you confirm in writing that the role is SDE-3 and not SDE-4?",
+      "Is machine coding proctored, and is any AI tool allowed in any round?",
+      "Is there a code-review round after machine coding, and when?",
+      "Does the design round cover LLD, HLD or both, and for how long?",
+      "Which ESOP vesting and buyback eligibility rules apply to new joiners?"
+    ]
+  },
+  {
+    "id": "adobe",
+    "name": "Adobe",
+    "checked": "2026-12-31",
+    "level": {"t": "Senior Computer Scientist (levels.fyi P50); Computer Scientist 2 is about P40", "note": "Computer Scientist is not a manager title, and MTS-2 sits below CS-1: a candidate with under ~3 years was offered MTS-2 instead of CS-1 (reported). levels.fyi does not map titles to P-levels; the P30/P40/P50 mapping here is inferred from a 2022 forum thread", "s": "https://www.teamblind.com/post/adobe-computer-scientist-vs-senior-software-development-engineer-asdytcru", "c": "L", "d": "2022-07"},
+    "signature": {"t": "Design depth with 'why?' follow-ups on every decision; project deep dive with the hiring manager; each product team runs its own loop", "s": "https://www.educative.io/interview/companies/adobe", "c": "M", "d": "2026-12"},
+    "ai": {"t": "No AI recording, live scribing or prompting tools unless invited; some loops swap low-level design for an AI-assisted HackerRank build (reported)", "s": "https://careers.adobe.com/us/en/ai-and-your-hiring-experience", "c": "H", "d": "2026-12-31"},
+    "timeline": {"t": "~2-6 weeks (reported range 1 week to 4 months); Adobe publishes no timeline", "slow": false, "s": "https://www.educative.io/interview/companies/adobe", "c": "M", "d": "2026-12"},
+    "inperson": {"t": "Not stated in any source opened; Adobe's page lists no onsite step", "s": "https://www.adobe.com/careers/interviewing-at-adobe", "c": "L", "d": "2026-12-31"},
+    "india": {"t": "India is Adobe's largest workforce outside the US (8,000+); a new Noida campus (Sector 129, 700+ staff) opened in 2026 and Noida leads India engineering. Bengaluru has open engineering roles (ATS feed check) but no campus news was found. Bengaluru P40 averages INR 83 LPA, P50 INR 110 LPA", "s": "https://www.levels.fyi/companies/adobe/salaries/software-engineer/locations/greater-bengaluru", "c": "M", "d": "2026-12-03"},
+    "ukeu": {"t": "No UK/EU loop source found; Educative says each product team runs its own loop, so confirm with the recruiter", "s": "https://www.educative.io/interview/companies/adobe", "c": "L", "d": "2026-12"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld", "ai-coding?", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Online assessment (some candidates)", "len": "60-100 min", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Recruiter screen", "len": "30-45 min", "ai": false, "teach": "behavioral/why-company"},
+      {"name": "Hiring manager: project deep dive", "len": "30-60 min", "ai": false, "teach": "system-design/past-project"},
+      {"name": "Coding, 2-3 rounds", "len": "45-60 min each", "ai": false, "teach": "coding/round-plan"},
+      {"name": "System design", "len": "45-60 min", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Low-level design (or AI-assisted build in some loops)", "len": "45-60 min", "ai": false, "teach": "lld/whiteboard-ood"},
+      {"name": "Behavioral", "len": "45-60 min", "ai": false, "teach": "behavioral/story-bank"},
+      {"name": "Director round (common in India)", "len": "varies", "ai": false, "teach": "behavioral/senior-bar"}
+    ],
+    "ask": [
+      "Can you confirm in writing the title and level (Computer Scientist 2 or Senior Computer Scientist), not MTS?",
+      "Which rounds does my team run, and in what order?",
+      "Is the low-level design round a classic design discussion or an AI-assisted build, and which tool is allowed?",
+      "Is there a director round or a take-home for this team?",
+      "Is this role open given reports of a hiring freeze on some drives, and how long does team match take?"
+    ]
+  },
+  {
+    "id": "phonepe",
+    "name": "PhonePe",
+    "checked": "2026-12-31",
+    "level": {"t": "Senior Software Engineer (levels.fyi); ~7-10 years", "note": "Title trap: a 3rd-party blog puts SDE-3 at 5-8 years and a separate Senior Engineer at 8+, while levels.fyi lists only SWE1, SWE2 and Senior; get the level in writing", "s": "https://www.levels.fyi/companies/phonepe/salaries/software-engineer/locations/greater-bengaluru", "c": "M", "d": "2026-11-29"},
+    "signature": {"t": "Machine coding (LLD), 90 min build plus live code review", "s": "https://www.techprep.app/companies/phonepe/rounds/machine-coding", "c": "L", "d": "2026"},
+    "ai": {"t": "No official policy found; candidate reports say AI tools are banned in machine coding", "s": "https://www.techprep.app/companies/phonepe/rounds/machine-coding", "c": "L", "d": "2026"},
+    "timeline": {"t": "~2-4 weeks (third-party blog)", "slow": false, "s": "https://jobrise.io/en/blog/phonepe-interview-questions-2026/", "c": "L", "d": "2026"},
+    "inperson": {"t": "Not stated; reports describe live video rounds", "s": "https://leetcode.com/discuss/post/8547106/phonepe-sde-2-backend-interview-experien-vcqt/", "c": "L", "d": "2026"},
+    "india": {"t": "India-domiciled since Oct 2022 (release datelined Bengaluru); offices reported in Bengaluru, Mysuru, Hyderabad, Delhi", "s": "https://www.phonepe.com/press/phonepe-moves-domicile-from-singapore-to-india/", "c": "M", "d": "2022-10"},
+    "ukeu": {"t": "No UK or EU engineering office found", "s": "https://www.phonepe.com/press/phonepe-moves-domicile-from-singapore-to-india/", "c": "L", "d": "2026-12-31"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld", "concurrency", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Machine coding (LLD) + code review", "len": "90 min build", "ai": false, "teach": "lld/machine-coding"},
+      {"name": "DSA", "len": "60 min", "ai": false, "teach": "coding/round-plan"},
+      {"name": "High-level system design", "len": "45-60 min", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Hiring manager", "len": "~60-75 min", "ai": false, "teach": "behavioral"}
+    ],
+    "ask": [
+      "Can you confirm in writing the exact level and title for this role?",
+      "Is the machine-coding round a live 90-minute build or a take-home, and may I use any AI tool?",
+      "Which rounds does my level get, and in what order?",
+      "What is the ESOP grant, vesting schedule and current buyback or liquidity plan?",
+      "Which Bengaluru office would I sit in, and is the role hybrid?"
+    ]
+  },
+  {
+    "id": "nvidia",
+    "name": "NVIDIA",
+    "checked": "2026-12-31",
+    "level": {"t": "IC3-IC4 (Senior Software Engineer)", "note": "IC3, IC4 and IC5 can all say Senior, and some teams use Staff for IC4-IC5; one requisition can be filled at two levels, so get the IC number in writing", "s": "https://www.designgurus.io/blog/nvidia-software-engineer-levels", "c": "M", "d": "2026-10"},
+    "signature": {"t": "Team-specific loop: coding in the team's language (often C++), system design, hiring manager round; mandatory in-person onsite", "s": "https://interviewing.io/nvidia-interview-questions", "c": "M", "d": "2026"},
+    "ai": {"t": "Banned: unapproved outside tools such as ChatGPT during the interview disqualify the candidacy", "s": "https://www.nvidia.com/en-us/about-nvidia/careers/how-we-hire/", "c": "H", "d": "2026-12-31"},
+    "timeline": {"t": "~6-8 weeks (reported); NVIDIA says a decision within weeks of the first interview", "slow": false, "s": "https://interviewing.io/nvidia-interview-questions", "c": "M", "d": "2026"},
+    "inperson": {"t": "Required: an in-person interview at an NVIDIA office before an offer", "s": "https://www.nvidia.com/en-us/about-nvidia/careers/how-we-hire/", "c": "H", "d": "2026-12-31"},
+    "india": {"t": "Largest software hiring base checked: 122 open roles in NVIDIA's job feed (our check); Bengaluru IC3 about INR 61.5 LPA, IC4 about INR 91.5 LPA total comp, sensitive to the share price; GPU, CUDA, AI frameworks, DRIVE, networking teams (reported)", "s": "https://www.levels.fyi/companies/nvidia/salaries/software-engineer/locations/greater-bengaluru", "c": "M", "d": "2026-12-24"},
+    "ukeu": {"t": "No 2025-2026 source on NVIDIA engineering loops in the UK or EU found; check the careers site", "s": "https://www.nvidia.com/en-us/about-nvidia/careers/how-we-hire/", "c": "L", "d": "2026-12-31"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld?", "concurrency", "cs-fundamentals", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Recruiter call", "len": "~30 min", "ai": false, "teach": "behavioral/format"},
+      {"name": "Technical screen", "len": "~1 h", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Hiring manager call (not always)", "len": "~30 min", "ai": false, "teach": "behavioral/format"},
+      {"name": "Coding 1 (team language)", "len": "~1 h", "ai": false, "teach": "coding/patterns"},
+      {"name": "Coding 2 (systems or domain depth)", "len": "~1 h", "ai": false, "teach": "lld/concurrency"},
+      {"name": "System design (1-2 rounds)", "len": "~1 h each", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Hiring manager round: past projects", "len": "~1 h", "ai": false, "teach": "system-design/past-project"}
+    ],
+    "ask": [
+      "Which IC level is the role, and can you confirm it in writing?",
+      "Which team and city is this for, and which language will coding use?",
+      "Which rounds will I get: how many coding and system design rounds, and is coding an online assessment or live?",
+      "When and where is the in-person onsite, and is it one day?",
+      "Which stock vesting schedule and grant size apply, and how is the grant converted to shares?"
+    ]
+  },
+  {
+    "id": "intuit",
+    "name": "Intuit",
+    "checked": "2026-12-31",
+    "level": {"t": "Senior Software Engineer", "s": "https://www.levels.fyi/companies/intuit/salaries/software-engineer/locations/greater-bengaluru", "c": "M", "d": "2026-12", "note": "Ladder: SWE1, SWE2, Senior, Staff, Senior Staff, Architect; Senior (~₹83 LPA) and Staff (~₹1.13 Cr) differ widely in Bengaluru"},
+    "signature": {"t": "Craft demonstration: solve a technical question in set-up, present it to a 4-person panel (60 min)", "s": "https://www.intuit.com/careers/hiring-process/", "c": "H", "d": "2026-12-31"},
+    "ai": {"t": "No official policy found; Bengaluru candidates report questions on how they use AI tools to code", "s": "https://www.glassdoor.com.br/Entrevista/Intuit-Entrevista-E2293-RVW103520523.htm", "c": "L", "d": "2026-03"},
+    "inperson": {"t": "Hiring page calls the craft demo 'onsite'; other steps not stated", "s": "https://www.intuit.com/careers/hiring-process/", "c": "M", "d": "2026-12-31"},
+    "india": {"t": "Bengaluru Senior averages ~₹83 LPA, Staff ~₹1.13 Cr total comp", "s": "https://www.levels.fyi/companies/intuit/salaries/software-engineer/locations/greater-bengaluru", "c": "M", "d": "2026-12-09"},
+    "ukeu": {"t": "No UK/EU source opened; check intuit.com careers", "s": "https://www.intuit.com/careers/hiring-process/", "c": "L", "d": "2026-12-31"},
+    "timeline": {"t": "~2-6 weeks, driven by craft-demo scheduling", "s": "https://www.designgurus.io/answers/detail/what-is-the-intuit-interview-process-like-round-by-round", "c": "L", "d": "2026", "slow": false},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld?", "practical", "ai-coding?", "ai-design", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "Online assessment (reported)", "len": "70-90 min", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Interview set-up: build the case study", "len": "90 min", "ai": false, "teach": "lld/practical-rounds"},
+      {"name": "Craft demonstration", "len": "60 min", "ai": false, "teach": "lld/practical-rounds"},
+      {"name": "Assessors interview (case-study follow-up)", "len": "45 min", "ai": false, "teach": "system-design/past-project"},
+      {"name": "Design and AI in products (reported 2025)", "len": "60-75 min", "ai": true, "teach": "ai/ai-design"},
+      {"name": "Team member interview", "len": "30 min", "ai": false, "teach": "behavioral/story-bank"},
+      {"name": "Manager interview", "len": "30-60 min", "ai": false, "teach": "behavioral"}
+    ],
+    "ask": [
+      "Which craft-demo format applies: a pre-built repo with user stories, or a case study I build and present?",
+      "Is the craft demo in person or virtual, and may I use AI tools in it?",
+      "Is the role Senior or Staff, confirmed in writing?",
+      "Which rounds does my level get: design presentation, low-level design, AI in products?",
+      "How long from the craft demo to a decision?"
+    ]
+  },
+  {
+    "id": "oracle",
+    "name": "Oracle (OCI)",
+    "checked": "2026-12-31",
+    "level": {"t": "IC4", "note": "Principal Member of Technical Staff (PMTS). Trap: titles with 'Senior' (Senior MTS, Senior Software Engineer) map to IC3, one level lower; read the IC number, not the title", "s": "https://www.designgurus.io/answers/detail/oracle-senior-and-principal-software-engineer-interview-questions", "c": "M", "d": "2026"},
+    "signature": {"t": "Two design rounds at IC4 (low-level plus architecture), a hiring-manager project deep dive, and a Bartender (bar-raiser style) round", "s": "https://www.designgurus.io/answers/detail/oracle-senior-and-principal-software-engineer-interview-questions", "c": "M", "d": "2026"},
+    "ai": {"t": "Off unless the interviewer directs otherwise (Oracle jobs blog, seen as a search snippet); some interviewers ask you to use AI and rules differ by round (reported)", "s": "https://www.aced.io/guides/oracle-software-engineer-interview", "c": "L", "d": "2026-12"},
+    "inperson": {"t": "Not stated in the opened Bengaluru posting; other OCI postings reportedly ask for onsite in Bengaluru or Hyderabad", "s": "https://careers.oracle.com/jobs/#en/sites/jobsearch/job/353422", "c": "L", "d": "2026-12-24"},
+    "india": {"t": "OCI Observability engineers hired in Bengaluru (Senior Platform Software Engineer, posted 2026-12-24); other OCI postings pair Bengaluru with Hyderabad", "s": "https://careers.oracle.com/jobs/#en/sites/jobsearch/job/353422", "c": "M", "d": "2026-12-24"},
+    "ukeu": {"t": "No 2025-2026 UK/EU loop source found; ask the recruiter whether the loop differs", "s": "https://www.aced.io/guides/oracle-software-engineer-interview", "c": "L", "d": "2026-12"},
+    "timeline": {"t": "~3-8 weeks; reports vary widely", "slow": false, "s": "https://www.aced.io/guides/oracle-software-engineer-interview", "c": "L", "d": "2026-12"},
+    "dsa": "medium",
+    "tracks": ["dsa", "sd", "lld", "concurrency", "ai-coding?", "cs-fundamentals", "behavioral", "negotiation"],
+    "rounds": [
+      {"name": "HackerRank online test", "len": "not stated", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Technical screen (coding or design)", "len": "~60 min", "ai": false, "teach": "coding/round-plan"},
+      {"name": "Coding (1-2 rounds)", "len": "45-60 min", "ai": false, "teach": "coding/patterns"},
+      {"name": "Low-level design", "len": "45-60 min", "ai": false, "teach": "lld/machine-coding"},
+      {"name": "System design (architecture)", "len": "45-60 min", "ai": false, "teach": "system-design/framework-60"},
+      {"name": "Hiring manager: project deep dive", "len": "45-60 min", "ai": false, "teach": "system-design/past-project"},
+      {"name": "Bartender (bar-raiser style)", "len": "45-60 min", "ai": false, "teach": "behavioral"}
+    ],
+    "ask": [
+      "Can you confirm in writing the IC number for this role (IC3 or IC4), not only the title?",
+      "Which rounds will my loop have: two design rounds, a hiring manager round, a Bartender round?",
+      "Does any round allow or expect AI tools, and which?",
+      "Is the loop the same for this OCI team in Bengaluru and Hyderabad, and is the role onsite?",
+      "Who gives the hire decision and how long does it take after the last round?"
+    ]
   }
 ]
