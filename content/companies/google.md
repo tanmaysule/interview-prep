@@ -55,7 +55,7 @@ Themes only. Practise the pattern, not the exact problem.
 | Coding | Car rental optimisation, merge intervals, string template substitution, logger rate limiter, closed islands | [Hello Interview L5, 2026](https://www.hellointerview.com/guides/google/l5) {M} |
 | Coding follow-ups | Change the problem, optimise, make it production-ready, then scale it (shard a trie) | [nerddesignlab, Nov 2024](https://nerddesignlab.substack.com/p/interview-experience-l5-google-bangalore) {L} {outdated} |
 | System design | Distributed denylist, distributed cache, global VM monitoring, trending hashtags, ticket booking | [Hello Interview L5, 2026](https://www.hellointerview.com/guides/google/l5) {M} |
-| System design, Bengaluru | A "TikTok-style Google News" feed; avoiding duplicate summaries of one article from several sources | [LeetCode Discuss, Jan 2025](https://leetcode.com/discuss/post/6349651/) {L} {outdated}; [LeetCode Discuss, 2025](https://leetcode.com/discuss/post/7610148/) {L} |
+| System design, Bengaluru | A "TikTok-style Google News" feed; avoiding duplicate summaries of one article from several sources | [LeetCode Discuss, Jan 2025](https://leetcode.com/discuss/post/6349651/) {L} {outdated}; [LeetCode Discuss, Feb 2026](https://leetcode.com/discuss/post/7610148/) {L} |
 | G&L | Disagreeing with a teammate, proudest project, adapting your leadership style, a setback | [Hello Interview L5, 2026](https://www.hellointerview.com/guides/google/l5) {M} |
 
 ## Google AI-tool policy {#ai}

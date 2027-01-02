@@ -9,7 +9,7 @@
 > [!TLDR]
 > - **Who to trust, by topic:** the Books B1 authors for coding practice, Hello Interview and Xu for design, Huynh for behavioral level, Lerner for postponing and the number question, Anthropic and OpenAI for evals and agents {ours}.
 > - **interviewing.io and Hello Interview sell prep.** Treat their figures as a rough guide.
-> - **Two video channels sit below the trust bar on merit:** Jordan has no life for depth on databases and stream processing, codeKarle for end-to-end product walkthroughs.
+> - **Four sources sit below the trust bar on merit:** Jordan has no life for depth on databases and stream processing, codeKarle for end-to-end product walkthroughs, RepoGym for bug-bash practice, designed-to-scale for animated lessons.
 > - **Nine more disagreements are settled on the page each one changes** ([list](#/experts/disagree)).
 
 ## How this site is curated {#how-we-curate}
@@ -43,6 +43,7 @@
 | Steve Huynh | 17 years at Amazon, Principal Engineer, nearly 1,000 interviews (about 600 as a Bar Raiser) | [Behavioral hours](#/study-plan/tracks), [the level check](#/behavioral/level-check) | [Pragmatic Engineer, Apr 2026](https://newsletter.pragmaticengineer.com/p/learnings-from-conducting-1000-interviews) {H} |
 | Anthropic and OpenAI engineering guides | Model vendors; the guides draw on customers' production deployments | [pass^k, eval suites and when to split agents](#/ai/working-with-ai) | [Anthropic, Jan 2026](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) {H}; [OpenAI, Apr 2025](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) {H} |
 | Jordan has no life; codeKarle | Credentials not checked to this bar. Kept for free long-form video the trusted sources don't offer: Jordan on databases, replication and stream processing; codeKarle on end-to-end product designs | [Depth videos for gap topics](#/system-design/resources) | Linked on [System design](#/system-design/resources) |
+| RepoGym; designed-to-scale (credited to Dilum Sanjaya) | Credentials not checked to this bar: both are new, and RepoGym doesn't name who runs it. Kept because the trusted sources offer nothing like them for free: small repos with tests for bug-bash practice, and animated lessons you step through. Readers suggested both; we read sample problems and lessons first, Jan 2027 | [Bug bash practice](#/lld/resources), [the visual refresher fallback](#/system-design/resources) | Linked on [LLD](#/lld/resources) and [System design](#/system-design/resources) |
 
 Negotiation experts (Haseeb Qureshi, Patrick McKenzie, Levels.fyi) are profiled on [Compensation](#/compensation); Husain and Shankar's evals work is on [AI](#/ai/working-with-ai).
 

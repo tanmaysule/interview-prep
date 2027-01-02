@@ -36,7 +36,7 @@ LLD-type rounds only; full loops, timelines and question themes are on each comp
 
 | Company | What to expect at senior level | Concurrency | Sources |
 |---|---|---|---|
-| [Google](#/google) | No dedicated LLD round at L5. A design-a-data-structure problem (e.g. a logger rate limiter) sometimes appears inside a coding round | Low | [Educative, Google guide](https://www.educative.io/interview/companies/google) {M}; [LeetCode, L5 Bengaluru 2025](https://leetcode.com/discuss/post/7610148/google-l5-interview-experience-onsite-ba-mk1z/) {L} |
+| [Google](#/google) | No dedicated LLD round at L5. A design-a-data-structure problem (e.g. a logger rate limiter) sometimes appears inside a coding round | Low | [Educative, Google guide](https://www.educative.io/interview/companies/google) {M}; [LeetCode, L5 Bengaluru, Feb 2026](https://leetcode.com/discuss/post/7610148/google-l5-interview-experience-onsite-ba-mk1z/) {L} |
 | [Meta](#/meta) | No LLD round at E5. Since Oct 2025 one coding round is AI-assisted on a multi-file codebase, so reading an object model fast is the skill that transfers | Low | [Hello Interview, Meta AI round](https://www.hellointerview.com/blog/meta-ai-enabled-coding) {M} |
 | [Stripe](#/stripe) | Practical coding, bug bash and integration ([below](#/lld/practical-rounds)). API design sits inside system design | Medium (retries, idempotency) | [Prepfully, Oct 2026](https://prepfully.com/interview-guides/stripe-software-engineer) {M} |
 | [Rippling](#/rippling) | A 90-min round in two parts: build something practical (e.g. a small REST service), then discuss changes and scaling. AI optional, with a different rubric | Low-medium | [interviewing.io, Rippling](https://interviewing.io/rippling-interview-questions) {M} |
@@ -129,6 +129,8 @@ Stripe is the main example. It publishes no round guide, so this comes from prep
 2. Say a hypothesis out loud, then confirm it with a print, a debugger or a narrower test.
 3. Make the smallest fix that explains the failure.
 4. Add a regression test for that bug, then move to the next one.
+
+**Drill it** {ours}: [RepoGym](https://repogym.app/problems?kind=bug-fix) {L} has small repos, each with a bug ticket and tests. A problem is one ticket, not the 3-5 independent bugs of a real bug bash, so do two Intermediate ones or one Hard one per 45-minute sitting, aloud and without AI. Caveats are on [LLD resources](#/lld/resources).
 
 **Integration, step by step** (steps 1 and 4 from Prepfully; 2-3 {ours}):
 
@@ -260,7 +262,7 @@ About 5-6 hours a week; compress to 4 weeks if an Uber, Rippling, Databricks or 
 | 3 | Data-structure-heavy | LRU then LFU. KV store with nested transactions. File system |
 | 4 | Concurrency basics | Books B5 (move to week 1 if a Rubrik or Databricks loop is booked). LeetCode concurrency set. Bounded blocking queue from scratch. Make your LRU thread-safe with TTL. Write one deterministic concurrency test |
 | 5 | Concurrency applied | Rate limiter (two strategies, per key, injected clock). Job scheduler with a worker pool. Optional, for Databricks loops: async logger with back-pressure |
-| 6 | Practical rounds | Plant 3-5 bugs in a small open-source repo (or ask a friend to) and fix them in 45 min, aloud. Build a public REST API client from its docs in 45 min: pagination, retries with backoff, idempotency. A tiny REST service in 90 min |
+| 6 | Practical rounds | Two Intermediate RepoGym bug fixes, or one Hard, in 45 min, aloud ([drill](#/lld/practical-rounds)), or plant 3-5 bugs in a small open-source repo yourself. Build a public REST API client from its docs in 45 min: pagination, retries with backoff, idempotency. A tiny REST service in 90 min |
 | 7 | Company mocks (top 2) | Uber: 60-min thread-safe OOD with tests. Databricks: crawler, cache or log writer, single- then multi-threaded. Rubrik: debug a 150-200 line multithreaded program; DAG scheduler. Microsoft: parking lot with SOLID questions. Rippling: delivery cost tracker with tests |
 | 8 | AI-assisted + polish | Two AI-assisted "fix, extend, optimise" sessions in an unfamiliar repo ([AI aptitude](#/ai)). Redo your 3 weakest problems from scratch, timed |
 
@@ -303,6 +305,7 @@ After each session, score it against the [rubric](#/lld/rubric) and note one thi
 | Machine-coding format, rubric, mock template | [workattech/flipkart-machine-coding-round](https://github.com/workattech/flipkart-machine-coding-round) {M} | The 15/90/15 format and rubric this page uses | — |
 | Machine-coding practice problems | [workat.tech: how to practise machine coding](https://workat.tech/machine-coding/article/how-to-practice-for-machine-coding-kp0oj3sw2jca) {M} | 10 problems in the India format. Written "a few years ago"; the format still matches 2026 reports | Once those 10 are done: [ashishps1/awesome-low-level-design](https://github.com/ashishps1/awesome-low-level-design) {M}, 33 problems by difficulty plus 9 concurrency problems |
 | Whiteboard framework and senior expectations | [Hello Interview, LLD in a Hurry](https://www.hellointerview.com/learn/low-level-design) {M} | Delivery framework, follow-up expectations, concurrency problem types; some pages are locked | — |
+| Bug bash and code-review practice | [RepoGym](https://repogym.app/problems) {L} | 110 small repos, each a ticket plus tests, in 6 languages; 30 are bug fixes and 7 code reviews. The problems we read match the [bug bash format](#/lld/practical-rounds). New and free in beta; it doesn't name who runs it, and running tests needs a verified email. Ignore its company tags, which come from unverified reports | Plant bugs in a small open-source repo yourself ([week 6](#/lld/practice-order)) |
 | Pattern lookup | [Refactoring Guru](https://refactoring.guru/design-patterns) {M} | Free, visual, code in 10 languages | — |
 | Concurrency drills | [LeetCode concurrency set](https://leetcode.com/problemset/concurrency/) {H} | Small problems that drill wait/notify | — |
 | Concurrency from first principles | Books B5 | Why `wait()` sits in a `while` loop; locks, condition variables, semaphores, bug patterns | — |

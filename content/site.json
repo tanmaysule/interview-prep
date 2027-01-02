@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-31.3",
+  "version": "2027-01-02.1",
   "repo": "tanmaysule/interview-prep",
   "branch": "main",
   "modules": [
@@ -67,7 +67,7 @@
       "group": "Rounds",
       "goal": "both",
       "file": "content/interview/system-design.md",
-      "checked": "2026-12-31"
+      "checked": "2027-01-02"
     },
     {
       "id": "lld",
@@ -76,7 +76,7 @@
       "group": "Rounds",
       "goal": "both",
       "file": "content/interview/lld.md",
-      "checked": "2026-12-31"
+      "checked": "2027-01-02"
     },
     {
       "id": "ai",
@@ -605,7 +605,7 @@
       "group": "",
       "goal": "both",
       "file": "content/reference/experts.md",
-      "checked": "2026-12-31"
+      "checked": "2027-01-02"
     },
     {
       "id": "dev-sample",
@@ -695,6 +695,11 @@
       "date": "2026-12-31",
       "text": "Easier to find your way: the sidebar is regrouped (Pay and locations, Design and ship, Run and improve), companies are listed A to Z, Home opens with a map of the site, and long pages keep an On this page bar on phones.",
       "replaces": "the previous sidebar grouping and Home layout"
+    },
+    {
+      "date": "2027-01-02",
+      "text": "Two reader suggestions added: RepoGym for bug-bash practice on LLD, and designed-to-scale, an animated course, as the fallback visual refresher on System design.",
+      "replaces": "LLD week 6's do-it-yourself planted-bug drill as the main option, and the visual refresher row's empty fallback"
     }
   ]
 }
